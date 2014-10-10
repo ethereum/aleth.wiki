@@ -31,8 +31,6 @@ In each case, they are interpreted as the number 4276803. To convert to or from 
 * `stateAt(_a, _s)` Returns the value in storage at position given by the string `_s` of the account of address given by the address `_a`.
 * `countAt(_a)` Returns the number of transactions send from the account of address given by `_a`.
 * `codeAt(_a)` Returns true if the account of address given by `_a` is a contract-account.
-* `block(_hash)` Returns an anonymous object describing the block with hash `_hash`, passed as a string.
-* `block(_number)` Returns an anonymous object describing the block with number `_number`, passed as an integer.
 
 The block number you wish to query can be given either as an extra parameter (or age if less than 1: you may use 0 to include pending transactions, use -1 to include only mined transactions &c.), or alternatively, you may use these without the extra parameter, in which case the state at the end of the most recently mined block will be used. This can be altered with the `defaultBlock` property.
 
@@ -55,10 +53,10 @@ The block number you wish to query can be given either as an extra parameter (or
 
 **The Blockchain**
 
-* `block(_number, _i)` Returns the block with number `_number`. Return value is an object with the following keys:
+* `block(_number)` Returns the block with number `_number`. Return value is an object with the following keys:
   * ...
   * ...
-* `block(_hash, _i)` Returns the block with hash `_hash`. Return value is an object with the keys as for the previous call.
+* `block(_hash)` Returns the block with hash `_hash`. Return value is an object with the keys as for the previous call.
 * `transaction(_number, _i)` Returns the transaction number `_i` from block with number `_number`. Return value is an object with the following keys:
   * `hash`: The hash of the transaction.
   * `input`: The binary data that formed the input to the transaction, either the input data if it was a message call or the contract initialisation if it was a contract creation.
