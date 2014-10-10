@@ -23,6 +23,7 @@ In each case, they are interpreted as the number 4276803. To convert to or from 
 * `keys` Returns a list of the special key-pair objects corresponding to all accounts owned by the client.
 * `peerCount` Returns the number of peers currently connected to the client.
 * `defaultBlock` The default block number/age to use when querying state. When positive this is a block number, when 0 or negative it is a block age. -1 therefore means the most recently mined block, 0 means the block being currently mined (i.e. to include pending transactions). Defaults to -1.
+* `number` Returns the number of the most recent block.
 
 **Synchronous Getters**: For each such item, there is also an asynchronous method, taking an additional parameter of the callback function, itself taking a single parameter of the synchronous method's return value and of the same name but prefixed with get and recapitalised, e.g. `getBalanceAt(_a, _fn)`.
 
@@ -51,6 +52,22 @@ The block number you wish to query can be given either as an extra parameter (or
 * `call(_params, _fn)` Executes a new message-call immediately without creating a transaction on the block chain.
   * `_params`, an anonymous object specifying the parameters of the transaction, similar to that above.
   * `_fn`, the callback function, called on completion of the message call. A single argument is passed equal to the output data of the message call.
+
+**The Blockchain**
+
+* `block(_number, _i)` Returns the block with number `_number`. Return value is an object with the following keys:
+  * ...
+  * ...
+* `block(_hash, _i)` Returns the block with hash `_hash`. Return value is an object with the keys as for the previous call.
+* `transaction(_number, _i)` Returns the transaction number `_i` from block with number `_number`. Return value is an object with the following keys:
+  * `hash`: The hash of the transaction.
+  * `input`: The binary data that formed the input to the transaction, either the input data if it was a message call or the contract initialisation if it was a contract creation.
+  * ...
+* `transaction(_hash, _i)` Returns the transaction number `_i` from block with hash `_hash`. Return value is an object with the keys as for the previous call.
+* `uncle(_number, _i)` Returns the uncle number `_i` from block with number `_number`. Return value is an object with the following keys:
+  * ...
+  * ...
+* `uncle(_hash, _i)` Returns the uncle number `_i` from block with hash `_hash`. Return value is an object with the keys as for the previous call.
 
 **Watches and Message Filtering** Past messages may be filtered and their attributes inspected, and future messages (and the changes they implicitly bring) may be notified of.
 
