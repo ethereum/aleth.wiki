@@ -20,3 +20,6 @@ Reverse hash-lookup (given hash it finds the data) with:
 Uses the `"bzz"` protocol string of ÐΞVP2P.
 
 Rest coming soon, once I've finished prototyping. Gav.
+
+
+Base it off of IPFS. (www.ipfs.io) Don't reinvent the wheel. -Siraj
