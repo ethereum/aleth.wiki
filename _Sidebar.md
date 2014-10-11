@@ -16,10 +16,6 @@
 * [[Configure a Server]]
 * [[Local Test Net]]
 
-### Proposals
-* [[Whisper]]
-* [[Swarm]]
-
 ### Authoring on PoC-6
 * [[LLL PoC 6]]
 * [LLL Examples for PoC 6](LLL Examples for PoC 5)
