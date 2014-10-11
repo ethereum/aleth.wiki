@@ -17,7 +17,6 @@
 * [[Local Test Net]]
 
 ### Proposals
-* [[Adaptive Peer Time]]
 * [[Whisper]]
 * [[Swarm]]
 
