@@ -51,22 +51,6 @@ The block number you wish to query can be given either as an extra parameter (or
   * `_params`, an anonymous object specifying the parameters of the transaction, similar to that above.
   * `_fn`, the callback function, called on completion of the message call. A single argument is passed equal to the output data of the message call.
 
-**The Blockchain**
-
-* `block(_number)` Returns the block with number `_number`. Return value is an object with the following keys:
-  * ...
-  * ...
-* `block(_hash)` Returns the block with hash `_hash`. Return value is an object with the keys as for the previous call.
-* `transaction(_number, _i)` Returns the transaction number `_i` from block with number `_number`. Return value is an object with the following keys:
-  * `hash`: The hash of the transaction.
-  * `input`: The binary data that formed the input to the transaction, either the input data if it was a message call or the contract initialisation if it was a contract creation.
-  * ...
-* `transaction(_hash, _i)` Returns the transaction number `_i` from block with hash `_hash`. Return value is an object with the keys as for the previous call.
-* `uncle(_number, _i)` Returns the uncle number `_i` from block with number `_number`. Return value is an object with the following keys:
-  * ...
-  * ...
-* `uncle(_hash, _i)` Returns the uncle number `_i` from block with hash `_hash`. Return value is an object with the keys as for the previous call.
-
 **Watches and Message Filtering** Past messages may be filtered and their attributes inspected, and future messages (and the changes they implicitly bring) may be notified of.
 
 * `messages(_filter)`: Returns the list of messages in Ethereum matching the given `_filter`. The filter is an object including fields:
