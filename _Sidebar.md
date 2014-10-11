@@ -17,9 +17,6 @@
 * [[Local Test Net]]
 
 ### Proposals
-* [[Solidity, Docs and ABI]]
-* [[Parallel Block Downloads]]
-* [[ÐΞVP2P Networking]]
 * [[Adaptive Peer Time]]
 * [[Whisper]]
 * [[Swarm]]
