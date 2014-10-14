@@ -37,7 +37,7 @@ In each case, they are interpreted as the number 4276803. To convert to or from 
 * `gasPrice` Returns the special 256-bit number equal to the hard-coded testnet price of gas.
 * `getGasPrice(_fn)` Asynchronous
 
-###### Key
+###### key
 
 * `key` Returns the special key-pair object corresponding to the preferred account owned by the client.
 * `getKey(_fn)` Asynchronous
