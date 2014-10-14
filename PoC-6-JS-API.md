@@ -2,7 +2,7 @@ To make your ÐApp work with on Ethereum, you'll need to know about the Ethereum
 
 There is currently only one such object; the `eth` object.
 
-### Parameters
+## Parameters
 
 Parameters are always data represented as hex, prefixed with an `0x`. There's automatic conversion from decimal strings to the hex representation (interpreted as a big-endian as is standard for Ethereum). So, the following two forms are identically interpreted:
 
@@ -11,22 +11,57 @@ Parameters are always data represented as hex, prefixed with an `0x`. There's au
 
 In each case, they are interpreted as the number 4276803. To convert to or from other datatypes, there are a number of conversion functions, detailed later.
 
-### eth
+## eth
 
 **Properties**: For each such item, there is also an asynchronous method, taking a parameter of the callback function, itself taking a single parameter of the property's return value and of the same name but prefixed with get and recapitalised, e.g. `getCoinbase(_fn)`.
 
-* `coinbase` Returns the coinbase address of the client.
-* `setCoinbase(_address)` Set new coinbase address.
-* `listening` Returns true if and only if the client is actively listening for network connections.
-* `setListening(_listening)` Set if client should listen for network connections.
-* `mining` Returns true if and only if the client is actively mining new blocks.
-* `setMining(_mining)` Set if client should mine.
+###### Coinbase
+* `coinbase` Coinbase address of the client.
+* `getCoinbase(_fn)` Asynchronous, returns coinbase address of the client.
+* `setCoinbase(_address, _fn)` Asynchronous, set new coinbase address.
+
+###### Listening
+
+* `listening` Actively listening for network connections.
+* `getListening(_fn)` Asynchronous, returns true if and only if the client is atively listening for network connections.
+* `setListening(_listening, _fn)` Asynchronous, set listening for network connections.
+
+###### Mining
+
+* `mining` Client is actively mining new blocks.
+* `getMining(_fn)` Asynchronous, returns true if and only if the client is actively mining new blocks.
+* `setMining(_mining, _fn)` Asynchronous, set if client should mine.
+
+###### gasPrice
+
 * `gasPrice` Returns the special 256-bit number equal to the hard-coded testnet price of gas.
+* `getGasPrice(_fn)` Asynchronous
+
+###### Key
+
 * `key` Returns the special key-pair object corresponding to the preferred account owned by the client.
+* `getKey(_fn)` Asynchronous
+
+###### keys
+
 * `keys` Returns a list of the special key-pair objects corresponding to all accounts owned by the client.
+* `getKeys(_fn)` Asynchronous
+
+###### peerCount
+
 * `peerCount` Returns the number of peers currently connected to the client.
+* `getPeerCount(_fn) Asynchronous
+
+###### defaultBlock
+
 * `defaultBlock` The default block number/age to use when querying state. When positive this is a block number, when 0 or negative it is a block age. -1 therefore means the most recently mined block, 0 means the block being currently mined (i.e. to include pending transactions). Defaults to -1.
+* `getDefaultBlock(_fn)` Asynchronous
+
+###### number
+
 * `number` Returns the number of the most recent block.
+* `getNumber(_fn)` Asynchronous
+
 
 **Synchronous Getters**: For each such item, there is also an asynchronous method, taking an additional parameter of the callback function, itself taking a single parameter of the synchronous method's return value and of the same name but prefixed with get and recapitalised, e.g. `getBalanceAt(_a, _fn)`.
 
