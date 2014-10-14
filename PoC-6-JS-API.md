@@ -15,18 +15,18 @@ In each case, they are interpreted as the number 4276803. To convert to or from 
 
 **Properties**: For each such item, there is also an asynchronous method, taking a parameter of the callback function, itself taking a single parameter of the property's return value and of the same name but prefixed with get and recapitalised, e.g. `getCoinbase(_fn)`.
 
-###### Coinbase
+###### coinbase
 * `coinbase` Coinbase address of the client.
 * `getCoinbase(_fn)` Asynchronous, returns coinbase address of the client.
 * `setCoinbase(_address, _fn)` Asynchronous, set new coinbase address.
 
-###### Listening
+###### listening
 
 * `listening` Actively listening for network connections.
 * `getListening(_fn)` Asynchronous, returns true if and only if the client is atively listening for network connections.
 * `setListening(_listening, _fn)` Asynchronous, set listening for network connections.
 
-###### Mining
+###### mining
 
 * `mining` Client is actively mining new blocks.
 * `getMining(_fn)` Asynchronous, returns true if and only if the client is actively mining new blocks.
