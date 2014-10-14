@@ -16,8 +16,11 @@ In each case, they are interpreted as the number 4276803. To convert to or from 
 **Properties**: For each such item, there is also an asynchronous method, taking a parameter of the callback function, itself taking a single parameter of the property's return value and of the same name but prefixed with get and recapitalised, e.g. `getCoinbase(_fn)`.
 
 * `coinbase` Returns the coinbase address of the client.
+* `setCoinbase(_address)` Set new coinbase address.
 * `listening` Returns true if and only if the client is actively listening for network connections.
+* `setListening(_listening)` Set if client should listen for network connections.
 * `mining` Returns true if and only if the client is actively mining new blocks.
+* `setMining(_mining)` Set if client should mine.
 * `gasPrice` Returns the special 256-bit number equal to the hard-coded testnet price of gas.
 * `key` Returns the special key-pair object corresponding to the preferred account owned by the client.
 * `keys` Returns a list of the special key-pair objects corresponding to all accounts owned by the client.
