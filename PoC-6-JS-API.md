@@ -80,6 +80,8 @@ In each case, they are interpreted as the number 4276803. To convert to or from 
 * `countAt(_a)` Returns the number of transactions send from the account of address given by `_a`.
 * `getCountAt(_a, _fn)` Asynchronous
 
+###### codeAt
+
 * `codeAt(_a)` Returns true if the account of address given by `_a` is a contract-account.
 * `getCodeAt(_a, _fn)` Asynchronous
 
