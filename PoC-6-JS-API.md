@@ -115,6 +115,8 @@ The block number you wish to query can be given either as an extra parameter (or
 
 **Watches and Message Filtering** Past messages may be filtered and their attributes inspected, and future messages (and the changes they implicitly bring) may be notified of.
 
+###### messages
+
 * `messages(_filter)`: Returns the list of messages in Ethereum matching the given `_filter`. The filter is an object including fields:
   * `earliest`: The number of the earliest block (-1 may be given to mean the most recent, currently mining, block).
   * `latest`: The number of the latest block (-1 may be given to mean the most recent, currently mining, block).
@@ -137,6 +139,10 @@ The block number you wish to query can be given either as an extra parameter (or
     * `coinbase`: The coinbase of the block in which the message takes place.
     * `block`: The hash of the block in which the message takes place.
     * `number`: The number of the block in which the message takes place.
+* `getMessages(_filter, _fn)`: Asynchronous
+
+###### watch
+
 * `watch(_filter)`: Creates a watch object to notify when the state changes in a particular way, given by `_filter`. Filter may be a message filter object, as defined above. It may also be either `'chain'` or `'pending'` to watch for changes in the chain or pending transactions respectively. Returns a watch object with the following methods:
   * `changed(_f)`: Installs a handler, `_f`, which is called when the state changes due to messages that fit `_filter`.
   * `messages()`: Returns the messages that fit `_filter`.
