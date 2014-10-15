@@ -50,7 +50,7 @@ In each case, they are interpreted as the number 4276803. To convert to or from 
 ###### peerCount
 
 * `peerCount` Returns the number of peers currently connected to the client.
-* `getPeerCount(_fn) Asynchronous
+* `getPeerCount(_fn)` Asynchronous
 
 ###### defaultBlock
 
