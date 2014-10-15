@@ -65,10 +65,23 @@ In each case, they are interpreted as the number 4276803. To convert to or from 
 
 **Synchronous Getters**: For each such item, there is also an asynchronous method, taking an additional parameter of the callback function, itself taking a single parameter of the synchronous method's return value and of the same name but prefixed with get and recapitalised, e.g. `getBalanceAt(_a, _fn)`.
 
+###### balanceAt
+
 * `balanceAt(_a)` Returns the balance of the account of address given by the address `_a`. For example, `eth.toDecimal(eth.balanceAt('0x1d916bed61249f6c12f3ca8b3f78b8f4cedbe24b'))` will return the balance (in Wei) for that account's address.
+* `getBalanceAt(_a, _fn)` Asynchronous
+
+###### stateAt
+
 * `stateAt(_a, _s)` Returns the value in storage at position given by the string `_s` of the account of address given by the address `_a`.
+* `getStateAt(_a, _s, _fn)` Asynchronous
+
+###### countAt
+
 * `countAt(_a)` Returns the number of transactions send from the account of address given by `_a`.
+* `getCountAt(_a, _fn)` Asynchronous
+
 * `codeAt(_a)` Returns true if the account of address given by `_a` is a contract-account.
+* `getCodeAt(_a, _fn)` Asynchronous
 
 The block number you wish to query can be given either as an extra parameter (or age if less than 1: you may use 0 to include pending transactions, use -1 to include only mined transactions &c.), or alternatively, you may use these without the extra parameter, in which case the state at the end of the most recently mined block will be used. This can be altered with the `defaultBlock` property.
 
