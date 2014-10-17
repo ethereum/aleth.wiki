@@ -1,6 +1,6 @@
 ### Who are you?
 
-I'm Gav - together with Jeffrey Wilcke and Vitalik Buterin, I'm one third of ÐΞV. ÐΞV is a UK software firm that is under a non-profit-making agreement with the Ethereum Foundation to create version 1.0 of the Web Three software stack. We three directors---who are ultimately responsible that the software is built and works---are the same three developers who designed and implemented the first working versions of the Ethereum clients.
+I'm Gav - together with Jeffrey Wilcke and Vitalik Buterin, I'm one third of the ultimate leadership of Ethereum ÐΞV. ÐΞV is a UK software firm that is under a non-profit-making agreement with the Ethereum Foundation to create version 1.0 of the Web Three software stack. We three directors---who are ultimately responsible that the software is built and works---are the same three developers who designed and implemented the first working versions of the Ethereum clients.
 
 ÐΞV is geographically split between London (where Gronnebaek and Tual are based) and Berlin (which hosts the main hub of ÐΞV). Though based in Zug, Switzerland, I have been involved most recently with the setup and operation of the Berlin side of things.
 
