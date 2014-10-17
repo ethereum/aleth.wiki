@@ -22,6 +22,8 @@ Externally to ÐΞV but supported by it are a number of other individuals and pr
 
 Furthermore the guys at [IMAPP](http://imapp.pl/en/), a software firm in Warsaw specialising in advanced languages and compilers deserve a great nod for their on-going efforts at using their considerable expertise in implementing a just-in-time (JIT) compiled version of the Ethereum virtual machine and making computationally-complex contracts a reasonably affordable possibility.
 
+Though I'm sure Jeff will make his own post on the goings-on over at his end, I will say that on a personal note I'm very happy that Alex van dde Sande (aka *avsa*) has joined us on a permanent basis. Alex is well known on the Ethereum forums and his mockups of what Web Three could look like were simply incredible in insight, technical knowledge and polish. As an accomplished UI & UX engineer, he'll be joining Jeff in taking Mist, the Ethereum browser forward and making it into what I hope will simultaneously be the most revolutionary and pleasing to use piece of new software in a very long time. 
+
 Finally, I must thank the EthereumJ (Java client) volunteer developers Roman Mandeleil and Nick Savers, both of whom have visited us in our prototype hub here in Berlin, and who work tirelessly to find different and innovative new ways of interpreting the formal protocol specification.
 
 We look forward to welcoming three more hires in the coming weeks, including some personnel with rather impressive and uniquely relevant backgrounds. More news on that next time.
