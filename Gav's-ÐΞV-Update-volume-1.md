@@ -20,7 +20,7 @@ Externally to ÐΞV but supported by it are a number of other individuals and pr
 
 Furthermore the guys at IMAPP, a software firm in Warsaw specialising in advanced languages and compilers deserve a great nod for their on-going efforts at using their considerable expertise in implementing a just-in-time (JIT) compiled version of the Ethereum virtual machine and making computationally-complex contracts a reasonably affordable possibility.
 
-Finally, I must thank the EthereumJ (Java client) volunteer developers Nick Savers and Roman Mandeleil, both of whom have visited us in our prototype hub here in Berlin, and who work tirelessly to find different and innovative new ways (inconsistent with our own) of interpreting the formal protocol specification.
+Finally, I must thank the EthereumJ (Java client) volunteer developers Nick Savers and Roman Mandeleil, both of whom have visited us in our prototype hub here in Berlin, and who work tirelessly to find different and innovative new ways of interpreting the formal protocol specification.
 
 We look forward to welcoming three more hires in the coming weeks, including some personnel with rather impressive and uniquely relevant backgrounds. More news on that next time.
 
