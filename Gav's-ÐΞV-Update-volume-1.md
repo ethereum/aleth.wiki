@@ -1,0 +1,57 @@
+### Who are you?
+
+I'm Gav - together with Jeffrey Wilcke and Vitalik Buterin, I'm one third of ÐΞV. ÐΞV is a UK software firm that is under a non-profit-making agreement with the Ethereum Foundation to create version 1.0 of the Web Three software stack. We three directors---who are ultimately responsible that the software is built and works---are the same three developers who designed and implemented the first working versions of the Ethereum clients.
+
+ÐΞV is geographically split between London (where Gronnebaek and Tual are based) and Berlin (which hosts the main hub of ÐΞV). Though based in Zug, Switzerland, I have been involved most recently with the setup and operation of the Berlin side of things.
+
+Since its inception in summer, we have been working to set up the technical side of the project, under which we include our communications, education and adoption team lead by Stephan Tual and helped by Mathias Gronnebaek for the organisation of operations.
+
+Aeron Buchanan was one of my first hires who, though originally brought on as a mathematical modeller, has been very successful in coordinating Berlin's various operations including helping set up the arduous process of getting a bank account, recruitment, financial juggling to get people paid, technical interviews and other tedious administration tasks; more recently he has also been helping sort out the UK side of things, too.
+
+I must acknowledge Brian Fabian Crane who helped connect us while in Berlin and made it possible for us to have a legal structure in place quickly. At present, the operation in Berlin is directed by our major PyEthereum contributor, Heiko Hees with Aeron being the essential point of control for all operations. Over time, we expect Aeron to get back to modelling and to find a suitable candidate for the day-to-day management of the hub.
+
+During our time in Berlin we've been very active in hiring (which as a process is considerably more arduous that you might think): Alex Leverington was our first hire and he flew to Berlin all the way from Texas to join the team. Alex has been engaged helping out with the Mac builds and making volunteer contributions since early in the year, so it's great that he wanted to step forward into a permanent role. Now Alex has been working on some of the internals of the C++ client (specifically the client multiplexing, allowing multiple Web Three applications to coexist on the same physical machine).
+
+Over the past few months we've recruited a few more people: Dr. Christian Reißweiner and Christoph Jentszch joined not long ago. Christian, who holds a PhD in Multiobjective Optimization and Language Equations is now engaged in prototyping and implementing the new domain-specific contract-authoring language that I proposed a while ago, Solidity. It didn't take me long to realise that Christoph, currently finishing his PhD in physics and who utterly loves writing unit tests, would be a great hire for sorting out our clients' interoperability issues. He has been leading our recent surge in getting the protocol in alignment for all clients through a comprehensive code-covering set of unit tests for the virtual machine operation.
+
+Our newest recruit, Marek Kotewicz, journeying to Berlin from from Poland, was an early Ethereum volunteer and enjoyed making contracts on some early C++ client prototypes. Coming from a Web-technology background (though being perfectly competent in C++), he has now started working on our C++/Javascript API, aiming towards full node.js integration to facilitate backend integration with existing web sites.
+
+Externally to ÐΞV but support by it are a number of other individuals and projects: I am very grateful to Tim Hughes, who continues to consult on our efforts at an ASIC-resistant proof-of-work algorithm, also implementing it in C++. Similarly, Caktux an early volunteer and maintainer of the Ncurses-based C++ Ethereum front-end neth has been invaluble (alongside Joris and Nick Savers) in getting a continuous integration system up and running. We are pleased to support both of them in their endeavours to make this project a success.
+
+Furthermore the guys at IMAPP, a software firm in Warsaw specialising in advanced languages and compilers deserve a great nod for their on-going efforts at using their considerable expertise in implementing a just-in-time (JIT) compiled version of the Ethereum virtual machine and making computationally-complex contracts a reasonably affordable possibility.
+
+Finally, I must thank the EthereumJ (Java client) volunteer developers Nick Savers and Roman Mandeleil, both of whom have visited us in our prototype hub here in Berlin, and who work tirelessly to find different and innovative new ways (inconsistent with our own) of interpreting the formal protocol specification.
+
+We look forward to welcoming three more hires in the coming weeks, including some personnel with rather impressive and uniquely relevant backgrounds. More news on that next time.
+
+### So what's happening in Berlin then?
+
+When we arrived at first we needed somewhere to be based out of: thanks to Brian, we were invited to the Rainmaking Loft, an excellent space for tech startups that need somewhere to spread their rug prior to world domination. Since August we've had a nice big desk their for our developers to work alongside our inimitable location scout, hub outfitter, project manager and interior designer rolled into one Sarah O'Neill.
+
+Sarah has worked tirelessly in finding our perfect location, our perfect contractors and our perfect fixtures and fittings and making it actually work. Right now as I write this at 4am EEST, she's probably up on eBay looking for a decent deal for office chairs or costing a well-placed dry wall. And what a job she has donen thus far. We will be based in probably the most perfect place we could hope for. Walking distance to two U-bahn stations, we're located on a quiet street adjacent to Oranienstraße and a central point of Kreuzberg. We're a short cycle ride from the centre of Berlin's mass and, in the opposite direction, from the beautiful canal and Neukölln. We have some lovely quiet bars and cafés on our sexy little street and a million and the new-tech area that is Kreuzberg at the end of it.
+
+Our new hub, designed and outfitted by her will be a 250m² cross of office, homely relaxation environment and (self-service) café---a new (and German-building-law-friendly) twist on the notion of the holon. We'll be able to host meetups and events, have a great area for working, and have ample collaboration space for any other Ethereum-aligned operations that would prefer not to pay coffee-tax for their power & wifi.
+
+Helping Aeron and me with administration, procurements and organisation, not to mention general German-speaking tasks, I must mention Lisa, as well.
+
+### And what have we been doing?
+
+Since beginning, ÐΞV's time has inevitably been wast^H^H^H^H spent wisely in bureaucracy, administration and red tape. It is impressive how much of a pain doing business in a perfectly well developed nation like Germany can be. Slowly (and thanks in no small part to Aeron) this tediousness is starting to let up. When not engaged in such matters, we've been pressing to get our most recent proof-of-concept releases out, PoC-5 and PoC-6. PoC-5 brought with it a number of important alterations to the Ethereum virtual machine and the core protocol. PoC-6 brought a 4-second block time (this is just for stress-testing; for the mainet we're aiming for a 10 second block time) and wonderfully fast parallel block-chain downloading. Furthermore we've been talking with various potential technology partners concerning the future of Swarm, our data distribution system, including with our good friend Juan Batiz-Benet (Vitalik & I got to know him while staying at his house in Silicon Valley for a week back in March).
+
+Speaking at a few meetings and conferences has taken time also. In my case, the keynote speaker at both Inside Bitcoin and Latin America's popular tech-fest Campus Party was an honour, as was the invitation to address the main hall at the wonderful University San Francisco of Quito. I hesitate to imagine the number of such engagements Vitalik has done during the same time period.
+
+More recently, I have been hard at work rewriting much of the networking code and altering the network protocol to truly split off the peer-to-peer portion of the code to make an abstract layer for all peer-to-peer applications, including those external to the Web Three project that wish to piggyback on the Ethereum peer network. I've also been getting PoC-7 up to scratch and more reliable, as well as upgrading my team's development processes which predictably were becoming a little too informal for an increasingly large team. We'll be moving towards a peer-reviewed (rather than Gav-reviewed) commit review process, we have a much more curated GitHub issue tracker, alongside an increasingly scrum-oriented project management framework (a switch to Pivotal Tracker is underway - everything public, of course). Most recently I've been working on the Whisper project, designing, developingm chewing things over and prototyping.
+
+Finally, we've also been making inroads into some well-known and some other not-so-well-known firms that can help us make our final core software as safe and secure as humanly possible. I'm sorry I can't go into anything more specific now, but this is one of our priorities.
+
+So there you have it. What's been happening.
+
+### And what's going to happen?
+
+ÐΞV, at present, has one mission: the completion of version 1.0 of the Ethereum client software which will enable the release of the genesis block. This will be done as soon as possible, though we will release the genesis block only when we (and many others in the security world) are happy that it is safe to do so: we are presently aiming to have it out sometime during this winter (i.e. between December 21st and March 21st). This will include at least a basic contract development environment (the focus of the work here in Berlin under myself), an advanced client based around Google's Chromium browser technology and several core Ðapps (the focus of the work under Jeff), and various command-line tools.
+
+We will take a very much fluid attitude to software development & release and incrementally roll out updates and improvements to our core suite of software over time. We don't want to keep you waiting with the release of the blockchain and so that is our development priority. You may be assured, it will be released just as soon as it is ready.
+
+So hold on to your hats! You'll be coding contracts and hacking society into new forms before you know it.
+
+Gav.
