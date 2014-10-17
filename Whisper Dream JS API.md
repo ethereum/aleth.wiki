@@ -23,43 +23,59 @@ broadcastWatch.arrived(function(m)
 		shh.post({ "from": eth.key, "to": m.from, "topic": [ eth.fromAscii(appName), m.from ], "payload": [ eth.fromAscii(myName) ], "ttl": 2, "priority": 500 });
 	}
 });
+```
 
-// Use cases:
-// No signature (from), no encryption (to): Anonymous broadcast; a bit like an anonymous subject-filtered twitter feed.
-shh.post({ "topic": t, "payload": p });
-// Signature (from), no encryption (to): Clear-signed broadcast; a bit like a normal twitter feed - anyone interested can see a particular identity is sendign particular stuff out to noone in particular.
-shh.post({ "from": eth.key, "topic": t, "payload": p });
-// No signature (from), encryption (to): Encrypted anonymous message; a bit like an anonymous drop-box - message is private to the owner of the dropbox. They can't tell from whom it is.
-shh.post({ "to": recipient, "topic": t, "payload": p });
-// Clear signature (from), encryption (to): Encrypted signed message; like a secure e-mail but advertising form whom it was sent. One identity tells another something - nobody else can read it. Everybody knows it came from the sender.
-shh.post({ "from": eth.key, "to": recipient, "topic": t, "payload": p });
-// Encrypted signature (sign), encryption (to): Encrypted signed message; like a secure e-mail. One identity tells another something - nobody else can read it. The recipient alone knows it came from the sender.
-shh.post({ "from": eth.key, "to": recipient, "topic": t, "payload": p });
+### Basic operation
 
-// Signature (from), encryption (to): Encrypted signed message; like a normal e-mail. One identity tells another something - nobody else can read it. The recipient knows it came from the sender.
-var list = shh.createShared(eth.key, [ recipient1, recipient2 ]);
-// ...which does...
-// [BEGIN]
+Post takes a JSON object containing four key parameters: 
+
+```
+shh.post({ "topic": t, "payload": p, "ttl": ttl, "priority": pri });
+```
+
+- `topic`, provided as either a list of items which is, during the packet construction, ameliorated into a single 256-bit secure hash, or the hash directly using the standard form of a hex string;
+- `payload`, provided similarly to topic but left as an unformatted byte array provides the data to be sent.
+- `ttl` is a time for the message to live on the network, specified in seconds. This defaults to 60.
+- `priority` is the amount of priority you want the packet to have on the network. It is specified in milliseconds of processing time on your machine. This defaults to 50.
+
+Three other attributes optionally specify the addressing: recipient (`to`), clear-signature (`from`), and encrypted signature (`sign`). The latter is meaningless unless a recipient has been specified.
+
+### Use cases
+- `shh.post({ "topic": t, "payload": p });` No signature, no encryption: Anonymous broadcast; a bit like an anonymous subject-filtered twitter feed.
+- `shh.post({ "from": eth.key, "topic": t, "payload": p });` Open signature, no encryption: Clear-signed broadcast; a bit like a normal twitter feed - anyone interested can see a particular identity is sending particular stuff out to no-one in particular.
+- `shh.post({ "to": recipient, "topic": t, "payload": p });` No signature, encryption: Encrypted anonymous message; a bit like an anonymous drop-box - message is private to the owner of the dropbox. They can't tell from whom it is.
+- `shh.post({ "from": eth.key, "to": recipient, "topic": t, "payload": p });` Secret signature, encryption: Encrypted signed message; like a secure e-mail. One identity tells another something - nobody else can read it. The recipient alone knows it came from the sender.
+
+In addition to the basic use cases, there will also be support for secure multi-casting. For this, you set up a group with `shh.newGroup`:
+
+```
+var group = shh.newGroup(eth.key, [ recipient1, recipient2 ]);
+```
+
+Then can use this as a recipient as you would normally:
+
+```
+shh.post({ "from": eth.key, "to": group, "topic": t, "payload": p });
+```
+
+The `newGroup` actually does something like:
+
+```
 var keypair = eth.newKeyPair();
 shh.post([ "from": eth.key, "to": recipient1, "topic": ["new_shared_key", recipient1], "payload": keypair.secret ]);
 shh.post([ "from": eth.key, "to": recipient2, "topic": ["new_shared_key", recipient2], "payload": keypair.secret ]);
 return keypair;
-// [END]
-shh.post({ "from": eth.key, "to": list, "topic": t, "payload": p });
-// the "new_shared_key" topic is a sub-band topic (intercepted by the Whisper protocol layer) which takes the key and adds it to the key database.
-// when a packet is addressed to list, it encrypts with list's public key.
-// list is not generally used for signing.
-
-// signature's message-hash is the hash of the PLAIN-TEXT message. sig is included in the actual packet.
-
-
-// topic is constructed from a number of components - this simply compresses (sha3 + crop) and arranges into a final 256-bit crypto-secure hash.
-// when composing filters, it's the same process. importantly, the same total number of components must be specified and in the same order.
-// however, some may be substituted by a null: this acts like a wildcard for that portion of the topic.
-
-// to filter on sender/recipient, they should be encoded within the topic by the sender.
-
 ```
+
+Here, the `"new_shared_key"` topic is a sub-band topic (intercepted by the Whisper protocol layer) which takes the key and adds it to the key database. When a packet is addressed to `group`, it encrypts with group's public key. `group` is not generally used for signing.
+
+When signing a message (one with a `from` parameter), the message-hash is the hash of the clear-text (unencrypted) payload.
+
+Topic is constructed from a number of components - this simply compresses (sha3 + crop) and arranges into a final 256-bit crypto-secure hash. When composing filters, it's the same process. Importantly, the same total number of components must be specified and in the same order. However, some may be substituted by a null: this acts like a wildcard for that portion of the topic.
+
+To filter on sender/recipient, they should be encoded within the topic by the sender.
+
+### Wire Protocol
 
 Messages are formed by the RLP from a number of attributes:
 ```
