@@ -6,7 +6,7 @@ I'm Gav - together with Jeffrey Wilcke and Vitalik Buterin, I'm one third of the
 
 Since its inception in summer, we have been working to set up the technical side of the project, under which we include our communications, education and adoption team lead by Stephan Tual and helped by Mathias Gronnebaek for the organisation of operations.
 
-Aeron Buchanan was one of my first hires who, though originally brought on as a mathematical modeller, has been very successful in coordinating Berlin's various operations including helping set up the arduous process of getting a bank account, recruitment, financial juggling to get people paid, technical interviews and other tedious administration tasks; more recently he has also been helping sort out the UK side of things, too.
+Aeron Buchanan, though originally brought on as a mathematical modeller, has been very successful in coordinating Berlin's various operations including helping set up the arduous process of getting a bank account, recruitment, financial juggling to get people paid, technical interviews and other tedious administration tasks; more recently he has also been helping sort out the UK side of things, too.
 
 I must acknowledge Brian Fabian Crane who helped connect us while in Berlin and made it possible for us to have a legal structure in place quickly. At present, the operation in Berlin is directed by our major PyEthereum contributor, Heiko Hees with Aeron being the essential point of control for all operations. Over time, we expect Aeron to get back to modelling and to find a suitable candidate for the day-to-day management of the hub.
 
