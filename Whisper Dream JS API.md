@@ -2,7 +2,7 @@
 var appName = "My silly app!";
 var myName = "Gav Would";
 
-shh.post({ "from": eth.key, "topic": [ eth.fromAscii(appName) ], "payload": [ myName, eth.fromAscii("What is your name?") ] });
+shh.post({ "from": eth.key, "topic": [ eth.fromAscii(appName) ], "payload": [ myName, eth.fromAscii("What is your name?") ], "ttl": 100, "priority": 1000 });
 
 var replyWatch = shh.watch({ "filter": [ eth.fromAscii(appName), eth.secretToAddress(eth.key) ] });
 // could be filter: [eth.fromAscii(appName), null] if we wanted to filter all such messages for this app, but we'd be unable to read the contents.
@@ -20,7 +20,7 @@ broadcastWatch.arrived(function(m)
 	{
 		// new message m: someone's asking for our name. Let's tell them.
 		console.log("Broadcast from " + eth.toAscii(m.payload).substr(0, 32) + "; replying to tell them our name.");
-		shh.post({ "from": eth.key, "to": m.from, "topic": [ eth.fromAscii(appName), m.from ], "payload": [ eth.fromAscii(myName) ] });
+		shh.post({ "from": eth.key, "to": m.from, "topic": [ eth.fromAscii(appName), m.from ], "payload": [ eth.fromAscii(myName) ], "ttl": 2, "priority": 500 });
 	}
 });
 
@@ -31,7 +31,9 @@ shh.post({ "topic": t, "payload": p });
 shh.post({ "from": eth.key, "topic": t, "payload": p });
 // No signature (from), encryption (to): Encrypted anonymous message; a bit like an anonymous drop-box - message is private to the owner of the dropbox. They can't tell from whom it is.
 shh.post({ "to": recipient, "topic": t, "payload": p });
-// Encrypted signature (from), encryption (to): Encrypted signed message; like a normal e-mail. One identity tells another something - nobody else can read it. The recipient alone knows it came from the sender.
+// Clear signature (from), encryption (to): Encrypted signed message; like a secure e-mail but advertising form whom it was sent. One identity tells another something - nobody else can read it. Everybody knows it came from the sender.
+shh.post({ "from": eth.key, "to": recipient, "topic": t, "payload": p });
+// Encrypted signature (sign), encryption (to): Encrypted signed message; like a secure e-mail. One identity tells another something - nobody else can read it. The recipient alone knows it came from the sender.
 shh.post({ "from": eth.key, "to": recipient, "topic": t, "payload": p });
 
 // Signature (from), encryption (to): Encrypted signed message; like a normal e-mail. One identity tells another something - nobody else can read it. The recipient knows it came from the sender.
@@ -56,4 +58,26 @@ shh.post({ "from": eth.key, "to": list, "topic": t, "payload": p });
 // however, some may be substituted by a null: this acts like a wildcard for that portion of the topic.
 
 // to filter on sender/recipient, they should be encoded within the topic by the sender.
+
 ```
+
+Messages are formed by the RLP from a number of attributes:
+```
+[
+  timestamp: u32,
+  ttl: u32,
+  [v: u8, r: u256, s: u256],
+  topic: h256,
+  payload: bytes,
+  nonce: h256
+]
+```
+
+Messages are forwarded favouring several attributes:
+- The magnitude of the hash (interpreted as a BE-encoded value): the smaller, the higher the priority.
+- The TTL: the smaller, the higher the priority.
+- The size of the payload: the smaller, the higher the priority.
+- If the signature is clear, then according to the magnitude of the address (interpreted as a big-endian encoded value): the smaller, the higher the priority.
+
+Any messages that arrive with a `timestamp` after the present time are immediately discarded. Any messages whose `timestamp + ttl` is before the present time are also discarded.
+
