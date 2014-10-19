@@ -58,7 +58,7 @@ sudo apt-get install qtbase5-dev qt5-default qtdeclarative5-dev libqt5webkit5-de
 
 To enable the remote-JavaScript API:
 ```
-sudo apt-get install libcurl4-openssl-dev
+sudo apt-get install libcurl4-openssl-dev libjsoncpp-dev libargtable2-dev libboost-test-dev cmake
 ```
 
 For convenience, here's all the above compacted into a single command:
@@ -66,7 +66,8 @@ For convenience, here's all the above compacted into a single command:
 sudo apt-get install build-essential g++-4.8 git cmake libgmp-dev \
 libboost-all-dev automake unzip libtool libleveldb-dev yasm libminiupnpc-dev \
 libreadline-dev scons libncurses5-dev qtbase5-dev qt5-default qtdeclarative5-dev \
-libqt5webkit5-dev libcurl4-openssl-dev
+libqt5webkit5-dev\
+libcurl4-openssl-dev libjsoncpp-dev libargtable2-dev libboost-test-dev cmake
 ```
 
 ### Wheezy 13.04 and Saucy 13.10
@@ -135,10 +136,11 @@ cd ..
 To enable the remote-JavaScript API functionality, you must have the JSON-RPC library installed:
 ```
 git clone git://github.com/cinemast/libjson-rpc-cpp.git
+mkdir -p libjson-rpc-cpp/build
 cd libjson-rpc-cpp/build
 cmake .. && make
-sudo make install
-sudo ldconfig
+sudo make install   #Not required, but makes it easier to use
+sudo ldconfig       #only required for linux
 cd ../../
 ```
 
