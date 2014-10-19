@@ -233,7 +233,7 @@ cmake .. -DCMAKE_BUILD_TYPE=Debug -DVMTRACE=1 -DPARANOIA=1 && make
 Command line interface client (see [[Using Ethereum CLI Client]]):
 
 ```
-cd eth
+cd ~/cpp-ethereum/build/eth
 ./eth
 ```
 
@@ -242,7 +242,7 @@ Once done, you might then [[Configure a Server]] and start a [[Local Test Net]].
 Start AlethZero to run the experimental Ethereum GUI client (also see [[Using AlethZero]]).
 
 ```
-cd alethzero
+cd ~/cpp-ethereum/build/alethzero
 ./alethzero
 ```
 If you're updating from a previous version and you find you get errors when running, delete your old block chain before restarting:
