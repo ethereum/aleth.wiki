@@ -38,12 +38,12 @@ Install the package dependencies. This is slightly different between Ubuntu vers
 
 For the essentials; you need only this if you're only wanting the LLL & Serpent tools:
 ```
-sudo apt-get install build-essential g++-4.8 git cmake libboost-all-dev
+sudo apt-get install build-essential g++-4.8 git cmake libboost-all-dev libleveldb-dev
 ```
 
 For the main Ethereum library and GUI clients:
 ```
-sudo apt-get install automake unzip libgmp-dev libtool libleveldb-dev yasm libminiupnpc-dev libreadline-dev scons
+sudo apt-get install automake unzip libgmp-dev libtool yasm libminiupnpc-dev libreadline-dev scons
 ```
 
 For the NCurses-based GUI:
