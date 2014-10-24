@@ -7,7 +7,6 @@
 
 ### Codebase
 * [[Overview]]
-* [[TODO]]
 * [[Namespaces]]
 * [[House style]]
 * [Coding Standards](https://raw.githubusercontent.com/ethereum/cpp-ethereum/develop/CodingStandards.txt)
