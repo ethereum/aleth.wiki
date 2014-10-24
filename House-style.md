@@ -16,6 +16,6 @@ if (auto i = wei.lock())
 }
 ```
 
-By and large, expression length (in c++ characters) should be proportional to expression side-effects or importance of meaning. Expressions that are language syntax and have little state-progression content should be reduced as much as the language sensibly allows.
+By and large, expression length (in characters or lines of source code) should be proportional to expression side-effects or importance of meaning. Expressions that are language syntax and have little state-progression content should be reduced as much as the language sensibly allows.
 
 Variable declarations are mostly language syntax and thus should be compacted as much as possible.
