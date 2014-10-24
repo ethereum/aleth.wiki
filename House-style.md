@@ -3,9 +3,11 @@
 Prefer combining `if` and a bool-castable declaration used within the body. e.g.
 ```
 weak_ptr<int> wi;
+
 // Good
 if (auto i = wei.lock())
     ++*i;
+
 // Less good:
 {
   auto i = wei.lock();
