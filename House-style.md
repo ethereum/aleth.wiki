@@ -1,6 +1,6 @@
 ### The house style guide
 
-Prefer combining `if` and a bool-castable declaration used within the body. e.g.
+Prefer combining `if` and a `bool`-castable declaration used within the body. e.g.
 ```
 weak_ptr<int> wi;
 
