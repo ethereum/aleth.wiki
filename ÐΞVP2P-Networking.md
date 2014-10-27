@@ -1,4 +1,4 @@
-NOTE: See [Wire Protocol](https://github.com/ethereum/wiki/wiki/Wire-Protocol) for the current protocol definition.
+NOTE: See [Wire Protocol](https://github.com/ethereum/wiki/wiki/ÐΞVp2p-Wire-Protocol) for the current protocol definition.
 
 ### Goals
 
