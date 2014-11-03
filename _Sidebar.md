@@ -17,6 +17,9 @@
 * [[Configure a Server]]
 * [[Local Test Net]]
 
+### Authoring on Poc-7
+* [Javasript API](https://github.com/ethereum/wiki/wiki/JavaScript-API)
+
 ### Authoring on PoC-6
 * [[LLL PoC 6]]
 * [LLL Examples for PoC 6](LLL Examples for PoC 5)
