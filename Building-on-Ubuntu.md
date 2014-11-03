@@ -137,9 +137,11 @@ cd ..
 
 To enable the remote-JavaScript API functionality, you must have the JSON-RPC library installed:
 ```
-git clone https://github.com/cinemast/libjson-rpc-cpp/tree/d7b561eb48360ed031c2096ee9a4e1a4a6a7f360
-mkdir -p libjson-rpc-cpp/build
-cd libjson-rpc-cpp/build
+git clone https://github.com/cinemast/libjson-rpc-cpp
+cd libjson-rpc-cpp
+git reset --hard d7b561eb48360ed031c2096ee9a4e1a4a6a7f360
+mkdir -p build
+cd build
 cmake .. && make
 sudo make install   #Not required, but makes it easier to use
 sudo ldconfig       #only required for linux
