@@ -132,6 +132,7 @@ cd ..
 ## JSONRPC (from source)
 
 *NOT NEEDED IF YOU JUST WANT SERPENT/LLL TOOLS*
+
 *REQUIRED FOR ALETHZERO*
 
 To enable the remote-JavaScript API functionality, you must have the JSON-RPC library installed:
