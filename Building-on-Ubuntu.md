@@ -66,7 +66,7 @@ For convenience, here's all the above compacted into a single command:
 sudo apt-get install build-essential g++-4.8 git cmake libgmp-dev \
 libboost-all-dev automake unzip libtool libleveldb-dev yasm libminiupnpc-dev \
 libreadline-dev scons libncurses5-dev qtbase5-dev qt5-default qtdeclarative5-dev \
-libqt5webkit5-dev\
+libqt5webkit5-dev \
 libcurl4-openssl-dev libjsoncpp-dev libargtable2-dev libboost-test-dev cmake
 ```
 
