@@ -135,7 +135,10 @@ cd ..
 
 *REQUIRED FOR ALETHZERO*
 
-To enable the remote-JavaScript API functionality, you must have the JSON-RPC library installed:
+To enable the remote-JavaScript API functionality, you must have the JSON-RPC library installed.
+
+If you have jsonrpc-cpp installed and have issues with building. Please remove jsonrpc-cpp library and follow this steps again:
+
 ```
 git clone https://github.com/cinemast/libjson-rpc-cpp
 cd libjson-rpc-cpp
