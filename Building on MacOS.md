@@ -40,7 +40,7 @@ If you have jsonrpc-cpp installed and have issues with building. Please remove j
 ```
 git clone https://github.com/cinemast/libjson-rpc-cpp
 cd libjson-rpc-cpp
-git reset --hard d7b561eb48360ed031c2096ee9a4e1a4a6a7f360
+git reset --hard eaca2481e2889d5a5b748383fb02b1d395969cd4
 mkdir -p build
 cd build
 cmake .. && make
