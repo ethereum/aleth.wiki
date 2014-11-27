@@ -2,12 +2,16 @@ Solidity is a high-level language whose syntax is similar to that of Javascript 
 Ethereum Virtual Machine. This
 tutorial provides a basic introduction to Solidity and assumes some knowledge of
 the Ethereum Virtual Machine and programming in general. For more details,
-please see the Solidity specficiation (yet to be written).
+please see the Solidity specficiation (yet to be written). This tutorial does not cover features like
+the natural language documentation or formal verification and is also not meant as a final specification
+of the language.
 
 You can start using [Solidity in your browser](http://chriseth.github.io/cpp-ethereum),
 with no need to download or compile anything. This application only supports
 compilation - if you want to run the code or inject it into the blockchain, you
 have to use a client like AlethZero.
+
+
 
 ## Simple Example
 
@@ -67,6 +71,12 @@ modify the state of the contract (note that this is not yet enforced, though).
 In Solidity, return "parameters" are named and essentially create a local
 variable. So to return the balance, we could also just use `balance =
 balances[addr];` without any return statement.
+
+## Comments
+
+Sigle-line comments (`//`) and multi-line comments (`/*...*/`) are possible, while
+triple-slash comments (`///`) right in front of function declarations introduce NatSpec
+comments (which are not covered here).
 
 ## Types
 
