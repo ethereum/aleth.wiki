@@ -200,8 +200,8 @@ contract CrowdFunding {
   uint numCampaigns;
   mapping (uint => Campaign) campaigns;
   function newCampaign(address beneficiary, uint goal) returns (uint campaignID) {
-    campaignID = numCampaigns++;
-    Campaign c = campaigns[campaignID];
+    campaignID = numCampaigns++; // campaignID is return variable
+    Campaign c = campaigns[campaignID];  // assigns reference
     c.beneficiary = beneficiary;
     c.fundingGoal = goal;
   }
@@ -218,6 +218,7 @@ contract CrowdFunding {
       return false;
     c.beneficiary.send(c.amount);
     c.amount = 0;
+    return true;
   }
 }
 ```
