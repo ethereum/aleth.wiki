@@ -154,7 +154,7 @@ namespace.
 ## Functions on addresses
 
 It is possible to query the balance of an address using the property `balance`
-and to send Ether to an address using the `send` function:
+and to send Ether (in units of wei) to an address using the `send` function:
 
 ```
 address x = 0x123;
