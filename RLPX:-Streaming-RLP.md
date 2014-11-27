@@ -142,6 +142,7 @@ If underflow_bytes > 0
 
 
 #### Recommended Reading
+* [SPDY Protocol Spec V3](http://www.chromium.org/spdy/spdy-protocol/spdy-protocol-draft3-1)
 * [The BitTorrent Protocol Specification](http://www.bittorrent.org/beps/bep_0003.html)
 * [Queues Don't Fix Overload](http://ferd.ca/queues-don-t-fix-overload.html)
 * [Amazon's Dynamo](http://www.allthingsdistributed.com/2007/10/amazons_dynamo.html)
