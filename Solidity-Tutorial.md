@@ -74,7 +74,7 @@ balances[addr];` without any return statement.
 
 ## Comments
 
-Sigle-line comments (`//`) and multi-line comments (`/*...*/`) are possible, while
+Single-line comments (`//`) and multi-line comments (`/*...*/`) are possible, while
 triple-slash comments (`///`) right in front of function declarations introduce NatSpec
 comments (which are not covered here).
 
@@ -106,7 +106,7 @@ doing, an explicit type conversion is sometimes possible:
 
 ```
 int8 y = -3;
-uint x = uint(x);
+uint x = uint(y);
 ```
 
 At the end of this code snippet, `x` will have the value `0xfffff..fd` (64 hex
