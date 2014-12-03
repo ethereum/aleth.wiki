@@ -6,7 +6,7 @@
 Facilitate multiple modes of communication over a generic transport, while also providing out-of-band control channels to both transport and sub-protocols. This provides an ideal protocol and groundwork for encrypted and multiplexed wireline communication which is robust and stochastic. Multiplexing is performed such that shared flows of data over the same connection cannot affect other flows anymore than what would be caused by normal network congestion.
 
 ### Overview
-Messages are prefixed with variable RLP headers and delivered via multiplexed frames. RLPX builds upon (modifies) the existing DEVp2p Wire Protocol, adaptive message IDs, and the cpp-ethereum/ethereumx RLP-based RPC server. RLPX adds flow control, wireline encryption, and sub-protocol channels.
+Messages are prefixed with variable RLP headers and delivered via multiplexed frames. RLPX adds flow control, wireline encryption, and sub-protocol channels.
 
 #### Changes
 * move packet-type out of payload RLP
@@ -14,19 +14,6 @@ Messages are prefixed with variable RLP headers and delivered via multiplexed fr
 * the baseline protocol reserves the first packet type for future control frames
 * each sub-protocol may reserve it's first packet type for control frames
 * multiplexing strategy
-
-Current DEVp2p packet: sync-token || payload-size || payload  
-Current DEVp2p payload: [packet-type, ...]
-
-DEVp2p over RLPX packet: payload-size || header || payload  
-header of message frame: packet-type  
-header of channel bytestream: channel-id  
-packet-type of subprotocol messages: subprotocol-packet-type + subprotocol-offset + 1  
-packet-type of subprotocol control messages: subprotocol-packet-type + subprotocol-offset  
-header of first chunked message frame: [packet-type, message-id, total-payload-size]  
-header of chunked message frames: [packet-type, message-id]  
-
-*Details of multiplexing implementation are below*
 
 #### Why?
 TL;DR - DApp networking, security, privacy, performance, and fairness
