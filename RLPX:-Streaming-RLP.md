@@ -1,7 +1,4 @@
 
-*Note: * This is a draft and will be finalize ~Nov 21st.
-
-
 ### Goal
 Facilitate multiple modes of communication over a generic transport, while also providing out-of-band control channels to both transport and sub-protocols. This provides an ideal protocol and groundwork for encrypted and multiplexed wireline communication which is robust and stochastic. Multiplexing is performed such that shared flows of data over the same connection cannot affect other flows anymore than what would be caused by normal network congestion.
 
