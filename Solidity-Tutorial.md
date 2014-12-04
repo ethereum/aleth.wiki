@@ -58,19 +58,19 @@ contract Coin {
 
 This contract introduces some new concepts. One of them is the `address` type,
 which is a 160 bit value that does not allow any arithmetic operations.
-Furthermore, the state variable `balances` is of a complex datatype that maps
+Furthermore, the state variable `balance` is of a complex datatype that maps
 addresses to unsigned integers. Mappings can be seen as hashtables which are
 virtually initialized such that every possible key exists and is mapped to a
 value whose byte-representation is all zeros. The special function `Coin` is the
 constructor which is run during creation of the contract and
 cannot be called afterwards. It permanently stores the address of the person creating the
 contract: Together with `tx` and `block`, `msg` is a magic global variable that
-contains some properties which allow access to the outside world.
+contains some properties which allow access to the world outside of the contract.
 The function `queryBalance` is declared `const` and thus is not allowed to
 modify the state of the contract (note that this is not yet enforced, though).
 In Solidity, return "parameters" are named and essentially create a local
-variable. So to return the balance, we could also just use `balance =
-balances[addr];` without any return statement.
+variable. So to return the balance, we could also just use `bal =
+balance[addr];` without any return statement.
 
 ## Comments
 
@@ -100,7 +100,6 @@ Furthermore, unsigned integers can be converted to hashes of the same or larger
 size, but not vice-versa. Any type that can be converted to `hash160` can also
 be converted to `address`.
 
-
 If the compiler does not allow implicit conversion but you know what you are
 doing, an explicit type conversion is sometimes possible:
 
@@ -124,8 +123,9 @@ parameters or return parameters.
 
 ## Control structures
 
-All of the control structures from C/JavaScript are available in Solidity
-except for `switch` (not planned) and `for` (will be implemented soon). So
+Most of the control structures from C/JavaScript are available in Solidity
+except for `switch` (not planned), `for` (will be implemented soon), `goto`
+(note that it's called Solidity). So
 there is: `if`, `else`, `while`, `break`, `continue`, `return`. Note that there
 is no type conversion from non-boolean to boolean types as there is in C and
 JavaScript, so `if (1) { ... }` is _not_ valid Solidity.
