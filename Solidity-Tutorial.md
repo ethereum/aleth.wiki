@@ -227,3 +227,25 @@ The contract does not provide the full functionality of a crowdfunding
 contract, but it contains the basic concepts necessary to understand structs.
 Struct types can be used as value types for mappings and they can itself
 contain mappings (even the struct itself can be the value type of the mapping, although it is not possible to include a struct as is inside of itself). Note how in all the functions, a struct type is assigned to a local variable. This does not copy the struct but only store a reference so that assignments to members of the local variable actually write to the state.
+
+## Esoteric Features
+
+There are some types in Solidity's type system that have no counterpart in the syntax. One of these types are the types of functions. But still, using `var` it is possible to have local variables of these types:
+
+```
+contract FunctionSelector {
+  function select(bool useB, uint x) returns (uint z) {
+    var f = a;
+    if (useB) f = b;
+    return f(x);
+  }
+  function a(uint x) returns (uint z) {
+    return x * x;
+  }
+  function b(uint x) returns (uint z) {
+    return 2 * x;
+  }
+}
+```
+
+Calling `select(false, x)` will compute `x * x` and `select(true, x)` will compute `2 * x`.
