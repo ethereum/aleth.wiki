@@ -16,7 +16,7 @@ All C++-team members should conform to this development methodology.
 
 The C++ coding style is defined in github.com/ethereum/cpp-ethereum/Coding Standards.txt. It should be read thoroughly, understood and respected at all times.
 
-### No Warnings, cpp-list
+### No Warnings, cpp-lint
 
 All patches submitted and merged must compile on all platforms with no warnings. cpp-lint should analyse it and find no issues (false positives notwithstanding).
 
