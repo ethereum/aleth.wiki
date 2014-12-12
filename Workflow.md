@@ -12,6 +12,12 @@ To ensure a high and consistent standard of code, the C++ team employs:
 
 All C++-team members should conform to this development methodology.
 
+### Initiation
+
+Everyone should have a GitHub account and possibly PT account. Usage of Waffle comes from signing in through the GitHub account. Communication is done mostly through Skype, though IRC will be used increasingly.
+
+Make sure you ask Gavin for your GtHub account to be added to the cpp-repository, and for the PT account to be added to your project as required. Any team member may add you to the Skype groups as required. You should at least be in: Berlin Coders and ETHDEV on Skype and #ethereum-dev on IRC.
+
 ### Coding Style
 
 The C++ coding style is defined [here](https://raw.githubusercontent.com/ethereum/cpp-ethereum/develop/CodingStandards.txt). It should be read thoroughly, understood and respected at all times.
