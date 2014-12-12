@@ -40,5 +40,5 @@ No patch should be submitted unless it builds cleanly on all platforms of the CI
 
 As a team member you and anyone else in your project should, as a whole, elect to use either Pivotal Tracker (a SCRUM-like time & task tracking system that works in parallel to GitHub's issues tracker) or Waffle (a Kanban-like task tracking system that works on top of GitHub's issues tracker).
 
-You must use on or the other.
+You must use one or the other.
 
