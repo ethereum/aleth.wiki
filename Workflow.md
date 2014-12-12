@@ -22,4 +22,23 @@ All patches submitted and merged must compile on all platforms with no warnings.
 
 ### Peer Review
 
-Our peer review process presently involves: submitting a GHPR (GitHub Pull Request) to the main repository, tagging it with "needsreview", enrolling another team member to review the PR and wait until they switch the tag with "looksgood" or "gotissues". In the case of "gotissues", alter the PR to address the issues and repeat. In the case of "looksgood", 
+Our peer review process presently involves: submitting a GHPR (GitHub Pull Request) to the main repository, tagging it with "needsreview", enrolling another team member to review the PR and wait until they switch the tag with "looksgood" or "gotissues". In the case of "gotissues", alter the PR to address the issues and repeat. In the case of "looksgood", it will be reviewed by me, potentially go through the "gotissues" cycle again and eventually be merged into the develop branch.
+
+Once we are happy that develop branch is stable attains a particular milestone, we merge into master branch which automatically updates all of the download links on the website.
+
+### Testing
+
+All self-contained units should include a suite of unit tests. Protocol additions should have the test data be in the tests repository. All other components should have a set of custom tests in the tests directory.
+
+When unit tests are difficult, integration tests should be included in the same place.
+
+### CI
+
+No patch should be submitted unless it builds cleanly on all platforms of the CI system. Real Soon Now™ this will be implemented automatically.
+
+### Agile PM
+
+As a team member you and anyone else in your project should, as a whole, elect to use either Pivotal Tracker (a SCRUM-like time & task tracking system that works in parallel to GitHub's issues tracker) or Waffle (a Kanban-like task tracking system that works on top of GitHub's issues tracker).
+
+You must use on or the other.
+
