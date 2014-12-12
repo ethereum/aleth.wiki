@@ -6,6 +6,7 @@
 * [[Serpent LLL Only Build]]
 
 ### Codebase
+* [[Workflow]] **READ THIS FIRST**
 * [[Overview]]
 * [[Namespaces]]
 * [[House style]]
