@@ -52,3 +52,6 @@ You must use one or the other.
 
 Fix things in the code base as you see them. If you see a bug, even if it's not your "territory", treat the whole code as your responsibility and fix. Same goes for coding style. And documentation. And tests. And code reviews.
 
+### Language
+
+In general use British English, and keep thesaurus.com handy for helping with nomenclature.
