@@ -14,7 +14,7 @@ All C++-team members should conform to this development methodology.
 
 ### Coding Style
 
-The C++ coding style is defined in github.com/ethereum/cpp-ethereum/Coding Standards.txt. It should be read thoroughly, understood and respected at all times.
+The C++ coding style is defined (here)[https://raw.githubusercontent.com/ethereum/cpp-ethereum/develop/CodingStandards.txt]. It should be read thoroughly, understood and respected at all times.
 
 ### No Warnings, cpp-lint
 
