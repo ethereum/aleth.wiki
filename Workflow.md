@@ -48,3 +48,7 @@ As a team member you and anyone else in your project should, as a whole, elect t
 
 You must use one or the other.
 
+### In General
+
+Fix things in the code base as you see them. If you see a bug, even if it's not your "territory", treat the whole code as your responsibility and fix. Same goes for coding style. And documentation. And tests. And code reviews.
+
