@@ -26,7 +26,7 @@ sudo apt-get install libjsoncpp-dev libargtable2-dev
 Not all packages are provided in the main Ubuntu repository, those you'll get from the Ethereum PPA:
 ```
 sudo apt-get install software-properties-common
-sudo add-apt-repository ppa:ethereum/ethereum
+sudo add-apt-repository ppa:ethereum/ethereum-dev
 sudo apt-get update
 sudo apt-get install libcryptopp-dev libjson-rpc-cpp-dev
 ```
