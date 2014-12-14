@@ -1,76 +1,118 @@
-(NOTE: These are the client build instructions. For building just the language components, see [[Serpent LLL Only Build]])
+(NOTE: As of December, 14th these are documentations for the develop branch of cpp-ethereum and the upcoming master branch.)
 
-Below are the build instructions for the latest versions of Ubuntu. Older versions or Ubuntu-based distributions like [Linux Mint](http://www.linuxmint.com/) should work very similarly, but they may need updated buildtools.
+Below are the build instructions for the latest versions of Ubuntu. The best supported platform as of December 2014 is Ubuntu 14.04, 64 bit. All our tests are done with this version. Community contributions for other versions are welcome!
 
-Note: The best supported platform as of June 2014 is Ubuntu 14.04. Documentation for older versions may be patchy and you are encouraged to update this guide with improvements according to your experiences.
+# Building for Ubuntu 14.04, 64 bit
 
-### Table of Contents
-- [Install dependencies](#user-content-install-dependencies)
-	- [From repositories](#user-content-from-repositories)
-		- [Trusty 14.04](#user-content-trusty-1404)
-		- [Wheezy 13.04 and Saucy 13.10](#user-content-wheezy-1304-and-saucy-1310)
-			- [Web Install Qt version >= 5.2](#user-content-web-install-qt-version--52)
-		- [Precise 12.04](#user-content-precise-1204)
-- [Compile additional dependencies](#user-content-compile-additional-dependencies)
-	- [Cryptopp 5.6.2 (from source)](#user-content-cryptopp-562-from-source)
-	- [JSONRPC (from source)](#user-content-jsonrpc-from-source)
-	- [Unit tests support](#user-content-unit-tests-support)
-- [Choose your source](#user-content-choose-your-source)
-- [Build](#user-content-build)
-	- [Building Serpent/LLL tools](#user-content-building-serpentlll-tools)
-	- [Building the client](#user-content-building-the-client)
-- [Start your client](#user-content-start-your-client)
-
-# Install dependencies
+## Install dependencies
 
 Before you can build the source, you need several tools and dependencies for the application to get started.
-
-## From repositories
 
 Before you begin, update your repositories:
 ```
 sudo apt-get update && sudo apt-get upgrade
 ```
 
-Install the package dependencies. This is slightly different between Ubuntu versions.
+You'll need to install the following develop packages.
 
-### Trusty 14.04 
-
-For the essentials; you need only this if you're only wanting the LLL & Serpent tools:
 ```
-sudo apt-get install build-essential g++-4.8 git cmake libboost-all-dev libleveldb-dev
-```
-
-For the main Ethereum library and GUI clients:
-```
-sudo apt-get install automake unzip libgmp3-dev libgmp-dev libtool yasm libminiupnpc-dev libreadline-dev scons
+apt-get install build-essential g++-4.8 git cmake libboost-all-dev
+apt-get install automake unzip libgmp-dev libtool libleveldb-dev yasm libminiupnpc-dev libreadline-dev scons
+apt-get install libncurses5-dev libcurl4-openssl-dev wget
+apt-get install qtbase5-dev qt5-default qtdeclarative5-dev libqt5webkit5-dev
+apt-get install libjsoncpp-dev libargtable2-dev
 ```
 
-For the NCurses-based GUI:
+Not all packages are provided in the main Ubuntu repository, those you'll get from the Ethereum PPA:
 ```
-sudo apt-get install libncurses5-dev 
-```
-
-For the Qt-based GUIs:
-```
-sudo apt-get install qtbase5-dev qt5-default qtdeclarative5-dev libqt5webkit5-dev
+apt-get install software-properties-common
+add-apt-repository ppa:ethereum/ethereum
+apt-get update
+apt-get install libcryptopp-dev libjson-rpc-cpp-dev
 ```
 
-To enable the remote-JavaScript API:
+## Choose your source
+
+First grab/unpack the sources. If you want to build the latest version, clone the repository:
 ```
-sudo apt-get install libcurl4-openssl-dev libjsoncpp-dev libargtable2-dev libboost-test-dev cmake
+git clone https://github.com/ethereum/cpp-ethereum
+cd cpp-ethereum
+git checkout develop
 ```
 
-For convenience, here's all the above compacted into a single command:
+If you have a prepackaged source distribution, then simply unpack:
 ```
-sudo apt-get install build-essential g++-4.8 git cmake libgmp-dev \
-libboost-all-dev automake unzip libtool libleveldb-dev yasm libminiupnpc-dev \
-libreadline-dev scons libncurses5-dev qtbase5-dev qt5-default qtdeclarative5-dev \
-libqt5webkit5-dev \
-libcurl4-openssl-dev libjsoncpp-dev libargtable2-dev libboost-test-dev cmake
+tar xjf cpp-ethereum-<version>.tar.bz2
+cd cpp-ethereum-<version>
 ```
 
-### Wheezy 13.04 and Saucy 13.10
+## Build
+
+Create and configure the build environment and the build inside the cpp-ethereum directory:
+```
+mkdir build
+cd build
+cmake ..
+```
+
+Optional: You can configure the build in several ways by passing parameters to the cmake command above:
+```
+cmake .. -DCMAKE_BUILD_TYPE=Release # Compile without debugging support, enable Compiler optimizations
+cmake .. -DCMAKE_BUILD_TYPE=Debug -DVMTRACE=1 -DPARANOIA=1 && make # VM tracing (useful for cross-implementation VM debugging) and additional run-time checks can be enabled
+```
+
+
+Now, build the full source tree: 
+```
+make
+```
+
+## Start your client
+
+Command line interface client (see [[Using Ethereum CLI Client]]):
+
+```
+cd ~/cpp-ethereum/build/eth
+./eth
+```
+
+Once done, you might then [[Configure a Server]] and start a [[Local Test Net]].
+
+Optional: To test that the JSON RPC interface is working after you launched `eth`, check the coinbase with cURL:
+```
+curl -X POST --data '{"jsonrpc": "2.0","method": "coinbase","params": null,"id": 1}' http://localhost:8080
+```
+
+
+Start AlethZero to run the experimental Ethereum GUI client (also see [[Using AlethZero]]).
+
+```
+cd ~/cpp-ethereum/build/alethzero
+./alethzero
+```
+If you're updating from a previous version and you find you get errors when running, delete your old block chain before restarting:
+
+```
+rm -rf ~/.ethereum
+```
+
+Optional: To enable support for the common Ethereum unit tests (CEUT), clone the tests repository into the same path as cpp-ethereum and checkout the develop branch:
+
+```
+git clone https://github.com/ethereum/tests
+cd tests
+git checkout develop
+cd ..
+```
+
+
+
+# Instructions for other versions
+
+
+**As of December 2014, we have changed the build system. The following instructions are untested. We welcome any contributions to verify or enhance the build process for these versions.**
+
+## Wheezy 13.04 and Saucy 13.10
 
 Here the necessary packages are almost the same, however since some dependencies are not available in these releases, the installation is a little different:
 
@@ -102,7 +144,7 @@ To prepare the environment for the new Qt installation (and prevent it using any
 export CMAKE_PREFIX_PATH=/opt/Qt/5.*/gcc
 ```
 
-### Precise 12.04
+## Precise 12.04
 Pretty problematic building/installation, with plenty of issues. Highly recommended to upgrade to the 14.04 (which is also a LTS version). Still, an intense review (aiming to be complete) of the possible issues can be found in the "[Compatibility Info and Build Tips](https://github.com/ethereum/cpp-ethereum/wiki/Compatibility-Info-and-Build-Tips)" of this wiki. 
 
 Other advises:
@@ -112,148 +154,3 @@ sudo apt-add-repository ppa:ubuntu-sdk-team/ppa && sudo apt-add-repository ppa:a
 wget http://launchpadlibrarian.net/148520969/libleveldb-dev_1.13.0-1_amd64.deb && wget http://launchpadlibrarian.net/148520968/libleveldb1_1.13.0-1_amd64.deb && sudo dpkg -i libleveldb*1.13.0-1*deb
 ```
 More info in the "[Compatibility Info and Build Tips](https://github.com/ethereum/cpp-ethereum/wiki/Compatibility-Info-and-Build-Tips)" of this wiki. 
-
-# Compile additional dependencies
-
-## Cryptopp 5.6.2 (from source)
-
-*NOT NEEDED IF YOU JUST WANT SERPENT/LLL TOOLS*
-
-You'll need to grab, build, and install the latest Crypto++ library. Note that even on Ubuntu 14.04, ubuntu package for `libcrypto++-dev` has Crypto++ v5.6.1 only. You definitely need 5.6.2.
-
-Install cryptopp from https://github.com/mmoss/cryptopp and build it with SCons:
-```
-git clone https://github.com/mmoss/cryptopp.git
-cd cryptopp
-sudo scons --shared --prefix=/usr
-cd ..
-```
-
-## JSONRPC (from source)
-
-*NOT NEEDED IF YOU JUST WANT SERPENT/LLL TOOLS*
-
-*REQUIRED FOR ALETHZERO*
-
-To enable the remote-JavaScript API functionality, you must have the JSON-RPC library installed.
-
-If you have jsonrpc-cpp installed and have issues with building. Please remove jsonrpc-cpp library and follow this steps again:
-
-```
-git clone https://github.com/cinemast/libjson-rpc-cpp
-cd libjson-rpc-cpp
-git reset --hard eaca2481e2889d5a5b748383fb02b1d395969cd4
-mkdir -p build
-cd build
-cmake .. && make
-sudo make install   #Not required, but makes it easier to use
-sudo ldconfig       #only required for linux
-cd ../../
-```
-
-To test this is working after you launched `eth`, check the coinbase with cURL:
-```
-curl -X POST --data '{"jsonrpc": "2.0","method": "coinbase","params": null,"id": 1}' http://localhost:8080
-```
-
-## Unit tests support
-
-*NOT NEEDED IF YOU JUST WANT SERPENT/LLL TOOLS*
-
-To enable support for the common Ethereum unit tests (CEUT), clone the tests repository into the same path as cpp-ethereum and checkout the develop branch:
-
-```
-git clone https://github.com/ethereum/tests
-cd tests
-git checkout develop
-cd ..
-```
-
-# Choose your source
-
-First grab/unpack the sources. If you want to build the latest version, clone the repository:
-```
-git clone https://github.com/ethereum/cpp-ethereum
-cd cpp-ethereum
-git checkout develop
-```
-
-If you have a prepackaged source distribution from code.ethereum.org, then simply unpack:
-```
-tar xjf cpp-ethereum-<version>.tar.bz2
-cd cpp-ethereum-<version>
-```
-
-# Build
-
-You can decide to either build just the serpent/lll tools or the full client.
-
-## Building Serpent/LLL tools
-
-*IF YOU JUST WANT SERPENT/LLL TOOLS:*
-
-Create and configure the build environment and the build inside the cpp-ethereum directory:
-```
-mkdir build
-cd build
-cmake .. -DCMAKE_BUILD_TYPE=Release -DLANGUAGES=1 && make
-```
-
-## Building the client
-*NOT NEEDED IF YOU JUST WANT SERPENT/LLL TOOLS*
-
-If you want to build the full client, first create the build directory:
-```
-mkdir build
-cd build
-```
-
-Then run cmake and make:
-```
-cmake .. -DCMAKE_BUILD_TYPE=Release && make
-```
-
-If you're not interested in the GUI parts of Ethereum, then you can compile the command line interface (CLI) client with a headless build:
-```
-cmake .. -DCMAKE_BUILD_TYPE=Release -DHEADLESS=1 && make
-```
-
-If you do a headless build, there's no need to install the Qt dependencies mentioned earlier.
-
-If later, you change your mind and you want to build the full version with the GUI, use:
-```
-cmake .. -DCMAKE_BUILD_TYPE=Release -DHEADLESS=0 && make
-```
-
-To build a debug build, exchange `Release` for `Debug`:
-```
-cmake .. -DCMAKE_BUILD_TYPE=Debug && make
-```
-
-VM tracing (useful for cross-implementation VM debugging) and additional run-time checks can be enabled with the `VMTRACE` and `PARANOIA` flags:
-```
-cmake .. -DCMAKE_BUILD_TYPE=Debug -DVMTRACE=1 -DPARANOIA=1 && make
-```
-
-# Start your client
-
-Command line interface client (see [[Using Ethereum CLI Client]]):
-
-```
-cd ~/cpp-ethereum/build/eth
-./eth
-```
-
-Once done, you might then [[Configure a Server]] and start a [[Local Test Net]].
-
-Start AlethZero to run the experimental Ethereum GUI client (also see [[Using AlethZero]]).
-
-```
-cd ~/cpp-ethereum/build/alethzero
-./alethzero
-```
-If you're updating from a previous version and you find you get errors when running, delete your old block chain before restarting:
-
-```
-rm -rf ~/.ethereum
-```
