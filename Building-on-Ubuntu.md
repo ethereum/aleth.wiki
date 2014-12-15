@@ -29,8 +29,9 @@ sudo apt-get install software-properties-common
 sudo add-apt-repository ppa:ethereum/ethereum
 sudo add-apt-repository ppa:ethereum/ethereum-dev
 sudo apt-get update
-sudo apt-get install libcryptopp-dev libjson-rpc-cpp-dev
+sudo apt-get install libcrypto++-dev libjson-rpc-cpp-dev
 ```
+Since libcrypto++-dev is version 5.6.1.-6 and cpp-ethereum requires 5.6.2. it is necessary to compile and install from source from http://cryptopp.com/
 
 ## Choose your source
 
