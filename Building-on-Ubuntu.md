@@ -34,10 +34,11 @@ sudo apt-get install libcryptopp-dev libjson-rpc-cpp-dev
 ## Choose your source
 
 First grab/unpack the sources. If you want to build the latest version, clone the repository:
+(TODO: Fix me. This seems like a really bad idea to git checkout develop, its uncompilable about half the time, not a good first user experience when it takes ~20 minutes to compile.) Maybe instead: git checkout poc6
 ```
 git clone https://github.com/ethereum/cpp-ethereum
 cd cpp-ethereum
-git checkout develop (TODO: Fix me. This seems like a really bad idea to checkout develop, its uncompilable about half the time, not a good first user experience when it takes ~20 minutes to compile.) Maybe instead: git checkout poc6
+git checkout develop 
 ```
 
 If you have a prepackaged source distribution, then simply unpack:
