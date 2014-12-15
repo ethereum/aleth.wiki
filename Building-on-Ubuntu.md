@@ -37,7 +37,7 @@ First grab/unpack the sources. If you want to build the latest version, clone th
 ```
 git clone https://github.com/ethereum/cpp-ethereum
 cd cpp-ethereum
-git checkout develop
+git checkout develop (TODO: Fix me. This seems like a really bad idea to checkout develop, its uncompilable about half the time, not a good first user experience when it takes ~20 minutes to compile.) Maybe instead: git checkout poc6
 ```
 
 If you have a prepackaged source distribution, then simply unpack:
