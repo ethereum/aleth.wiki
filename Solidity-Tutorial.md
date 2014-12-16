@@ -1,5 +1,4 @@
-Solidity is a high-level language whose syntax is similar to that of Javascript and it is designed to compile to code for the
-Ethereum Virtual Machine. This
+Solidity is a high-level language whose syntax is similar to that of Javascript and it is designed to compile to code for the Ethereum Virtual Machine. This
 tutorial provides a basic introduction to Solidity and assumes some knowledge of
 the Ethereum Virtual Machine and programming in general. For more details,
 please see the Solidity specficiation (yet to be written). This tutorial does not cover features like
@@ -124,9 +123,8 @@ parameters or return parameters.
 ## Control structures
 
 Most of the control structures from C/JavaScript are available in Solidity
-except for `switch` (not planned), `for` (will be implemented soon), `goto`
-(note that it's called Solidity). So
-there is: `if`, `else`, `while`, `break`, `continue`, `return`. Note that there
+except for `switch` (not planned) and `goto` (note that it's called Solidity). So
+there is: `if`, `else`, `while`, `for`, `break`, `continue`, `return`. Note that there
 is no type conversion from non-boolean to boolean types as there is in C and
 JavaScript, so `if (1) { ... }` is _not_ valid Solidity.
 
@@ -227,6 +225,56 @@ The contract does not provide the full functionality of a crowdfunding
 contract, but it contains the basic concepts necessary to understand structs.
 Struct types can be used as value types for mappings and they can itself
 contain mappings (even the struct itself can be the value type of the mapping, although it is not possible to include a struct as is inside of itself). Note how in all the functions, a struct type is assigned to a local variable. This does not copy the struct but only store a reference so that assignments to members of the local variable actually write to the state.
+
+## Interfacing with other Contracts
+
+There are two ways to interface with other contracts: Either call a method of a contract whose address is known or create a new contract. Both uses are shown in the example below. Note that (obviously) the source code of a contract to be created needs to be known, which means that it has to come before the contract that creates it (and cyclic dependencies are not possible since the bytecode of the new contract is actually contained in the bytecode of the creating contract).
+
+```
+contract OwnedToken {
+  // TokenCreator is a contract type that is defined below. It is fine to reference it
+  // as long as it is not used to create a new contract.
+  TokenCreator creator;
+  address owner;
+  string32 name;
+  function OwnedToken(string32 _name) {
+    owner = msg.sender;
+    // We do an explicit type conversion from `address` to `TokenCreator` and assume that the type of
+    // the calling contract is TokenCreator, there is no real way to check.
+    creator = TokenCreator(msg.sender);
+    name = _name;
+  }
+  function changeName(string32 newName) {
+    // Only the creator can alter the name -- contracts are explicitly convertible to addresses.
+    if (msg.sender == address(creator)) name = newName;
+  }
+  function transfer(address newOwner) {
+    // Only the current owner can transfer the token.
+    if (msg.sender != owner) return;
+    // We also want to ask the creator if the transfer is fine.
+    // Note that this calls a function of the contract defined below.
+    if (creator.isTokenTransferOK(owner, newOwner))
+      owner = newOwner;
+  }
+}
+contract TokenCreator {
+  function createToken(string32 name) returns (address tokenAddress) {
+    // Create a new Token contract and return its address.
+    return address(new OwnedToken(name));
+  }
+  function changeName(address tokenAddress, string32 name) {
+    // We need an explicit type conversion because contract types are not part of the ABI.
+    OwnedToken token = OwnedToken(tokenAddress);
+    token.changeName(name);
+  }
+  function isTokenTransferOK(address currentOwner, address newOwner) returns (bool ok) {
+    // Check some arbitrary condition.
+    address tokenAddress = msg.sender;
+    return (sha3(hash160(newOwner)) & 0xff) == (hash160(tokenAddress) & 0xff);
+  }
+}
+```
+
 
 ## Esoteric Features
 
