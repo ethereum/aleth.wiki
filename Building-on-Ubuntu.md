@@ -13,6 +13,7 @@ sudo add-apt-repository ppa:ethereum/ethereum-dev
 sudo apt-get update
 sudo apt-get install ethereum
 ```
+Run `alethzero` for the GUI, `eth` for the CLI or `neth` for the ncurses interface.
 
 # Building for Ubuntu 14.04, 64 bit
 
