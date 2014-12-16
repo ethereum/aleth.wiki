@@ -1,10 +1,10 @@
-**(NOTE: As of December, 14th these are documentations for the develop branch of cpp-ethereum and the upcoming master branch. We are changing the build process, and fixing any errors on the way.)**
+**(NOTE: As of December, 14th these are documentations for the develop branch of cpp-ethereum and the upcoming master branch)**
 
 Below are the build instructions for the latest versions of Ubuntu. The best supported platform as of December 2014 is Ubuntu 14.04, 64 bit. All our tests are done with this version. Community contributions for other versions are welcome!
 
 # Install from PPA
 
-For the latest development snapshot, both `ppa:ethereum/ethereum` and `ppa:ethereum/ethereum-dev` are needed. If you want the stable version from the last PoC release, simply omit the `-dev` one.
+For the latest development snapshot, both `ppa:ethereum/ethereum` and `ppa:ethereum/ethereum-dev` are needed. If you want the latest stable version, simply omit the `-dev` one.
 
 ```
 sudo apt-get install software-properties-common
@@ -73,7 +73,8 @@ cmake ..
 Optional: You can configure the build in several ways by passing parameters to the cmake command above:
 ```
 cmake .. -DCMAKE_BUILD_TYPE=Release # Compile without debugging support, enable Compiler optimizations
-cmake .. -DCMAKE_BUILD_TYPE=Debug -DVMTRACE=1 -DPARANOIA=1 && make # VM tracing (useful for cross-implementation VM debugging) and additional run-time checks can be enabled
+cmake .. -DCMAKE_BUILD_TYPE=Debug -DVMTRACE=1 -DPARANOIA=1 # VM tracing (useful for cross-implementation VM debugging) and additional run-time checks can be enabled
+cmake .. -DHEADLESS=1 # builds only the commandline-clients
 ```
 
 
