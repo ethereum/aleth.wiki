@@ -1,4 +1,4 @@
-Although Mavericks is required for compiling the app, the app has been tested to run on 10.8 and 10.9. 
+Although Mavericks is required for compiling the app, the app has been tested to run on 10.8, 10.9 and 10.10. 
 
 ## Install with Homebrew
 
