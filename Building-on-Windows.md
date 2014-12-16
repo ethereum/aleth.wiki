@@ -12,7 +12,7 @@ Ensure you have installed:
 ### Get the source
 Execute the following step to download the latest source code
 ```
-C:\>git clone https://github.com/ethereum/cpp-ethereum.git
+C:\> git clone https://github.com/ethereum/cpp-ethereum.git
 ```
 
 ### Retrieve dependecies
@@ -20,11 +20,11 @@ Execute the following commands within a command shell to download all dependenci
 
 #### 1. Generate solution with CMake
 ```
-C:\cpp-ethereum\extdep>cmake . -G "Visual Studio 12"
+C:\cpp-ethereum\extdep> cmake . -G "Visual Studio 12"
 ```
 #### 2. MSBuild
 ```
-C:\cpp-ethereum\extdep>msbuild project.sln /p:Configuration=Release. -G "Visual Studio 12"
+C:\cpp-ethereum\extdep> msbuild project.sln /p:Configuration=Release. -G "Visual Studio 12"
 ```
 Note: The 'Debug'-configuration is also supported.
 
@@ -34,11 +34,11 @@ Execute the following commands within a command shell to build the project:
 #### 3. Generate solution with CMake
 First generate the ethereum solution and visual studio project files
 ```
-C:\cpp-ethereum>cmake . -G "Visual Studio 12"
+C:\cpp-ethereum> cmake . -G "Visual Studio 12"
 ```
 #### 4. Compile with MSBuild
 ```
-C:\cpp-ethereum>msbuild ethereum.sln /p:Configuration=Release. -G "Visual Studio 12"
+C:\cpp-ethereum> msbuild ethereum.sln /p:Configuration=Release. -G "Visual Studio 12"
 ```
 Note: The 'Debug'-configuration is also supported.
 
