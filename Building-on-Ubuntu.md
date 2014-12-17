@@ -2,19 +2,6 @@
 
 Below are the build instructions for the latest versions of Ubuntu. The best supported platform as of December 2014 is Ubuntu 14.04, 64 bit. All our tests are done with this version. Community contributions for other versions are welcome!
 
-# Install from PPA
-
-For the latest development snapshot, both `ppa:ethereum/ethereum` and `ppa:ethereum/ethereum-dev` are needed. If you want the latest stable version, simply omit the `-dev` one.
-
-```
-sudo apt-get install software-properties-common
-sudo add-apt-repository ppa:ethereum/ethereum
-sudo add-apt-repository ppa:ethereum/ethereum-dev
-sudo apt-get update
-sudo apt-get install ethereum
-```
-Run `alethzero` for the GUI, `eth` for the CLI or `neth` for the ncurses interface.
-
 # Building for Ubuntu 14.04, 64 bit
 
 ## Install dependencies
