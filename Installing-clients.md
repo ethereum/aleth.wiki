@@ -1,9 +1,4 @@
-**Note: cpp-ethereum is still under heavy development, and also the install procedure will improve over time. Please file an [issue](https://github.com/ethereum/cpp-ethereum/issues ) if you have problems with installing.**
-
-
-# Installing cpp-ethereum on OS X
-
-You can grab the latest developer version of the GUI client AlethZero from [here](http://build.ethdev.com/builds/OSX%20C%2B%2B%20develop%20branch/latest/app/)
+**Note: cpp-ethereum is still under heavy development, and also the install procedure will improve over time. Please file an [issue](https://github.com/ethereum/cpp-ethereum/issues ) if you have problems with installing. For the time being most tests are done on the Ubuntu client, so this should be the most stable. The Windows client has had the least amount of tests.**
 
 # Installing cpp-ethereum on Ubuntu 14.04, 64 bit
 
@@ -25,3 +20,15 @@ sudo apt-get update
 (Note: Installing this still pulls in some unnecessary packages. See https://github.com/ethereum/ethereum-buildbot/issues/27 for status on this issue.)
 
 Run alethzero for the GUI, eth for the CLI or neth for the ncurses interface.
+
+
+# Installing cpp-ethereum on OS X
+
+You can grab the latest developer version of the GUI client AlethZero from [here](http://build.ethdev.com/builds/OSX%20C%2B%2B%20develop%20branch/latest/app/)
+
+# Installing cpp-ethereum on Windows
+
+Get the [Visual C++ Redistributable Packages for Visual Studio 2013](http://www.microsoft.com/en-US/download/details.aspx?id=40784). Download the 32 bit version (vcredist_x86.exe) even when you have a 64 bit Version of Windows.
+
+Then, download the binary from [here](http://build.ethdev.com/builds/Windows%20C%2B%2B%20develop%20branch/latest/app/). Unzip wit 7-zip and launch alethzero
+
