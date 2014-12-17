@@ -10,7 +10,6 @@
 * [[Building on MacOS]]
 * [[Building on Windows]]
 * [[Compatibility Info and Build Tips]]
-* [[Serpent LLL Only Build]]
 
 ### Codebase
 * [[Workflow]] **READ THIS FIRST**
