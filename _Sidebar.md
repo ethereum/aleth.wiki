@@ -1,9 +1,9 @@
 ### Using
-[[Installing clients]]
-[[Using AlethZero]]
-[[Using Ethereum CLI Client]]
-[[Configure a Server]]
-[[Local Test Net]]
+* [[Installing clients]]
+* [[Using AlethZero]]
+* [[Using Ethereum CLI Client]]
+* [[Configure a Server]]
+* [[Local Test Net]]
 
 ### Building
 * [[Building on Linux]]
