@@ -2,14 +2,14 @@
 
 # Installing cpp-ethereum on Ubuntu 14.04, 64 bit
 
-For the latest stable version, do this:
+For the latest stable version:
 ```
 sudo add-apt-repository ppa:ethereum/ethereum
 sudo apt-get update
 sudo apt-get install ethereum
 ```
 
-If you want to use the latest developer version, do this:
+If you want to use the latest developer version:
 ```
 sudo add-apt-repository ppa:ethereum/ethereum
 sudo add-apt-repository ppa:ethereum/ethereum-dev
@@ -26,9 +26,20 @@ Run `alethzero` for the GUI, `eth` for the CLI or `neth` for the ncurses interfa
 
 ### Using Homebrew
 
+First tap the ethereum brew:
 ```
 brew tap caktux/ethereum
+```
+
+For the latest stable version:
+```
 brew install ethereum
+brew linkapps
+```
+
+For the latest developer version:
+```
+brew reinstall ethereum --devel
 brew linkapps
 ```
 
