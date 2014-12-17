@@ -1,3 +1,10 @@
+### Using
+[[Installing clients]]
+[[Using AlethZero]]
+[[Using Ethereum CLI Client]]
+[[Configure a Server]]
+[[Local Test Net]]
+
 ### Building
 * [[Building on Linux]]
 * [[Building on MacOS]]
@@ -11,12 +18,6 @@
 * [[Namespaces]]
 * [[House style]]
 * [Coding Standards](https://raw.githubusercontent.com/ethereum/cpp-ethereum/develop/CodingStandards.txt)
-
-### Usage
-* [[Using AlethZero]]
-* [[Using Ethereum CLI Client]]
-* [[Configure a Server]]
-* [[Local Test Net]]
 
 ### Authoring on PoC-7
 * [Javascript API](https://github.com/ethereum/wiki/wiki/JavaScript-API)
