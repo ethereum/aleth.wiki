@@ -17,4 +17,6 @@ sudo add-apt-repository ppa:ethereum/ethereum-dev
 sudo apt-get update
 ```
 
+(Note: Installing this still pulls in some unnecessary packages. See https://github.com/ethereum/ethereum-buildbot/issues/27 for status on this issue.)
+
 Run alethzero for the GUI, eth for the CLI or neth for the ncurses interface.
