@@ -11,24 +11,39 @@ sudo apt-get install ethereum
 
 If you want to use the latest developer version, do this:
 ```
-sudo apt-get install software-properties-common
 sudo add-apt-repository ppa:ethereum/ethereum
 sudo add-apt-repository ppa:ethereum/ethereum-dev
 sudo apt-get update
+sudo apt-get install ethereum
 ```
 
 (Note: Installing this still pulls in some unnecessary packages. See https://github.com/ethereum/ethereum-buildbot/issues/27 for status on this issue.)
 
-Run alethzero for the GUI, eth for the CLI or neth for the ncurses interface.
+Run `alethzero` for the GUI, `eth` for the CLI or `neth` for the ncurses interface.
 
 
 # Installing cpp-ethereum on OS X
 
-You can grab the latest developer version of the GUI client AlethZero from [here](http://build.ethdev.com/builds/OSX%20C%2B%2B%20develop%20branch/latest/app/)
+### Using Homebrew
+
+```
+brew tap caktux/ethereum
+brew install ethereum
+brew linkapps
+```
+
+Then open `AlethZero.app` from your Applications folder. You can also run `eth` (CLI) or `neth` (ncurses interface).
+
+For options and patches, see: https://github.com/caktux/homebrew-ethereum
+
+### Using latest .app package
+
+You can grab the latest developer version of the GUI client AlethZero from [build.ethdev.com](http://build.ethdev.com/builds/OSX%20C%2B%2B%20develop%20branch/latest/app/)
+
 
 # Installing cpp-ethereum on Windows
 
 Get the [Visual C++ Redistributable Packages for Visual Studio 2013](http://www.microsoft.com/en-US/download/details.aspx?id=40784). Download the 32 bit version (vcredist_x86.exe) even when you have a 64 bit Version of Windows.
 
-Then, download the binary from [here](http://build.ethdev.com/builds/Windows%20C%2B%2B%20develop%20branch/latest/app/). Unzip wit 7-zip and launch alethzero
+Then, download the binary from [build.ethdev.com](http://build.ethdev.com/builds/Windows%20C%2B%2B%20develop%20branch/latest/app/). Unzip wit 7-zip and launch alethzero
 
