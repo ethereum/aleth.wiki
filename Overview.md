@@ -41,5 +41,5 @@ A number of additional executables also exist for testing and development:
 - **sc** The Serpent command-line compiler.
 
 There are additional support directories:
-- **windows** For building in MSVC.
+- **extdep** For managing library dependencies on Windows
 - **docker** For building using docker.
