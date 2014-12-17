@@ -169,6 +169,15 @@ address x = 0x123;
 if (x.balance < 10 && address(this).balance >= 10) x.send(10);
 ```
 
+Furthermore, to interface with contracts that do not adhere to the ABI (like the NameReg contract),
+the functions `callstring32` and `callstring32string32` are provided which take one or two arguments of type string32 (they might change in the future):
+
+```
+address nameReg = 0x72ba7d8e73fe8eb666ea66babc8116a41bfb10e2;
+nameReg.callstring32string32("register", "MyName");
+```
+
+
 ## Order of Evaluation of Expressions
 
 The evaluation order of expressions is not specified (more formally, the order
