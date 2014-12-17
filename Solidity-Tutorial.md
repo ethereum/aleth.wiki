@@ -238,6 +238,8 @@ contract OwnedToken {
   address owner;
   string32 name;
   function OwnedToken(string32 _name) {
+    address nameReg = 0x72ba7d8e73fe8eb666ea66babc8116a41bfb10e2;
+    nameReg.callstring32string32("register", _name);
     owner = msg.sender;
     // We do an explicit type conversion from `address` to `TokenCreator` and assume that the type of
     // the calling contract is TokenCreator, there is no real way to check.
