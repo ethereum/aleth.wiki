@@ -1,16 +1,23 @@
 Although Mavericks is required for compiling the app, the app has been tested to run on 10.8, 10.9 and 10.10. 
 
-## Install with Homebrew
+## Build with Homebrew
 
+For the latest stable branch:
 ```
-brew tap caktux/ethereum
-brew install ethereum
+brew tap ethereum/ethereum
+brew install ethereum --build-from-source
+brew linkapps
+```
+
+For the latest development branch:
+```
+brew reinstall ethereum --devel --successful
 brew linkapps
 ```
 
 Then `open /Applications/AlethZero.app`, `eth` (CLI) or `neth` (ncurses interface)
 
-For options and patches, see: https://github.com/caktux/homebrew-ethereum
+For options and patches, see: https://github.com/ethereum/homebrew-ethereum
 
 ## Manual Build
 
