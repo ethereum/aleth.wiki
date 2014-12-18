@@ -39,7 +39,7 @@ brew linkapps
 
 For the latest developer version:
 ```
-brew reinstall ethereum --devel
+brew reinstall ethereum --succesful
 brew linkapps
 ```
 
@@ -49,8 +49,7 @@ For options and patches, see: https://github.com/caktux/homebrew-ethereum
 
 ### Downloading .app package directly
 
-You can grab the latest developer version of the GUI client AlethZero from [build.ethdev.com](http://build.ethdev.com/builds/OSX%20C%2B%2B%20develop%20branch/latest/app/). You'll get the same client as if you used `brew reinstall ethereum --devel` from above.
-
+If you're just interested in the GUI client AlethZero without the command line interfaces, download the latest developer version from [build.ethdev.com](http://build.ethdev.com/builds/OSX%20C%2B%2B%20develop%20branch/latest/app/). 
 
 # Installing cpp-ethereum on Windows
 
