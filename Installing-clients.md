@@ -54,7 +54,9 @@ You can grab the latest developer version of the GUI client AlethZero from [buil
 
 # Installing cpp-ethereum on Windows
 
-Get the [Visual C++ Redistributable Packages for Visual Studio 2013](http://www.microsoft.com/en-US/download/details.aspx?id=40784). Download the 32 bit version (vcredist_x86.exe) even when you have a 64 bit Version of Windows.
+This will work on Windows 8.1. Other versions of Windows should work, but haven't been tested.
 
-Then, download the binary from [build.ethdev.com](http://build.ethdev.com/builds/Windows%20C%2B%2B%20develop%20branch/latest/app/). Unzip wit 7-zip and launch alethzero
+Get the [Visual C++ Redistributable Package for Visual Studio 2013](http://www.microsoft.com/en-US/download/details.aspx?id=40784). Download the 32 bit version (vcredist_x86.exe) even when you have a 64 bit Version of Windows.
+
+Then, download the binary from [build.ethdev.com](http://build.ethdev.com/builds/Windows%20C%2B%2B%20develop%20branch/latest/app/). Unzip with 7-zip and launch alethzero
 
