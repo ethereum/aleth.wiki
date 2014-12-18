@@ -16,11 +16,7 @@ sudo apt-get update && sudo apt-get upgrade
 You'll need to install the following develop packages.
 
 ```
-sudo apt-get install build-essential g++-4.8 git cmake libboost-all-dev
-sudo apt-get install automake unzip libgmp-dev libtool libleveldb-dev yasm libminiupnpc-dev libreadline-dev scons
-sudo apt-get install libncurses5-dev libcurl4-openssl-dev wget
-sudo apt-get install qtbase5-dev qt5-default qtdeclarative5-dev libqt5webkit5-dev
-sudo apt-get install libjsoncpp-dev libargtable2-dev
+sudo apt-get install build-essential g++-4.8 git cmake libboost-all-dev automake unzip libgmp-dev libtool libleveldb-dev yasm libminiupnpc-dev libreadline-dev scons libncurses5-dev libcurl4-openssl-dev wget qtbase5-dev qt5-default qtdeclarative5-dev libqt5webkit5-dev libjsoncpp-dev libargtable2-dev
 ```
 
 Not all packages are provided in the main Ubuntu repository, those you'll get from the Ethereum PPA:
