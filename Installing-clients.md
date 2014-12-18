@@ -28,7 +28,7 @@ Run `alethzero` for the GUI, `eth` for the CLI or `neth` for the ncurses interfa
 
 First tap the ethereum brew:
 ```
-brew tap caktux/ethereum
+brew tap ethereum/ethereum
 ```
 
 For the latest stable version:
@@ -39,13 +39,13 @@ brew linkapps
 
 For the latest developer version:
 ```
-brew reinstall ethereum --succesful
+brew reinstall ethereum --devel
 brew linkapps
 ```
 
 Then open `AlethZero.app` from your Applications folder. You can also run `eth` (CLI) or `neth` (ncurses interface).
 
-For options and patches, see: https://github.com/caktux/homebrew-ethereum
+For options and patches, see: https://github.com/ethereum/homebrew-ethereum
 
 ### Downloading .app package directly
 
