@@ -3,21 +3,14 @@ Ethereum is a Decentralised Consensus-based Deterministic Transaction Resolution
 In addition to the original whitepaper, it currently exists as a [formal specification](http://gavwood.com/Paper.pdf) and a number of proof-of-concept codebases, of which this is one.
 
 You might want to start by [[Installing clients]]. For those who can't wait, we have binaries for common platforms. For the most recent stable testnet, use:
-* [Windows 32-bit](http://build.ethdev.com/builds/Windows%20C%2B%2B%20master%20branch/latest/)
-* [Mac OS X](http://build.ethdev.com/builds/OSX%20C%2B%2B%20master%20branch/latest/app/)
-* [Ubuntu Trusty 32-bit](http://build.ethdev.com/builds/Linux%20C%2B%2B%20master%20deb%20i386-trusty/latest/)
-* [Ubuntu Trusty 64-bit](http://build.ethdev.com/builds/Linux%20C%2B%2B%20master%20deb%20amd64-trusty/latest/)
-* [Ubuntu Utopic 32-bit](http://build.ethdev.com/builds/Linux%20C%2B%2B%20master%20deb%20i386-utopic/latest/)
-* [Ubuntu Utopic 64-bit](http://build.ethdev.com/builds/Linux%20C%2B%2B%20master%20deb%20amd64-utopic/latest/)
+* [Windows 32-bit](http://build.ethdev.com/builds/Windows%20C%2B%2B%20master%20branch/latest/); you'll also need to install the [MSVC Redistributable](http://www.microsoft.com/en-US/download/details.aspx?id=40784) prior. *TODO: Bundle this or static link*
+* [Mac OS X](http://build.ethdev.com/builds/OSX%20C%2B%2B%20master%20branch/latest/app/); you may also choose to use Homebrew (a longer process but you can edit the source code), detailed in [[Installing clients]].
+* For Ubuntu, it's best use the PPA, detailed in [[Installing clients]].
 
 For the cutting edge clients with the latest features (and bugs), use:
-* [Windows 32-bit](http://build.ethdev.com/builds/Windows%20C%2B%2B%20develop%20branch/latest/)
-* [Mac OS X](http://build.ethdev.com/builds/OSX%20C%2B%2B%20develop%20branch/latest/app/)
-* [Ubuntu Trusty 32-bit](http://build.ethdev.com/builds/Linux%20C%2B%2B%20develop%20deb%20i386-trusty/latest/)
-* [Ubuntu Trusty 64-bit](http://build.ethdev.com/builds/Linux%20C%2B%2B%20develop%20deb%20amd64-trusty/latest/)
-* [Ubuntu Utopic 32-bit](http://build.ethdev.com/builds/Linux%20C%2B%2B%20develop%20deb%20i386-utopic/latest/)
-* [Ubuntu Utopic 64-bit](http://build.ethdev.com/builds/Linux%20C%2B%2B%20develop%20deb%20amd64-utopic/latest/)
-
+* [Mac OS X, stable](http://build.ethdev.com/builds/OSX%20C%2B%2B%20master%20branch/latest/app/) and [Mac OS X, cutting-edge](http://build.ethdev.com/builds/OSX%20C%2B%2B%20develop%20branch/latest/app/). You may also choose to use Homebrew (a longer process but you can edit the source code), detailed in [[Installing clients]].
+* [Windows 32-bit, stable](http://build.ethdev.com/builds/Windows%20C%2B%2B%20master%20branch/latest/) and [Windows 32-bit, cutting-edge](http://build.ethdev.com/builds/Windows%20C%2B%2B%20develop%20branch/latest/); you'll also need to install the [MSVC Redistributable](http://www.microsoft.com/en-US/download/details.aspx?id=40784) prior. *TODO: Bundle this or static link*
+* For Ubuntu, it's best use the PPA, detailed in [[Installing clients]].
 
 Once installed, we have several pages on usage;
 
