@@ -2,7 +2,10 @@ Ethereum is a Decentralised Consensus-based Deterministic Transaction Resolution
 
 In addition to the original whitepaper, it currently exists as a [formal specification](http://gavwood.com/Paper.pdf) and a number of proof-of-concept codebases, of which this is one.
 
-Start by [[Installing clients]]. We have Ubuntu, OS X and Windows clients.
+Start by [[Installing clients]]. We have prebuilt clients for:
+
+* [Windows 32-bit](http://build.ethdev.com/builds/Windows%20C%2B%2B%20develop%20branch/latest/app/)
+* OS X and Windows clients.
 
 Once installed, we have several pages on usage;
 
