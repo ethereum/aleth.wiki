@@ -2,6 +2,7 @@
 * [[Installing clients]]
 * [[Using AlethZero]]
 * [[Using Ethereum CLI Client]]
+* [[Test Universal Plug and Play]]
 * [[Configure a Server]]
 * [[Local Test Net]]
 
