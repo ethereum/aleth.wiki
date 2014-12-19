@@ -33,16 +33,22 @@ Using homebrew:
     brew install boost --c++11 # this takes a while
     brew install boost-python --c++11
     brew install cmake qt5 cryptopp miniupnpc leveldb gmp
+    brew tap ethereum/ethereum
+    brew install jsonrpc
 
 Or, using MacPorts:
 
     port install boost +universal # this takes a while
     port install cmake qt5-mac libcryptopp miniupnpc leveldb gmp
 
-
 To run Aleth zero or to enable the remote-JavaScript API functionality, you must have the JSON-RPC library installed.
 
-If you have jsonrpc-cpp installed and have issues with building. Please remove jsonrpc-cpp library and follow this steps again:
+You may encounter issues build issues with jsonrpc-cpp.  If you have homebrew installed, run:
+
+    brew tap ethereum/ethereum
+    brew reinstall jsonrpc
+
+Otherwise, please remove jsonrpc-cpp library and follow these steps again:
 
 ```
 git clone https://github.com/cinemast/libjson-rpc-cpp
