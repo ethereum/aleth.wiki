@@ -4,7 +4,7 @@ In addition to the original whitepaper, it currently exists as a [formal specifi
 
 We have binaries for common platforms:
 * **[Mac OS X, stable](http://build.ethdev.com/builds/OSX%20C%2B%2B%20master%20branch/latest/app/)** and **[Mac OS X, cutting-edge](http://build.ethdev.com/builds/OSX%20C%2B%2B%20develop%20branch/latest/app/)**. You may also choose to [use Homebrew](Installing Clients) (a longer process but you can edit the source code).
-* **[Windows 32-bit, stable](http://build.ethdev.com/builds/Windows%20C%2B%2B%20master%20branch/latest/)** and **[Windows 32-bit, cutting-edge](http://build.ethdev.com/builds/Windows%20C%2B%2B%20develop%20branch/latest/)**; you'll also need to install the [MSVC Redistributable](http://www.microsoft.com/en-US/download/details.aspx?id=40784) prior. *TODO: Bundle this or static link*
+* **[Windows 32-bit, stable](http://build.ethdev.com/builds/Windows%20C%2B%2B%20master%20branch/latest/app/)** and **[Windows 32-bit, cutting-edge](http://build.ethdev.com/builds/Windows%20C%2B%2B%20develop%20branch/latest/app/)**; you'll also need to install the [MSVC Redistributable](http://www.microsoft.com/en-US/download/details.aspx?id=40784) prior. *TODO: Bundle this or static link*
 * For **Ubuntu**, it's best [use the PPA](Installing Clients).
 
 Once installed, we have several pages on usage;
