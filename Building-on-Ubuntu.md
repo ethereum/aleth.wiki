@@ -79,7 +79,7 @@ Once done, you might then [[Configure a Server]] and start a [[Local Test Net]].
 
 Optional: To test that the JSON RPC interface is working after you launched `eth`, check the coinbase with cURL:
 ```
-curl -X POST --data '{"jsonrpc": "2.0","method": "coinbase","params": null,"id": 1}' http://localhost:8080
+curl -X POST --data '{"jsonrpc": "2.0","method": "eth_coinbase","params": null,"id": 1}' http://localhost:8080
 ```
 
 
