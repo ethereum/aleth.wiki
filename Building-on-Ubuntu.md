@@ -1,5 +1,3 @@
-**(NOTE: As of December, 14th these are documentations for the develop branch of cpp-ethereum and the upcoming master branch)**
-
 Below are the build instructions for the latest versions of Ubuntu. The best supported platform as of December 2014 is Ubuntu 14.04, 64 bit. All our tests are done with this version. Community contributions for other versions are welcome!
 
 # Building for Ubuntu 14.04, 64 bit
@@ -8,24 +6,24 @@ Below are the build instructions for the latest versions of Ubuntu. The best sup
 
 Before you can build the source, you need several tools and dependencies for the application to get started.
 
-Before you begin, update your repositories:
-```
-sudo apt-get update && sudo apt-get upgrade
-```
+First, update your repositories. Not all packages are provided in the main Ubuntu repository, those you'll get from the Ethereum PPA:
 
-You'll need to install the following develop packages.
-
-```
-sudo apt-get install build-essential g++-4.8 git cmake libboost-all-dev automake unzip libgmp-dev libtool libleveldb-dev yasm libminiupnpc-dev libreadline-dev scons libncurses5-dev libcurl4-openssl-dev wget qtbase5-dev qt5-default qtdeclarative5-dev libqt5webkit5-dev libjsoncpp-dev libargtable2-dev
-```
-
-Not all packages are provided in the main Ubuntu repository, those you'll get from the Ethereum PPA:
 ```
 sudo apt-get install software-properties-common
 sudo add-apt-repository ppa:ethereum/ethereum
 sudo add-apt-repository ppa:ethereum/ethereum-dev
 sudo apt-get update
-sudo apt-get install libcryptopp-dev libjson-rpc-cpp-dev
+sudo apt-get upgrade
+```
+
+You'll need to install the following develop packages.
+```
+sudo apt-get install build-essential g++-4.8 git cmake libboost-all-dev automake unzip libgmp-dev libtool libleveldb-dev yasm libminiupnpc-dev libreadline-dev scons libncurses5-dev libcurl4-openssl-dev wget qtbase5-dev qt5-default qtdeclarative5-dev libqt5webkit5-dev libjsoncpp-dev libargtable2-dev
+```
+
+Optional: If you're only wanting to build in headless mode (i.e. no GUI), you won't need any of the Qt-specific dependencies:
+```
+sudo apt-get install build-essential g++-4.8 git cmake libboost-all-dev automake unzip libgmp-dev libtool libleveldb-dev yasm libminiupnpc-dev libreadline-dev scons libncurses5-dev libcurl4-openssl-dev wget libjsoncpp-dev libargtable2-dev libcryptopp-dev libjson-rpc-cpp-dev
 ```
 
 ## Choose your source
@@ -55,9 +53,9 @@ cmake ..
 
 Optional: You can configure the build in several ways by passing parameters to the cmake command above:
 ```
-cmake .. -DCMAKE_BUILD_TYPE=Release # Compile without debugging support, enable Compiler optimizations
+cmake .. -DCMAKE_BUILD_TYPE=Release -DVMTRACE=0 # Compile without debugging support, enable Compiler optimizations
 cmake .. -DCMAKE_BUILD_TYPE=Debug -DVMTRACE=1 -DPARANOIA=1 # VM tracing (useful for cross-implementation VM debugging) and additional run-time checks can be enabled
-cmake .. -DHEADLESS=1 # builds only the commandline-clients
+cmake .. -DHEADLESS=1 # builds only the commandline-clients; no need to bother with the Qt dependencies.
 ```
 
 
@@ -81,7 +79,6 @@ Optional: To test that the JSON RPC interface is working after you launched `eth
 ```
 curl -X POST --data '{"jsonrpc": "2.0","method": "eth_coinbase","params": null,"id": 1}' http://localhost:8080
 ```
-
 
 Start AlethZero to run the experimental Ethereum GUI client (also see [[Using AlethZero]]).
 
