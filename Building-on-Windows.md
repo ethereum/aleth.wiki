@@ -20,6 +20,7 @@ Execute the following commands within a command shell to download all dependenci
 
 #### 1. Generate solution with CMake
 ```
+cd extdep
 C:\cpp-ethereum\extdep> cmake . -G "Visual Studio 12"
 ```
 #### 2. MSBuild
@@ -34,6 +35,7 @@ Execute the following commands within a command shell to build the project:
 #### 3. Generate solution with CMake
 First generate the ethereum solution and visual studio project files
 ```
+cd ..
 C:\cpp-ethereum> cmake . -G "Visual Studio 12"
 ```
 #### 4. Compile with MSBuild
