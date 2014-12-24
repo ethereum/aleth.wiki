@@ -25,7 +25,7 @@ C:\cpp-ethereum\extdep> cmake . -G "Visual Studio 12"
 ```
 #### 2. MSBuild
 ```
-C:\cpp-ethereum\extdep> msbuild project.sln /p:Configuration=Release. -G "Visual Studio 12"
+C:\cpp-ethereum\extdep> msbuild project.sln /p:Configuration=Release
 ```
 Note: The 'Debug'-configuration is also supported.
 
@@ -40,7 +40,7 @@ C:\cpp-ethereum> cmake . -G "Visual Studio 12"
 ```
 #### 4. Compile with MSBuild
 ```
-C:\cpp-ethereum> msbuild ethereum.sln /p:Configuration=Release. -G "Visual Studio 12"
+C:\cpp-ethereum> msbuild ethereum.sln /p:Configuration=Release
 ```
 Note: The 'Debug'-configuration is also supported.
 
