@@ -79,7 +79,7 @@ comments (which are not covered here).
 
 ## Types
 
-The currently implemented (elementary) types are booleans (`bool`) and integer types.
+The currently implemented (elementary) types are booleans (`bool`), integer and fixed-length string (string0 to string32) types.
 The integer types are signed and unsigned integers of various bit widths
 (`int8`/`uint8` to `int256`/`uint256` in steps of 8 bits, where `uint`/`int` are
 aliases for `uint256`/`int256`), hashes (`hash8` to `hash256` again in 8 bit
@@ -133,7 +133,7 @@ JavaScript, so `if (1) { ... }` is _not_ valid Solidity.
 There are special variables and functions which always exist in the global
 namespace.
 
-### Block and Transaction Propertios
+### Block and Transaction Properties
 
  - `block.coinbase` (`address`): current block miner's address
  - `block.difficulty` (`uint`): current block difficulty
@@ -158,6 +158,8 @@ namespace.
 
  - `this` (current contract's type): the current contract, explicitly convertible to `address`
  - `suicide(address)`: suicide the current contract, sending its funds to the given address
+
+Furthermore, all functions of the current contract are callable directly including the current function.
 
 ## Functions on addresses
 
@@ -185,6 +187,10 @@ in which the children of one node in the expression tree are evaluated is not
 specified, but they are of course evaluated before the node itself). It is only
 guaranteed that statements are executed in order and short-circuiting for
 boolean expressions is done.
+
+## Arrays
+
+Arrays are planned but not implemented yet.
 
 ## Structs
 
