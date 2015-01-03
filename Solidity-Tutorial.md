@@ -292,6 +292,11 @@ contract TokenCreator {
 }
 ```
 
+## Constructor Arguments
+
+A Solidity contract expects constructor arguments after the end of the contract data itself.
+This means that you pass the arguments to a contract by putting them after the
+compiled bytes as returned by the compiler in the usual ABI format.
 
 ## Esoteric Features
 
