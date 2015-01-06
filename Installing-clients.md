@@ -1,4 +1,4 @@
-**Note: cpp-ethereum is still under heavy development, and also the install procedure will improve over time. Please file an [issue](https://github.com/ethereum/cpp-ethereum/issues ) if you have problems with installing. For the time being most tests are done on the Ubuntu client, so this should be the most stable. The Windows client has had the least amount of tests.**
+**Note: cpp-ethereum is still under heavy development, Please file an [issue](https://github.com/ethereum/cpp-ethereum/issues ) if you have problems with installing. For the time being most tests are done on the Ubuntu client, so this should be the most stable. The Windows client has had the least amount of tests.**
 
 # Installing cpp-ethereum on Ubuntu 14.04, 64 bit
 
@@ -9,7 +9,7 @@ sudo apt-get update
 sudo apt-get install ethereum
 ```
 
-If you want to use the latest developer version:
+If you want to use the cutting edge developer version:
 ```
 sudo add-apt-repository ppa:ethereum/ethereum
 sudo add-apt-repository ppa:ethereum/ethereum-dev
@@ -37,7 +37,7 @@ brew install ethereum
 brew linkapps
 ```
 
-For the latest developer version:
+For the latest cutting edge developer version:
 ```
 brew reinstall ethereum --devel
 brew linkapps
@@ -49,7 +49,7 @@ For options and patches, see: https://github.com/ethereum/homebrew-ethereum
 
 ### Downloading .app package directly
 
-If you're just interested in the GUI client AlethZero without the command line interfaces, download the latest developer version from [build.ethdev.com](http://build.ethdev.com/builds/OSX%20C%2B%2B%20develop%20branch/latest/app/). 
+If you're just interested in the GUI client AlethZero without the command line interfaces, download the latest [stable](http://build.ethdev.com/builds/OSX%20C%2B%2B%20master%20branch/AlethZero-OSX-latest.tar.bz2) or [cutting edge](http://build.ethdev.com/builds/OSX%20C%2B%2B%20develop%20branch/AlethZero-OSX-latest.tar.bz2)  version.
 
 # Installing cpp-ethereum on Windows
 
@@ -57,5 +57,5 @@ This will work on Windows 8.1. Other versions of Windows should work, but haven'
 
 Get the [Visual C++ Redistributable Package for Visual Studio 2013](http://www.microsoft.com/en-US/download/details.aspx?id=40784). Download the 32 bit version (vcredist_x86.exe) even when you have a 64 bit Version of Windows.
 
-Then, download the binary from [build.ethdev.com](http://build.ethdev.com/builds/Windows%20C%2B%2B%20develop%20branch/latest/app/). Unzip with 7-zip and launch alethzero
+Then, download the latest [stable](http://build.ethdev.com/builds/Windows%20C%2B%2B%20master%20branch/AlethZero-Win32-latest.7z) or [cutting edge](http://build.ethdev.com/builds/Windows%20C%2B%2B%20develop%20branch/AlethZero-Win32-latest.7z) binary version.
 
