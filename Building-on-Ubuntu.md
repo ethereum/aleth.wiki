@@ -1,4 +1,4 @@
-Below are the build instructions for the latest versions of Ubuntu. The best supported platform as of December 2014 is Ubuntu 14.04, 64 bit. All our tests are done with this version. Community contributions for other versions are welcome!
+Below are the build instructions for the latest versions of Ubuntu. The best supported platform as of December 2014 is Ubuntu 14.04, 64 bit, at least 2GB RAM . All our tests are done with this version. Community contributions for other versions are welcome!
 
 # Building for Ubuntu 14.04, 64 bit
 
