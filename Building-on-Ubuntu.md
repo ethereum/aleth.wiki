@@ -64,6 +64,11 @@ Now, build the full source tree:
 make
 ```
 
+Or, to make it build fast on multi-core machines:
+```
+make -j8
+```
+
 ## Start your client
 
 Command line interface client (see [[Using Ethereum CLI Client]]):
