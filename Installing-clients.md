@@ -5,9 +5,9 @@
 Enter the following into a terminal:
 
 ```
-wget http://opensecrecy.com/setupeth.sh
-source ./setupeth.sh BRANCH NODE_IP NODE_NAME
-rm -f setupeth.sh
+wget http://opensecrecy.com/setupeth.sh &&
+source ./setupeth.sh BRANCH NODE_IP NODE_NAME &&
+rm -f setupeth.sh &&
 reboot
 ```
 
