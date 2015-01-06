@@ -1,5 +1,17 @@
 **Note: cpp-ethereum is still under heavy development, and also the install procedure will improve over time. Please file an [issue](https://github.com/ethereum/cpp-ethereum/issues ) if you have problems with installing. For the time being most tests are done on the Ubuntu client, so this should be the most stable. The Windows client has had the least amount of tests.**
 
+# Installing a cpp-ethereum node server on Ubuntu 14.04, 64 bit
+
+Type the following:
+
+```
+wget http://opensecrecy.com/setupeth.sh && source ./setupeth.sh BRANCH NODE_IP NODE_NAME && reboot
+```
+
+- `BRANCH` should be substituted for either `master` or `develop`, depending on whether you want a stable or bleeding-edge version.
+- `NODE_IP` should be substituted for the 4-digit, dot-deliminated IP address of the node. For example `1.2.3.4` or `192.168.1.69`.
+- `NODE_NAME` should be substituted for the name of the node, quoted if it contains spaces. Avoid using symbols. e.g. `"Gavs Server Node"` or `Release_Node_1`.
+
 # Installing cpp-ethereum on Ubuntu 14.04, 64 bit
 
 For the latest stable version:
