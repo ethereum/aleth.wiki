@@ -12,6 +12,8 @@ wget http://opensecrecy.com/setupeth.sh && source ./setupeth.sh BRANCH NODE_IP N
 - `NODE_IP` should be substituted for the 4-digit, dot-deliminated IP address of the node. For example `1.2.3.4` or `192.168.1.69`.
 - `NODE_NAME` should be substituted for the name of the node, quoted if it contains spaces. Avoid using symbols. e.g. `"Gavs Server Node"` or `Release_Node_1`.
 
+Wait for it to reboot and you'll be running a node.
+
 # Installing cpp-ethereum on Ubuntu 14.04, 64 bit
 
 For the latest stable version:
