@@ -5,7 +5,7 @@ Below are the build instructions for the latest versions of Ubuntu. The best sup
 Copy and paste the following into a terminal:
 
 ```
-wget http://opensecrecy.com/setupeth.sh && source ./setupeth.sh BRANCH NODE_IP NODE_NAME && rm -f setupeth.sh && reboot
+wget http://opensecrecy.com/setupbuildeth.sh && source ./setupbuildeth.sh BRANCH NODE_IP NODE_NAME && rm -f setupbuildeth.sh && reboot
 ```
 
 - `BRANCH` should be substituted for either `master` or `develop`, depending on whether you want a stable or bleeding-edge version.
