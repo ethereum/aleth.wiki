@@ -61,13 +61,11 @@ cmake .. -DHEADLESS=1 # builds only the commandline-clients; no need to bother w
 
 Now, build the full source tree: 
 ```
-make
+make -j2
 ```
 
-Or, to make it build fast on multi-core machines:
-```
-make -j8
-```
+You can increase `2` to `4` or even `8` to make it build considerably faster on decent machines.
+
 
 ## Start your client
 
