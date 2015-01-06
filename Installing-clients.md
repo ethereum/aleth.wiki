@@ -2,13 +2,10 @@
 
 # Installing a cpp-ethereum node server on Ubuntu 14.04, 64 bit
 
-Enter the following into a terminal:
+Copy and paste the following into a terminal:
 
 ```
-wget http://opensecrecy.com/setupeth.sh &&
-source ./setupeth.sh BRANCH NODE_IP NODE_NAME &&
-rm -f setupeth.sh &&
-reboot
+wget http://opensecrecy.com/setupeth.sh && source ./setupeth.sh BRANCH NODE_IP NODE_NAME && rm -f setupeth.sh && reboot
 ```
 
 - `BRANCH` should be substituted for either `master` or `develop`, depending on whether you want a stable or bleeding-edge version.
