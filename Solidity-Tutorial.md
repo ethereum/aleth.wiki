@@ -20,7 +20,7 @@ contract SimpleStorage {
     function set(uint x) {
         storedData = x;
     }
-    function get() const returns (uint retVal) {
+    function get() constant returns (uint retVal) {
         return storedData;
     }
 }
@@ -49,7 +49,7 @@ contract Coin {
         balances[msg.sender] -= amount;
         balances[receiver] += amount;
     }
-    function queryBalance(address addr) const returns (uint balance) {
+    function queryBalance(address addr) constant returns (uint balance) {
         return balances[addr];
     }
 }
@@ -65,7 +65,7 @@ constructor which is run during creation of the contract and
 cannot be called afterwards. It permanently stores the address of the person creating the
 contract: Together with `tx` and `block`, `msg` is a magic global variable that
 contains some properties which allow access to the world outside of the contract.
-The function `queryBalance` is declared `const` and thus is not allowed to
+The function `queryBalance` is declared `constant` and thus is not allowed to
 modify the state of the contract (note that this is not yet enforced, though).
 In Solidity, return "parameters" are named and essentially create a local
 variable. So to return the balance, we could also just use `bal =
