@@ -120,7 +120,35 @@ var y = x;
 Here, the type of `y` will be `hash`. Using `var` is not possible for function
 parameters or return parameters.
 
-## Control structures
+## Integer Literals
+
+The type of integer literals is not determined as long as integer literals are
+combined with themselves. This is probably best explained with examples:
+
+```
+var x = 1 - 2;
+```
+The value of `1 - 2` is `-1`, which is assigned to `x` and thus `x` has receives
+the type `int8` - the smallest type that contains `-1`. The following code
+snippet behaves differently:
+```
+var one = 1;
+var two = 2;
+var x = one - two;
+```
+
+Here, `one` and `two` both have type `uint8` which is propagated to `x`. The
+subtraction inside the type `uint8` will cause underflow and thus the value of
+`x` will be `255`.
+
+It is even possible to temporarily exceed the maximum of 256 bits as long as the
+computation stays inside integer literals:
+```
+var x = (0xffffffffffffffffffff * 0xffffffffffffffffffff) * 0;
+```
+Here, `x` will have the value `0` and thus the type `uint8`.
+
+## Control Structures
 
 Most of the control structures from C/JavaScript are available in Solidity
 except for `switch` (not planned) and `goto` (note that it's called Solidity). So
