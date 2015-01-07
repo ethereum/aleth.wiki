@@ -128,21 +128,21 @@ combined with themselves. This is probably best explained with examples:
 ```
 var x = 1 - 2;
 ```
-The value of `1 - 2` is `-1`, which is assigned to `x` and thus `x` has receives
-the type `int8` - the smallest type that contains `-1`. The following code
-snippet behaves differently:
+The value of `1 - 2` is `-1`, which is assigned to `x` and thus `x` receives
+the type `int8` -- the smallest type that contains `-1`. The following code
+snippet behaves differently, though:
 ```
 var one = 1;
 var two = 2;
 var x = one - two;
 ```
 
-Here, `one` and `two` both have type `uint8` which is propagated to `x`. The
-subtraction inside the type `uint8` will cause underflow and thus the value of
+Here, `one` and `two` both have type `uint8` which is also propagated to `x`. The
+subtraction inside the type `uint8` causes wrapping and thus the value of
 `x` will be `255`.
 
-It is even possible to temporarily exceed the maximum of 256 bits as long as the
-computation stays inside integer literals:
+It is even possible to temporarily exceed the maximum of 256 bits as long as
+only integer literals are used for the computation:
 ```
 var x = (0xffffffffffffffffffff * 0xffffffffffffffffffff) * 0;
 ```
