@@ -6,5 +6,5 @@ Workflow for implementing a new feature:
 1. Github: Create pull request
 1. Github: Wait for pull request to be merged
 1. PT: Deliver story
-1. Potentially add documentation to [Solidity Tutorial]
-1. Explain the feature in [Solidity Features] and ping the Product Owner to (hopefully) accept the story in PT
+1. Potentially add documentation to [Solidity-Tutorial](https://github.com/ethereum/cpp-ethereum/wiki/Solidity-Tutorial)
+1. Explain the feature in [Solidity-Features](https://github.com/ethereum/cpp-ethereum/wiki/Solidity-Features) and ping the Product Owner to (hopefully) accept the story in PT
