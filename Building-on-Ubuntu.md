@@ -20,12 +20,14 @@ Wait for it to reboot and you'll be running a node.
 
 Before you can build the source, you need several tools and dependencies for the application to get started.
 
-First, update your repositories. Not all packages are provided in the main Ubuntu repository, those you'll get from the Ethereum PPA:
+First, update your repositories. Not all packages are provided in the main Ubuntu repository, those you'll get from the Ethereum PPA and the LLVM archive:
 
 ```
 sudo apt-get -y update
 sudo apt-get -y install language-pack-en-base
 sudo dpkg-reconfigure locales
+wget -O - http://llvm.org/apt/llvm-snapshot.gpg.key | sudo apt-key add -
+sudo add-apt-repository "deb http://llvm.org/apt/trusty/ llvm-toolchain-trusty-3.5-binaries main"
 sudo apt-get -y install software-properties-common
 sudo add-apt-repository -y ppa:ethereum/ethereum
 sudo add-apt-repository -y ppa:ethereum/ethereum-dev
@@ -35,12 +37,13 @@ sudo apt-get -y upgrade
 
 You'll need to install the following develop packages if you want to build the full suite, including the GUI components:
 ```
-sudo apt-get -y install build-essential g++-4.8 git cmake libboost-all-dev automake unzip libgmp-dev libtool libleveldb-dev yasm libminiupnpc-dev libreadline-dev scons libncurses5-dev libcurl4-openssl-dev wget qtbase5-dev qt5-default qtdeclarative5-dev libqt5webkit5-dev libjsoncpp-dev libargtable2-dev
+sudo apt-get -y install build-essential g++-4.8 git cmake libboost-all-dev automake unzip libgmp-dev libtool libleveldb-dev yasm libminiupnpc-dev libreadline-dev scons libncurses5-dev libcurl4-openssl-dev wget qtbase5-dev qt5-default qtdeclarative5-dev libqt5webkit5-dev libjsoncpp-dev libargtable2-dev clang-3.5 lldb-3.5
+
 ```
 
 Optional: If you're only wanting to build in headless mode (i.e. no GUI), you won't need any of the Qt-specific dependencies, so instead of the last step, just do:
 ```
-sudo apt-get -y install build-essential g++-4.8 git cmake libboost-all-dev automake unzip libgmp-dev libtool libleveldb-dev yasm libminiupnpc-dev libreadline-dev scons libncurses5-dev libcurl4-openssl-dev wget libjsoncpp-dev libargtable2-dev libcryptopp-dev libjson-rpc-cpp-dev
+sudo apt-get -y install build-essential g++-4.8 git cmake libboost-all-dev automake unzip libgmp-dev libtool libleveldb-dev yasm libminiupnpc-dev libreadline-dev scons libncurses5-dev libcurl4-openssl-dev wget libjsoncpp-dev libargtable2-dev libcryptopp-dev libjson-rpc-cpp-dev clang-3.5 lldb-3.5
 ```
 
 ## Choose your source
@@ -70,9 +73,9 @@ cmake ..
 
 Optional: You can configure the build in several ways by passing parameters to the cmake command above:
 ```
-cmake .. -DCMAKE_BUILD_TYPE=Release -DVMTRACE=0 # Compile without debugging support, enable Compiler optimizations
-cmake .. -DCMAKE_BUILD_TYPE=Debug -DVMTRACE=1 -DPARANOIA=1 # VM tracing (useful for cross-implementation VM debugging) and additional run-time checks can be enabled
-cmake .. -DHEADLESS=1 # builds only the commandline-clients; no need to bother with the Qt dependencies.
+cmake .. -DCMAKE_BUILD_TYPE=Release -DVMTRACE=0 -DEVMJIT=1 # Compile without debugging support, enable Compiler optimizations
+cmake .. -DCMAKE_BUILD_TYPE=Debug -DVMTRACE=1 -DPARANOIA=1 -DEVMJIT=1 # VM tracing (useful for cross-implementation VM debugging) and additional run-time checks can be enabled
+cmake .. -DHEADLESS=1 -DEVMJIT=1 # builds only the commandline-clients; no need to bother with the Qt dependencies.
 ```
 
 
