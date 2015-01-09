@@ -35,9 +35,12 @@ PoC-0 RLPx is composed of:
 * public-key (node id) is removed from old-handshake
 * expiration timestamp is added to old-handshake
 ```
-signed handshake: mac || signature(old-handshake) || old-handshake
-mac: sha3(signature || old-handshake)
+signed handshake: mac || signature(sha3("")) || sha3("")
+mac: sha3(signature || sha3(""))
 ```
+
+### PoC-1: Encrypted Handshake
+*refer to rlpx.pdf*
 
 The id of the remote peer is now determined by performing ecrecover on signature. Recovery must not be performed until after mac is verified. The expiration timestamp is recommended to be UTC+15 seconds, to be recreated when < 2 seconds remain.
 
