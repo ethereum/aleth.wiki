@@ -1,0 +1,10 @@
+Workflow for implementing a new feature:
+
+1. PT: Start story
+1. Implement feature including tests
+1. PT: Finish story
+1. Github: Create pull request
+1. Github: Wait for pull request to be merged
+1. PT: Deliver story
+1. Potentially add documentation to [Solidity Tutorial]
+1. Explain the feature in [Solidity Features] and ping the Product Owner to (hopefully) accept the story in PT
