@@ -16,3 +16,25 @@ contract IntegerLiterals {
   }
 }
 ```
+
+## Contracts Inherit all Members from Address
+
+[PT](https://www.pivotaltracker.com/story/show/85006746) Contract types are implicitly convertible to `address` and explicitly convertible to and from all integer types. Furthermore, a contract type contains all members of the address type with the semantics applying to the contract's address, unless overwritten by the contract.
+
+```
+contract Helper {
+  function getBalance() returns (uint bal) {
+    return this.balance; // balance is "inherited" from the address type
+  }
+}
+contract IsAnAddress {
+  Helper helper;
+  function setHelper(address a) {
+    helper = Helper(a); // Explicit conversion, comparable to a downcast
+  }
+  function sendAll() {
+    // send all funds to helper (both balance and send are address members)
+    helper.send(this.balance);
+  }
+}
+```
