@@ -22,7 +22,7 @@ For options and patches, see: https://github.com/ethereum/homebrew-ethereum
 ## Manual Build
 
 ### Prerequisites
-* Latest Xcode on Mavericks (tested on 5.0.2) 5A3005
+* Latest Xcode on Mavericks (at least Xcode 5.1+).
 * Homebrew package manager  http://brew.sh *or* MacPorts package manager  http://macports.org
 * XQuartz  http://xquartz.macosforge.org/landing/
 
