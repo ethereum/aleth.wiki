@@ -19,7 +19,7 @@
 * [[House style]]
 * [Coding Standards](https://raw.githubusercontent.com/ethereum/cpp-ethereum/develop/CodingStandards.txt)
 
-### Authoring on PoC-7
+### Authoring on PoC-8
 * [Javascript API](https://github.com/ethereum/wiki/wiki/JavaScript-API)
 * [[Solidity Tutorial]]
 * [[Solidity Features]]
