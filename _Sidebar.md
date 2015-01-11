@@ -22,6 +22,11 @@
 ### Authoring on PoC-7
 * [Javascript API](https://github.com/ethereum/wiki/wiki/JavaScript-API)
 * [[Solidity Tutorial]]
+* [[Solidity Features]]
+
+### Authoring on PoC-7
+* [Javascript API](https://github.com/ethereum/wiki/wiki/JavaScript-API)
+* [[Solidity Tutorial]]
 
 ### Authoring on PoC-6
 * [[LLL PoC 6]]
