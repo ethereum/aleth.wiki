@@ -207,6 +207,8 @@ address nameReg = 0x72ba7d8e73fe8eb666ea66babc8116a41bfb10e2;
 nameReg.callstring32string32("register", "MyName");
 ```
 
+Note that contracts inherit all members of address, so it is possible to query the balance of the
+current contract using `this.balance`.
 
 ## Order of Evaluation of Expressions
 
