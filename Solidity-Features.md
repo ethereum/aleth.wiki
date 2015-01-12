@@ -42,4 +42,4 @@ contract IsAnAddress {
 ## ABI requires arguments to be padded to 32 bytes
 
 [PT](https://www.pivotaltracker.com/story/show/85006670) The latest version of the ABI specification
-requires arguments to be padded to multiples of 32 bytes. This is not a language feature that can be demonstrated as code examples. Please see the automated tests "SolidityEndToEndTests::packing_unpacking_types" and "SolidityEndToEndTests::packing_signed_types".
+requires arguments to be padded to multiples of 32 bytes. This is not a language feature that can be demonstrated as code examples. Please see the automated tests `SolidityEndToEndTests::packing_unpacking_types` and `SolidityEndToEndTests::packing_signed_types`.
