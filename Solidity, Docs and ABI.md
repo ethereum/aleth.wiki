@@ -1,3 +1,5 @@
+[Up to date ABI specification](https://github.com/ethereum/wiki/wiki/Ethereum-Contract-ABI)
+
 An ABI is intended to serve as the de facto method for encoding & decoding data into & out of transactions.
 
 For this ABI, contracts are treated as objects. They export a particular interface, not dissimilar from that of an OO language, for example for a contract `Foo`:
