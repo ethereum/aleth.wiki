@@ -38,7 +38,7 @@ First generate the ethereum solution and visual studio project files
 cd ..
 mkdir build
 cd build
-C:\cpp-ethereum> cmake .. -G "Visual Studio 12"
+C:\cpp-ethereum\build> cmake .. -G "Visual Studio 12"
 ```
 Note: In-source build (running cmake in root directory) is not currently supported.
 #### 4. Compile with MSBuild
