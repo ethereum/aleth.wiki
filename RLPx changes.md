@@ -27,21 +27,11 @@ PoC-0 RLPx is composed of:
 #### Changes from current network protocol
 * replace sync-token with header (basic version: frame-size || [protocol-type])
 * insert frame header between payload-size and payload
-* modify handshake to send mac and signature instead of pubkey
+* implement encrypted handshake
 * protocol type is sent in frame header and packet-type is no longer offset
 * kademlia-like peer discovery
 
-#### PoC-0: Signed Handshake
-* public-key (node id) is removed from old-handshake
-* expiration timestamp is added to old-handshake
-```
-signed handshake: mac || signature(sha3("")) || sha3("")
-mac: sha3(signature || sha3(""))
-```
-
-The id of the remote peer is now determined by performing ecrecover on signature. Recovery must not be performed until after mac is verified. The expiration timestamp is recommended to be UTC+15 seconds, to be recreated when < 2 seconds remain.
-
-### PoC-1: Encrypted Handshake
+#### PoC-0: Encrypted Handshake
 *refer to rlpx.pdf*
 
 #### PoC-0: Framing & Multiplexing (excludes handshake)
