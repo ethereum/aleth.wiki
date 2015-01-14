@@ -98,7 +98,7 @@ cd ~/cpp-ethereum/build/eth
 
 Once done, you might then [[Configure a Server]] and start a [[Local Test Net]].
 
-Optional: To test that the JSON RPC interface is working after you launched `eth`, check the coinbase with cURL:
+Optional: To test that the JSON RPC interface is working, launch with `eth -j` instead, and check the coinbase with cURL:
 ```
 curl -X POST --data '{"jsonrpc": "2.0","method": "eth_coinbase","params": null,"id": 1}' http://localhost:8080
 ```
