@@ -1,18 +1,5 @@
-Below are the build instructions for the latest versions of Ubuntu. The best supported platform as of December 2014 is Ubuntu 14.04, 64 bit, at least 2GB RAM . All our tests are done with this version. Community contributions for other versions are welcome!
+Below are the build instructions for the latest versions of Ubuntu. The best supported platform as of December 2014 is Ubuntu 14.04, 64 bit, with at least 2 GB RAM. All our tests are done with this version. Community contributions for other versions are welcome!
 
-# Building and installing a cpp-ethereum node server on Ubuntu 14.04, 64 bit
-
-Copy and paste the following into a terminal:
-
-```
-wget http://opensecrecy.com/setupbuildeth.sh && source ./setupbuildeth.sh BRANCH NODE_IP NODE_NAME && rm -f setupbuildeth.sh && reboot
-```
-
-- `BRANCH` should be substituted for either `master` or `develop`, depending on whether you want a stable or bleeding-edge version.
-- `NODE_IP` should be substituted for the 4-digit, dot-deliminated IP address of the node. For example `1.2.3.4` or `192.168.1.69`.
-- `NODE_NAME` should be substituted for the name of the node, quoted if it contains spaces. Avoid using symbols. e.g. `"Gavs Server Node"` or `Release_Node_1`.
-
-Wait for it to reboot and you'll be running a node.
 
 # Building for Ubuntu 14.04, 64 bit
 
@@ -123,6 +110,20 @@ cd tests
 git checkout develop
 cd ..
 ```
+
+# Building and installing a cpp-ethereum node server on Ubuntu 14.04, 64 bit
+
+Copy and paste the following into a terminal:
+
+```
+wget http://opensecrecy.com/setupbuildeth.sh && source ./setupbuildeth.sh BRANCH NODE_IP NODE_NAME && rm -f setupbuildeth.sh && reboot
+```
+
+- `BRANCH` should be substituted for either `master` or `develop`, depending on whether you want a stable or bleeding-edge version.
+- `NODE_IP` should be substituted for the 4-digit, dot-deliminated IP address of the node. For example `1.2.3.4` or `192.168.1.69`.
+- `NODE_NAME` should be substituted for the name of the node, quoted if it contains spaces. Avoid using symbols. e.g. `"Gavs Server Node"` or `Release_Node_1`.
+
+Wait for it to reboot and you'll be running a node.
 
 
 
