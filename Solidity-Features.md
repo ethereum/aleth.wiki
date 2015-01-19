@@ -61,3 +61,24 @@ contract Main {
   }
 }
 ```
+
+## delete for structs
+
+[PT](https://www.pivotaltracker.com/story/show/82574620) `delete` clears all members of a struct.
+
+```
+contract Contract {
+  struct Data {
+    uint deadline;
+    uint amount;
+  }
+  Data data;
+  function set(uint id, uint deadline, uint amount) {
+    data.deadline = deadline;
+    data.amount = amount;
+  }
+  function clear(uint id) { delete data; }
+}
+```
+
+Note that, unfortunately, this only works directly on structs for now, so I would propose to not announce "delete" as a feature yet.
