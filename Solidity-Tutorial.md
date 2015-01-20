@@ -359,6 +359,26 @@ A Solidity contract expects constructor arguments after the end of the contract 
 This means that you pass the arguments to a contract by putting them after the
 compiled bytes as returned by the compiler in the usual ABI format.
 
+## Layout of Storage
+
+Variables of finite size (everything except mapping types) are laid out contiguously in storage
+starting from position `0`. Due to their unpredictable size, mapping types use a `sha3`
+computation to find the position of the value in the following way: The mapping itself
+occupies an (unfilled) slot in storage at some position `p` according to the above rule (or by
+recursively applying this rule for mappings to mappings). The value corresponding to key
+`k` is located at `sha3(k . p)` where `.` is concatenation. If the value is again a
+non-elementary type, the positions are found by adding an offset of `sha3(k . p)`.
+
+So for the following contract snippet:
+```
+contract c {
+struct S { uint a; uint b; }
+uint x;
+mapping(uint => mapping(uint => S)) data;
+}
+```
+The position of `data[4][9].b` is at `sha3(uint256(9) . sha3(uint256(4) . uint(256(1))) + 1`.
+
 ## Esoteric Features
 
 There are some types in Solidity's type system that have no counterpart in the syntax. One of these types are the types of functions. But still, using `var` it is possible to have local variables of these types:
