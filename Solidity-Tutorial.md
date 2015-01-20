@@ -156,6 +156,37 @@ there is: `if`, `else`, `while`, `for`, `break`, `continue`, `return`. Note that
 is no type conversion from non-boolean to boolean types as there is in C and
 JavaScript, so `if (1) { ... }` is _not_ valid Solidity.
 
+## Function Calls
+
+Functions of the current contract can be called directly, also recursively, as seen in
+this nonsensical example:
+
+```
+contract c {
+  function g(uint a) returns (uint ret) { return f(); }
+  function f() returns (uint ret) { return g(7) + f(); }
+}
+```
+
+The expression `this.g(8);` is also a valid function call, but this time, the function
+will be called via a message call and not directly via jumps. When calling functions
+of other contracts, the amount of Wei sent with the call and the gas can be specified:
+```
+contract InfoFeed {
+  function info() returns (uint ret) { return 42; }
+}
+contract Consumer {
+  InfoFeed feed;
+  function setFeed(address addr) { feed = InfoFeed(addr); }
+  function callFeed() { feed.info.value(10).gas(800)(); }
+}
+```
+Note that the expression `InfoFeed(addr)` performs an explicit type conversion stating
+that "we know that the type of the contract at the given address is `InfoFeed`" and
+this does not execute a constructor. Be careful in that `feed.info.value(10).gas(800)`
+only (locally) set the value and amount of gas sent with the function call and only the
+parentheses at the end perform the actual call.
+
 ## Special Variables and Functions
 
 There are special variables and functions which always exist in the global
