@@ -57,7 +57,7 @@ Notes:
 * Id of node/peer is their public key
 * kademlia-like protocol
 
-The kademlia protocol is implemented with signed messages, a bucket size of 16, concurrency (alpha) of 3, and 8 bits per hop for routing. The eviction check interval is 75 milliseconds, request timeout is 300ms, and idle bucket-refresh interval is 3600 seconds.
+The kademlia protocol is implemented with signed messages, a bucket size _k_ of 16 (_Note that bucket size needs to be maintained separately for each supported protocol; currently Ethereum base protocol and Swarm. Bucket size might be different for different protocols. Peers supporting multiple protocols count towards each supported protocol's bucket size._), concurrency (alpha) of 3, and 8 bits per hop for routing. The eviction check interval is 75 milliseconds, request timeout is 300ms, and idle bucket-refresh interval is 3600 seconds.
 ```
 NodeTable::join() -> Called by new peer to join network
 NodeTable::nodes() -> Returns Ids of nodes in node table.
