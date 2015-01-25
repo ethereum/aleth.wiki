@@ -1,4 +1,4 @@
-This page is based on the Fedora 20 install instructions and assumes you want to build the bleeding-edge version of Ethereum on Fedora 21 (x86_64 tested).
+This page is based on the [Fedora 20 install instructions](https://github.com/ethereum/cpp-ethereum/wiki/Building-on-Fedora-20) and assumes you want to build the bleeding-edge version of Ethereum on Fedora 21 (x86_64 tested).
 
 First install the required packages and dependencies:
 
