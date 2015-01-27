@@ -413,6 +413,45 @@ contract PriceFeed is named("GoldFeed"), mortal, owned {
 }
 ```
 
+Note that above, we call `mortal.kill()` to "forward" the destruction request. The way this is done
+is problematic, as seen in the following example:
+```
+contract mortal is owned {
+    function kill() { if (msg.sender == owner) suicide(owner); }
+}
+contract Base1 is mortal {
+    function kill() { /* do cleanup 1 */ mortal.kill(); }
+}
+contract Base2 is mortal {
+    function kill() { /* do cleanup 2 */ mortal.kill(); }
+}
+contract Final is Base1, Base2 {
+}
+```
+
+A call to `Final.kill()` will call `Base2.kill` as the most derived override, but this
+function will bypass `Base1.kill`, basically because it does not even know about `Base1`.
+The way around this is to use `super`:
+```
+contract mortal is owned {
+    function kill() { if (msg.sender == owner) suicide(owner); }
+}
+contract Base1 is mortal {
+    function kill() { /* do cleanup 1 */ super.kill(); }
+}
+contract Base2 is mortal {
+    function kill() { /* do cleanup 2 */ super.kill(); }
+}
+contract Final is Base1, Base2 {
+}
+```
+
+If `Base1` calls a function of `super`, it does not simply call this function on one of its
+base contracts, it rather calls this function on the next base contract in the final
+inheritance graph, so it will call `Base2.kill()`. Note that the actual function that
+is called when using super is not known in the context of the class where it is used,
+although its type is known. This is similar for ordinary virtual method lookup.
+
 ## Layout of Storage
 
 Variables of finite size (everything except mapping types) are laid out contiguously in storage
