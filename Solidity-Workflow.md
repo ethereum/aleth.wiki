@@ -10,4 +10,4 @@ Workflow for implementing a new feature:
 1. PT: Deliver story
 1. Ping the Product Owner to (hopefully) accept the story in PT
 1. Wait for acceptance.
-1. Potentially add documentation to [Solidity-Tutorial](https://github.com/ethereum/cpp-ethereum/wiki/wiki/Solidity-Tutorial)
+1. Potentially add documentation to [Solidity-Tutorial](https://github.com/ethereum/wiki/wiki/Solidity-Tutorial)
