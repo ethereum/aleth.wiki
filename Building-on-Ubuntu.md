@@ -25,12 +25,34 @@ sudo apt-get -y upgrade
 You'll need to install the following develop packages if you want to build the full suite, including the GUI components:
 ```
 sudo apt-get -y install build-essential g++-4.8 git cmake libboost-all-dev automake unzip libgmp-dev libtool libleveldb-dev yasm libminiupnpc-dev libreadline-dev scons libncurses5-dev libcurl4-openssl-dev wget qtbase5-dev qt5-default qtdeclarative5-dev libqt5webkit5-dev libcryptopp-dev libjson-rpc-cpp-dev libjsoncpp-dev libargtable2-dev clang-3.5 lldb-3.5
-
 ```
 
 Optional: If you're only wanting to build in headless mode (i.e. no GUI), you won't need any of the Qt-specific dependencies, so instead of the last step, just do:
 ```
 sudo apt-get -y install build-essential g++-4.8 git cmake libboost-all-dev automake unzip libgmp-dev libtool libleveldb-dev yasm libminiupnpc-dev libreadline-dev scons libncurses5-dev libcurl4-openssl-dev wget libjsoncpp-dev libargtable2-dev libcryptopp-dev libjson-rpc-cpp-dev clang-3.5 lldb-3.5
+```
+
+#### Web Install Qt version >= 5.4
+Qt is for the GUI. It's not needed for the headless build. 
+You can download it from their [website](http://qt-project.org/downloads), or use:
+
+```
+# For 32-bit:
+wget http://download.qt-project.org/official_releases/online_installers/qt-opensource-linux-x86-1.6.0-5-online.run
+# For 64-bit:
+wget http://download.qt-project.org/official_releases/online_installers/qt-opensource-linux-x64-1.6.0-5-online.run
+```
+
+Run with:
+```
+chmod +x qt-opensource-linux-???-1.6.0-5-online.run
+./qt-opensource-linux-???-1.6.0-5-online.run
+```
+When the installer asks you for the desired version, make sure to install at minimum version 5.4 and not any older version. For the location, put `/opt/Qt`.
+
+To prepare the environment for the new Qt installation (and prevent it using any previous Qt install), we'll tell cmake we prefer this version:
+```
+export CMAKE_PREFIX_PATH=/opt/Qt/5.*/gcc
 ```
 
 ## Choose your source
@@ -112,6 +134,8 @@ cd ..
 ```
 
 # Building and installing a cpp-ethereum node server on Ubuntu 14.04, 64 bit
+
+**NOTE** Sadly this doesn't work at the moment because we need Qt 5.4 and we only have 5.2 in the repositories. Sorry about that.
 
 Copy and paste the following into a terminal:
 
