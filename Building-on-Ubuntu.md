@@ -38,15 +38,15 @@ You can download it from their [website](http://qt-project.org/downloads), or us
 
 ```
 # For 32-bit:
-wget http://download.qt-project.org/official_releases/online_installers/qt-opensource-linux-x86-1.6.0-5-online.run
+wget http://download.qt-project.org/official_releases/online_installers/qt-opensource-linux-x86-online.run
 # For 64-bit:
-wget http://download.qt-project.org/official_releases/online_installers/qt-opensource-linux-x64-1.6.0-5-online.run
+wget http://download.qt-project.org/official_releases/online_installers/qt-opensource-linux-x64-online.run
 ```
 
 Run with:
 ```
-chmod +x qt-opensource-linux-???-1.6.0-5-online.run
-./qt-opensource-linux-???-1.6.0-5-online.run
+chmod +x qt-opensource-linux-???-online.run
+./qt-opensource-linux-???-online.run
 ```
 When the installer asks you for the desired version, make sure to install at minimum version 5.4 and not any older version. For the location, put `/opt/Qt`.
 
@@ -164,28 +164,6 @@ Here the necessary packages are almost the same, however since some dependencies
 sudo apt-get install build-essential g++-4.8 git cmake libboost1.53-all-dev # for build
 sudo apt-get install libncurses5-dev automake libtool unzip libgmp-dev libleveldb-dev yasm libminiupnpc-dev libreadline-dev scons # for ethereum
 sudo apt-get install libcurl4-openssl-dev # for json-rpc serving client
-```
-#### Web Install Qt version >= 5.2
-Qt is for the GUI. It's not needed for the headless build. 
-You can download it from their [website](http://qt-project.org/downloads), or use:
-
-```
-# For 32-bit:
-wget http://download.qt-project.org/official_releases/online_installers/qt-opensource-linux-x86-1.6.0-5-online.run
-# For 64-bit:
-wget http://download.qt-project.org/official_releases/online_installers/qt-opensource-linux-x64-1.6.0-5-online.run
-```
-
-Run with:
-```
-chmod +x qt-opensource-linux-???-1.6.0-5-online.run
-./qt-opensource-linux-???-1.6.0-5-online.run
-```
-When the installer asks you for the desired version, make sure to install at minimum version 5.2 and not any older version. For the location, put `/opt/Qt`.
-
-To prepare the environment for the new Qt installation (and prevent it using any previous Qt install), we'll tell cmake we prefer this version:
-```
-export CMAKE_PREFIX_PATH=/opt/Qt/5.*/gcc
 ```
 
 ## Precise 12.04
