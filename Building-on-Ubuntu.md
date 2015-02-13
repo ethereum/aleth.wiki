@@ -48,11 +48,11 @@ Run with:
 chmod +x qt-opensource-linux-???-online.run
 ./qt-opensource-linux-???-online.run
 ```
-When the installer asks you for the desired version, make sure to install at minimum version 5.4 and not any older version. For the location, put `/opt/Qt`.
+When the installer asks you for the desired version, make sure to install at minimum version 5.4 and not any older version. Note the installation directory
 
 To prepare the environment for the new Qt installation (and prevent it using any previous Qt install), we'll tell cmake we prefer this version:
 ```
-export CMAKE_PREFIX_PATH=/opt/Qt/5.*/gcc
+export CMAKE_PREFIX_PATH=<Qt installation directory>/Qt/5.*/gcc
 ```
 
 ## Choose your source
