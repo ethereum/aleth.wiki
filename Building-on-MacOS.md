@@ -32,7 +32,7 @@ Using homebrew:
 
     brew install boost --c++11 # this takes a while
     brew install boost-python --c++11
-    brew install cmake qt5 cryptopp miniupnpc leveldb gmp
+    brew install cmake qt5 cryptopp miniupnpc leveldb gmp libmicrohttpd
     brew tap ethereum/ethereum
     brew install jsonrpc
 
