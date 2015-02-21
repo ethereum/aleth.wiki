@@ -2,17 +2,17 @@ Although Mavericks is required for compiling the app, the app has been tested to
 
 ## Build with Homebrew
 
-For the latest stable branch:
+For the stable branch:
 ```
 brew tap ethereum/ethereum
 brew install ethereum --build-from-source
-brew linkapps
+brew linkapps ethereum
 ```
 
-For the latest development branch:
+For the development branch:
 ```
-brew reinstall ethereum --devel --successful
-brew linkapps
+brew reinstall ethereum --devel --build-from-source
+brew linkapps ethereum
 ```
 
 Then `open /Applications/AlethZero.app`, `eth` (CLI) or `neth` (ncurses interface)
@@ -32,24 +32,15 @@ Using homebrew:
 
     brew install boost --c++11 # this takes a while
     brew install boost-python --c++11
-    brew install cmake qt5 cryptopp miniupnpc leveldb gmp libmicrohttpd
-    brew tap ethereum/ethereum
-    brew install jsonrpc
+    brew install cmake qt5 cryptopp miniupnpc leveldb gmp libmicrohttpd libjson-rpc-cpp
 
 Or, using MacPorts:
 
     port install boost +universal # this takes a while
     port install cmake qt5-mac libcryptopp miniupnpc leveldb gmp
+    (probably missing libmicrohttpd and libjson-rpc-cpp)
 
-To run Aleth zero or to enable the remote-JavaScript API functionality, you must have the JSON-RPC library installed.
-
-You may encounter issues build issues with jsonrpc-cpp.  If you have homebrew installed, run:
-
-    brew tap ethereum/ethereum
-    brew reinstall jsonrpc
-
-Otherwise, please remove jsonrpc-cpp library and follow these steps again:
-
+To run AlethZero or to enable the remote JavaScript API functionality, you must have the JSON-RPC library installed.
 ```
 git clone https://github.com/cinemast/libjson-rpc-cpp
 cd libjson-rpc-cpp
