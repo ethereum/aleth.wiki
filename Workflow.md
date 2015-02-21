@@ -7,7 +7,7 @@ To ensure a high and consistent standard of code, the C++ team employs:
 - cpplint adherence;
 - a strict peer-review process utilising GitHub's Pull-Request system;
 - a comprehensive unit & integration test framework;
-- continuous integration to ensure clean builds on all supported platforms;
+- (continuous integration)[https://build.ethdev.com/waterfall] to ensure clean builds on all supported platforms;
 - Agile PM methods - either a SCRUM-style tracker (PT) or Kanban-style (Waffle).
 
 All C++-team members should conform to this development methodology.
@@ -40,7 +40,7 @@ When unit tests are difficult, integration tests should be included in the same 
 
 ### CI
 
-No patch should be submitted unless it builds cleanly on all platforms of the CI system. Real Soon Now™ this will be implemented automatically.
+No patch should be submitted unless it builds cleanly on all platforms of the (CI system)[https://build.ethdev.com/waterfall].
 
 ### Agile PM
 
