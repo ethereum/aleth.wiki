@@ -44,25 +44,26 @@ First tap the ethereum brew:
 brew tap ethereum/ethereum
 ```
 
-For the latest stable version:
+For the stable version:
 ```
 brew install ethereum
-brew linkapps
+brew linkapps ethereum
 ```
 
 For the latest cutting edge developer version:
 ```
 brew reinstall ethereum --devel
-brew linkapps
+brew linkapps ethereum
 ```
 
-Then open `AlethZero.app` from your Applications folder. You can also run `eth` (CLI) or `neth` (ncurses interface).
+Then open `AlethZero.app`, the `Mix.app` IDE or the `Third.app` browser from your Applications folder.
+You can also run `eth` (CLI) or `neth` (ncurses interface).
 
 For options and patches, see: https://github.com/ethereum/homebrew-ethereum
 
 ### Downloading .app package directly
 
-If you're just interested in the GUI client AlethZero without the command line interfaces, download the latest [stable](http://build.ethdev.com/builds/OSX%20C%2B%2B%20master%20branch/AlethZero-OSX-latest.tar.bz2) or [cutting edge](http://build.ethdev.com/builds/OSX%20C%2B%2B%20develop%20branch/AlethZero-OSX-latest.tar.bz2)  version.
+If you're just interested in the GUI client AlethZero without the command line interfaces, download the latest [stable](https://build.ethdev.com/builds/OSX%20C%2B%2B%20master%20branch/AlethZero-OSX-latest.tar.bz2) or [cutting edge](https://build.ethdev.com/builds/OSX%20C%2B%2B%20develop%20branch/AlethZero-OSX-latest.tar.bz2) version.
 
 # Installing cpp-ethereum on Windows
 
@@ -70,5 +71,5 @@ This will work on Windows 8.1. Other versions of Windows should work, but haven'
 
 Get the [Visual C++ Redistributable Package for Visual Studio 2013](http://www.microsoft.com/en-US/download/details.aspx?id=40784). Download the 32 bit version (vcredist_x86.exe) even when you have a 64 bit Version of Windows.
 
-Then, download the latest [stable](http://build.ethdev.com/builds/Windows%20C%2B%2B%20master%20branch/AlethZero-Win32-latest.7z) or [cutting edge](http://build.ethdev.com/builds/Windows%20C%2B%2B%20develop%20branch/AlethZero-Win32-latest.7z) binary version.
+Then, download the latest [stable](https://build.ethdev.com/builds/Windows%20C%2B%2B%20master%20branch/AlethZero-Win32-latest.7z) or [cutting edge](https://build.ethdev.com/builds/Windows%20C%2B%2B%20develop%20branch/AlethZero-Win32-latest.7z) binary version.
 
