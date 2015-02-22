@@ -20,7 +20,6 @@ As of the writting of this document libjsonrpc-cpp in the AUR does not properly 
 ```
 git clone https://github.com/cinemast/libjson-rpc-cpp
 cd libjson-rpc-cpp
-git checkout b441bd3e8d8635e8220926486fe83370dbeb43c2
 mkdir -p build
 cd build
 cmake .. && make
