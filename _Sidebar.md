@@ -23,7 +23,7 @@
 (See * [Main Wiki](https://github.com/ethereum/wiki/wiki))
 
 ### Authoring on PoC-7
-* [Javascript API](https://github.com/ethereum/wiki/wiki/Solidity-Tutorial)
+* [Javascript API](https://github.com/ethereum/wiki/wiki/JavaScript-API)
 * [[Solidity Tutorial]]
 
 ### Authoring on PoC-6
