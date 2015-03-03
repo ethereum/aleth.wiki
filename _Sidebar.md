@@ -5,6 +5,7 @@
 * [[Test Universal Plug and Play]]
 * [[Configure a Server]]
 * [[Local Test Net]]
+* [Tests Specification](https://github.com/ethereum/tests/wiki)
 
 ### Building
 * [[Building on Linux]]
