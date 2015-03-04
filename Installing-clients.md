@@ -23,7 +23,7 @@ Run `alethzero` for the GUI, `eth` for the CLI or `neth` for the ncurses interfa
 
 ## Installing the Mix IDE
 
-Mix, the devekoper IDE is still in its infancy and still needs a lot of work. If you are adventurous, you can try to run MIX by installing the cutting edge developer version of cpp-ethereum (see above) and then add this:
+Mix, the developer IDE is still in its infancy and still needs a lot of work. If you are adventurous, you can try to run MIX by installing the cutting edge developer version of cpp-ethereum (see above) and then add this:
 ```
 sudo add-apt-repository ppa:beineri/opt-qt54-trusty
 sudo apt-get update
