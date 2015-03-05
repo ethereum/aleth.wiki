@@ -13,19 +13,7 @@ sudo pacman -S base-devel cmake scons clang llvm boost leveldb crypto++ qt5-base
 These are packages that you can get from the [AUR(Arch User Repositories)](https://aur.archlinux.org/). I would suggest using [yaourt](https://wiki.archlinux.org/index.php/yaourt) or any other of the [AUR helpers](https://wiki.archlinux.org/index.php/AUR_helpers).
 
 ```
-yaourt -S argtable
-```
-
-As of the writting of this document libjsonrpc-cpp in the AUR does not properly work with ethereum and as such the recommended way is to build from source. Directions for this are below:
-```
-git clone https://github.com/cinemast/libjson-rpc-cpp
-cd libjson-rpc-cpp
-mkdir -p build
-cd build
-cmake .. && make
-sudo make install
-sudo ldconfig
-cd ../../
+yaourt -S argtable libjson-rpc-cpp
 ```
 
 ## Building the client
