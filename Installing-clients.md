@@ -66,7 +66,29 @@ For options and patches, see: https://github.com/ethereum/homebrew-ethereum
 If you're just interested in the GUI client AlethZero without the command line interfaces, download the latest [stable](https://build.ethdev.com/builds/OSX%20C%2B%2B%20master%20branch/AlethZero-OSX-latest.tar.bz2) or [cutting edge](https://build.ethdev.com/builds/OSX%20C%2B%2B%20develop%20branch/AlethZero-OSX-latest.tar.bz2) version.
 
 # Installing cpp-ethereum on Windows
+## Using the chocolatey package
+Tested on Windows 7 and Windows 8.1, installing using the [Chocolatey package for AlethZero](https://github.com/chevdor/ethereum-chocolatey) is very similar to using homebrew, apt-get and Co.
 
+First install chocolatey. You can find a one-liner to do so at http://chocolatey.org
+
+Finally install AlethZero:
+```
+cinst -pre alethzero
+```
+
+That´s it!
+
+If you wish to reinstall to get the latest version on top of the previous, use:
+```
+cinst -pre -force alethzero
+```
+
+To uninstall:
+```
+cuninst alethzero
+```
+
+## Manual install
 This will work on Windows 8.1. Other versions of Windows should work, but haven't been tested.
 
 Get the [Visual C++ Redistributable Package for Visual Studio 2013](http://www.microsoft.com/en-US/download/details.aspx?id=40784). Download the 32 bit version (vcredist_x86.exe) even when you have a 64 bit Version of Windows.
