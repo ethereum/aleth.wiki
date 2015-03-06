@@ -71,7 +71,7 @@ Tested on Windows 7 and Windows 8.1, installing using the [Chocolatey package fo
 
 First install chocolatey. You can find a one-liner to do so at http://chocolatey.org
 
-Finally install AlethZero:
+Finally install AlethZero in an admin shell:
 ```
 cinst -pre alethzero
 ```
