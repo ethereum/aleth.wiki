@@ -1,34 +1,49 @@
 **Note: cpp-ethereum is still under heavy development, Please file an [issue](https://github.com/ethereum/cpp-ethereum/issues ) if you have problems with installing. For the time being most tests are done on the Ubuntu client, so this should be the most stable. The Windows client has had the least amount of tests.**
 
+**Warning: The `ethereum-qt` PPA will upgrade your system-wide Qt5 installation, from 5.2 on Trusty and 5.3 on Utopic, to 5.4.**
+
 # Installing cpp-ethereum on Ubuntu 14.04, 64 bit
 
 For the latest stable version:
 ```
+sudo add-apt-repository ppa:ethereum/ethereum-qt
 sudo add-apt-repository ppa:ethereum/ethereum
 sudo apt-get update
-sudo apt-get install ethereum
+sudo apt-get install cpp-ethereum
 ```
 
 If you want to use the cutting edge developer version:
 ```
+sudo add-apt-repository ppa:ethereum/ethereum-qt
 sudo add-apt-repository ppa:ethereum/ethereum
 sudo add-apt-repository ppa:ethereum/ethereum-dev
 sudo apt-get update
-sudo apt-get install ethereum
 ```
 
-(Note: Installing this still pulls in some unnecessary packages. See https://github.com/ethereum/ethereum-buildbot/issues/27 for status on this issue.)
+You can install specific binaries with:
+```
+sudo apt-get install alethzero
+sudo apt-get install eth
+```
+Or install the whole stack with:
+```
+sudo apt-get install cpp-ethereum
+```
+
+Other binaries include `mix`, `neth`, `solc`, `sc`, `lllc`, `rlp` and `testeth`.
 
 Run `alethzero` for the GUI, `eth` for the CLI or `neth` for the ncurses interface.
+
 
 ## Installing the Mix IDE
 
 Mix, the developer IDE is still in its infancy and still needs a lot of work. If you are adventurous, you can try to run MIX by installing the cutting edge developer version of cpp-ethereum (see above) and then add this:
 ```
-sudo add-apt-repository ppa:beineri/opt-qt54-trusty
+sudo add-apt-repository ppa:ethereum/ethereum-qt
+sudo add-apt-repository ppa:ethereum/ethereum
+sudo add-apt-repository ppa:ethereum/ethereum-dev
 sudo apt-get update
-sudo apt-get install qt54-meta-full
-source /opt/qt54/bin/qt54-env.sh
+sudo apt-get install mix
 mix
 ```
 
@@ -46,17 +61,20 @@ brew tap ethereum/ethereum
 
 For the stable version:
 ```
-brew install ethereum
-brew linkapps ethereum
+brew install cpp-ethereum
+brew linkapps cpp-ethereum
 ```
 
 For the latest cutting edge developer version:
 ```
-brew reinstall ethereum --devel
-brew linkapps ethereum
+brew reinstall cpp-ethereum --devel
+brew linkapps cpp-ethereum
 ```
 
-Then open `AlethZero.app`, the `Mix.app` IDE or the `Third.app` browser from your Applications folder.
+Add the `--with-gui` option to brew AlethZero and the Mix IDE.
+
+Then open `AlethZero.app` or the `Mix.app` IDE from your Applications folder.
+
 You can also run `eth` (CLI) or `neth` (ncurses interface).
 
 For options and patches, see: https://github.com/ethereum/homebrew-ethereum
