@@ -15,7 +15,7 @@ brew reinstall ethereum --devel --build-from-source
 brew linkapps ethereum
 ```
 
-Add the `--with-gui` to also build AlethZero and the Mix IDE.
+Add the `--with-gui` option to also build AlethZero and the Mix IDE.
 
 Then `open /Applications/AlethZero.app`, `eth` (CLI) or `neth` (ncurses interface)
 
