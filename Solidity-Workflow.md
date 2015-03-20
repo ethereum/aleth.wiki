@@ -4,7 +4,7 @@ Workflow for implementing a new feature:
 1. Implement feature including tests
 1. PT: Finish story
 1. Github: Create pull request
-1. Create link from the PT story if any to the pull request
+1. Github: Create link from the PT story if any to the pull request
 1. Github: Wait for pull request to be merged
 1. Explain the feature in [Solidity-Features](https://github.com/ethereum/wiki/wiki/Solidity-Features)
 1. Create links from the PT story to the features section and to the pull requests
