@@ -89,21 +89,21 @@ Tested on Windows 7 and Windows 8.1, installing using the [Chocolatey package fo
 
 First install chocolatey. You can find a one-liner to do so at http://chocolatey.org
 
-Finally install AlethZero in an admin shell:
+Finally install AlethZero in an **admin shell**:
 ```
-cinst -pre alethzero
+cinst -pre alethzero-stable
 ```
 
 That´s it!
 
 If you wish to reinstall to get the latest version on top of the previous, use:
 ```
-cinst -pre -force alethzero
+cinst -pre -force alethzero-stable
 ```
 
 To uninstall:
 ```
-cuninst alethzero
+cuninst alethzero-stable
 ```
 
 ## Manual install
@@ -112,4 +112,3 @@ This will work on Windows 8.1. Other versions of Windows should work, but haven'
 Get the [Visual C++ Redistributable Package for Visual Studio 2013](http://www.microsoft.com/en-US/download/details.aspx?id=40784). Download the 32 bit version (vcredist_x86.exe) even when you have a 64 bit Version of Windows.
 
 Then, download the latest [stable](https://build.ethdev.com/builds/Windows%20C%2B%2B%20master%20branch/AlethZero-Win32-latest.7z) or [cutting edge](https://build.ethdev.com/builds/Windows%20C%2B%2B%20develop%20branch/AlethZero-Win32-latest.7z) binary version.
-
