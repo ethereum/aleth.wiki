@@ -5,14 +5,14 @@ Although Mavericks is required for compiling the app, the app has been tested to
 For the stable branch:
 ```
 brew tap ethereum/ethereum
-brew install ethereum --build-from-source
-brew linkapps ethereum
+brew install cpp-ethereum --build-from-source
+brew linkapps cpp-ethereum
 ```
 
 For the development branch:
 ```
-brew reinstall ethereum --devel --build-from-source
-brew linkapps ethereum
+brew reinstall cpp-ethereum --devel --build-from-source
+brew linkapps cpp-ethereum
 ```
 
 Add the `--with-gui` option to also build AlethZero and the Mix IDE.
