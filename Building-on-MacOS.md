@@ -42,18 +42,6 @@ Or, using MacPorts:
     port install cmake qt5-mac libcryptopp miniupnpc leveldb gmp
     (probably missing libmicrohttpd and libjson-rpc-cpp)
 
-To run AlethZero or to enable the remote JavaScript API functionality, you must have the JSON-RPC library installed.
-```
-git clone https://github.com/cinemast/libjson-rpc-cpp
-cd libjson-rpc-cpp
-git reset --hard eaca2481e2889d5a5b748383fb02b1d395969cd4
-mkdir -p build
-cd build
-cmake .. && make
-sudo make install   #Not required, but makes it easier to use
-cd ../../
-```
-
 ### Clone source repo and create build folder
     git clone https://github.com/ethereum/cpp-ethereum.git
     cd cpp-ethereum
