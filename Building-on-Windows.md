@@ -43,7 +43,7 @@ C:\cpp-ethereum\build> cmake .. -G "Visual Studio 12"
 Note: In-source build (running cmake in root directory) is not currently supported.
 #### 4. Compile with MSBuild
 ```
-C:\cpp-ethereum> msbuild ethereum.sln /p:Configuration=Release
+C:\cpp-ethereum\build> msbuild ethereum.sln /p:Configuration=Release
 ```
 Note: The 'Debug'-configuration is also supported.
 
