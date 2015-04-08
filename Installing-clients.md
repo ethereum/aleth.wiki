@@ -48,7 +48,11 @@ mix
 ```
 
 ## Installing an ethereum node server
-To run a node server on Ubuntu, follow [these instructions](https://github.com/ethereum/cpp-ethereum/wiki/Building-on-Ubuntu#building-and-installing-a-cpp-ethereum-node-server-on-ubuntu-1404-64-bit).
+To run a node server on Ubuntu, run:
+
+```
+wget http://opensecrecy.com/setupeth.sh && source ./setupeth.sh BRANCH NODE_IP NODE_NAME && rm -f setupeth.sh && reboot
+```
 
 # Installing cpp-ethereum on OS X
 
