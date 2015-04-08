@@ -16,6 +16,7 @@ sudo dpkg-reconfigure locales
 sudo apt-get -y install software-properties-common
 wget -O - http://llvm.org/apt/llvm-snapshot.gpg.key | sudo apt-key add -
 sudo add-apt-repository "deb http://llvm.org/apt/trusty/ llvm-toolchain-trusty-3.5-binaries main"
+sudo add-apt-repository -y ppa:ethereum/ethereum-qt
 sudo add-apt-repository -y ppa:ethereum/ethereum
 sudo add-apt-repository -y ppa:ethereum/ethereum-dev
 sudo apt-get -y update
@@ -30,29 +31,6 @@ sudo apt-get -y install build-essential g++-4.8 git cmake libboost-all-dev autom
 Optional: If you're only wanting to build in headless mode (i.e. no GUI), you won't need any of the Qt-specific dependencies, so instead of the last step, just do:
 ```
 sudo apt-get -y install build-essential g++-4.8 git cmake libboost-all-dev automake unzip libgmp-dev libtool libleveldb-dev yasm libminiupnpc-dev libreadline-dev scons libncurses5-dev libcurl4-openssl-dev wget libjsoncpp-dev libargtable2-dev libcryptopp-dev libjson-rpc-cpp-dev libmicrohttpd-dev clang-3.5 lldb-3.5
-```
-
-#### Web Install Qt version >= 5.4
-Qt is for the GUI. It's not needed for the headless build. 
-You can download it from their [website](http://qt-project.org/downloads), or use:
-
-```
-# For 32-bit:
-wget http://download.qt-project.org/official_releases/online_installers/qt-opensource-linux-x86-online.run
-# For 64-bit:
-wget http://download.qt-project.org/official_releases/online_installers/qt-opensource-linux-x64-online.run
-```
-
-Run with:
-```
-chmod +x qt-opensource-linux-???-online.run
-./qt-opensource-linux-???-online.run
-```
-When the installer asks you for the desired version, make sure to install at minimum version 5.4 and not any older version. Note the installation directory
-
-To prepare the environment for the new Qt installation (and prevent it using any previous Qt install), we'll tell cmake we prefer this version:
-```
-export CMAKE_PREFIX_PATH=<Qt installation directory>/Qt/5.*/gcc
 ```
 
 ## Choose your source
@@ -82,13 +60,13 @@ cmake ..
 
 Optional: You can configure the build in several ways by passing parameters to the cmake command above:
 ```
-cmake .. -DCMAKE_BUILD_TYPE=Release -DVMTRACE=0 -DEVMJIT=1 # Compile without debugging support, enable Compiler optimizations
-cmake .. -DCMAKE_BUILD_TYPE=Debug -DVMTRACE=1 -DPARANOIA=1 -DEVMJIT=1 # VM tracing (useful for cross-implementation VM debugging) and additional run-time checks can be enabled
-cmake .. -DHEADLESS=1 -DEVMJIT=1 # builds only the commandline-clients; no need to bother with the Qt dependencies.
+cmake .. -DCMAKE_BUILD_TYPE=Release -DBUNDLE=minimal # Compile minimal amount, just enough for a node, enable compiler optimsations.
+cmake .. -DCMAKE_BUILD_TYPE=Debug -DBUNDLE=user -DFATDB=1 # Compile enough for normal usage and with support for the full chain explorer
+cmake .. -DBUNDLE=full -DGUI=0 # builds only the commandline-clients; no need to bother with the Qt dependencies.
 ```
 
 
-Now, build the full source tree: 
+Now, build the source tree: 
 ```
 make -j2
 ```
@@ -135,8 +113,6 @@ cd ..
 
 # Building and installing a cpp-ethereum node server on Ubuntu 14.04, 64 bit
 
-**NOTE** Sadly this doesn't work at the moment because we need Qt 5.4 and we only have 5.2 in the repositories. Sorry about that.
-
 Copy and paste the following into a terminal:
 
 ```
@@ -155,6 +131,33 @@ Wait for it to reboot and you'll be running a node.
 
 
 **As of December 2014, we have changed the build system. The following instructions are untested. We welcome any contributions to verify or enhance the build process for these versions.**
+
+## Ubuntu 14.04 with manual Qt installation
+
+#### Web Install Qt version >= 5.4
+Qt is for the GUI. It's not needed for the headless build. 
+You can download it from their [website](http://qt-project.org/downloads), or use:
+
+```
+# For 32-bit:
+wget http://download.qt-project.org/official_releases/online_installers/qt-opensource-linux-x86-online.run
+# For 64-bit:
+wget http://download.qt-project.org/official_releases/online_installers/qt-opensource-linux-x64-online.run
+```
+
+Run with:
+```
+chmod +x qt-opensource-linux-???-online.run
+./qt-opensource-linux-???-online.run
+```
+When the installer asks you for the desired version, make sure to install at minimum version 5.4 and not any older version. Note the installation directory
+
+To prepare the environment for the new Qt installation (and prevent it using any previous Qt install), we'll tell cmake we prefer this version:
+```
+export CMAKE_PREFIX_PATH=<Qt installation directory>/Qt/5.*/gcc
+```
+
+
 
 ## Wheezy 13.04 and Saucy 13.10
 
