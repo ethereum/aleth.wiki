@@ -28,7 +28,7 @@ Note: The 'Debug'-configuration is also supported.
 ### Build Ethereum project
 Execute the following commands within a command shell to build the project:
 
-#### 3. Generate solution with CMake
+#### 2. Generate solution with CMake
 First generate the ethereum solution and visual studio project files
 ```
 cd ..
@@ -37,7 +37,7 @@ cd build
 C:\cpp-ethereum\build> cmake .. -G "Visual Studio 12"
 ```
 Note: In-source build (running cmake in root directory) is not currently supported.
-#### 4. Compile with MSBuild
+#### 3. Compile with MSBuild
 ```
 C:\cpp-ethereum\build> msbuild ethereum.sln /p:Configuration=Release
 ```
