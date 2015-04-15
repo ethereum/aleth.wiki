@@ -4,7 +4,7 @@
 
 Ensure you have installed:
 - [CMake 3.0+](http://www.cmake.org/download/) - The cross-platform, open-source make system.
-- [Visual Studio Express 2013 for Windows Desktop](http://www.visualstudio.com/downloads/download-visual-studio-vs#d-express-windows-desktop) - VS2013 for Windows Desktop is a minimum as cpp-ethereum uses languages features not supported in 2012. The Professional edition also works. (tested 10/2014)
+- [Visual Studio Community 2013 for Windows Desktop](https://www.visualstudio.com/en-us/products/visual-studio-community-vs.aspx) - VS2013 for Windows Desktop is a minimum as cpp-ethereum uses languages features not supported in 2012. The Professional edition also works. (tested 10/2014)
 - [Windows 7 SDK](http://www.microsoft.com/en-us/download/details.aspx?id=8279) or [Windows 8 SDK](http://msdn.microsoft.com/en-us/windows/bg162891.aspx) - for files like winsock2.h and gdi32.lib
 - [Git for Windows 1.9.0+](http://msysgit.github.io/) - This for retrieving source from Github.
 - [7-Zip](http://www.7-zip.org/download.html) - Ensure that 7z.exe has been added to the PATH.
