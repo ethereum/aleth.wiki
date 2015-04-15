@@ -18,10 +18,10 @@ C:\> git clone https://github.com/ethereum/cpp-ethereum.git
 ### Retrieve dependecies
 Execute the following commands within a command shell to download all dependencies:
 
-#### 1. Generate solution with CMake
-```
-cd extdep
-C:\cpp-ethereum\extdep> getstuff.bat
+#### 1. Getting dependencies
+```shell
+cd extdep 
+C:\cpp-ethereum\extdep> getstuff.bat # you must run this script from extdep directory!
 ```
 Note: The 'Debug'-configuration is also supported.
 
