@@ -54,7 +54,7 @@ Note: The 'Debug'-configuration is also supported.
 After setting up the dependencies and running your first successful build, unless there are changes to any of the dependencies, you can make a fresh build from the latest code much faster by just fetching the new code and rebuilding. 
 
 1. In the directory `C:\cpp-ethereum>`, run the command `git pull`.
-2. Enter C:\cpp-ethereum\build> and remove `CMakeCache.txt`
+2. Enter `C:\cpp-ethereum\build>` and remove `CMakeCache.txt`
 3. Re-run steps 2 & 3.
 
 #### Troubleshooting
