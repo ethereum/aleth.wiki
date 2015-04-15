@@ -21,11 +21,7 @@ Execute the following commands within a command shell to download all dependenci
 #### 1. Generate solution with CMake
 ```
 cd extdep
-C:\cpp-ethereum\extdep> cmake . -G "Visual Studio 12"
-```
-#### 2. MSBuild
-```
-C:\cpp-ethereum\extdep> msbuild project.sln /p:Configuration=Release
+C:\cpp-ethereum\extdep> getstuff.bat
 ```
 Note: The 'Debug'-configuration is also supported.
 
