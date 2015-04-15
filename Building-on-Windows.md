@@ -50,8 +50,6 @@ C:\cpp-ethereum\build> msbuild ethereum.sln /p:Configuration=Release
 
 Note: The 'Debug'-configuration is also supported.
 
-And it should now be possible to compile and debug by opening the generated Ethereum solution with Visual Studio 2013.
-
 ### Fresh builds
 After setting up the dependencies and running your first successful build, unless there are changes to any of the dependencies, you can make a fresh build from the latest code much faster by just fetching the new code and rebuilding. 
 
