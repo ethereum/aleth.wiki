@@ -62,7 +62,7 @@ Optional: You can configure the build in several ways by passing parameters to t
 ```
 cmake .. -DCMAKE_BUILD_TYPE=Release -DBUNDLE=minimal # Compile minimal amount, just enough for a node, enable compiler optimsations.
 cmake .. -DCMAKE_BUILD_TYPE=Debug -DBUNDLE=user -DFATDB=1 # Compile enough for normal usage and with support for the full chain explorer
-cmake .. -DBUNDLE=full -DGUI=0 # builds only the commandline-clients; no need to bother with the Qt dependencies.
+cmake .. -DGUI=0 # builds only the commandline-clients; no need to bother with the Qt dependencies.
 ```
 
 
