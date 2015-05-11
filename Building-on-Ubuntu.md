@@ -25,12 +25,12 @@ sudo apt-get -y upgrade
 
 You'll need to install the following develop packages if you want to build the full suite, including the GUI components:
 ```
-sudo apt-get -y install build-essential g++-4.8 git cmake libboost-all-dev automake unzip libgmp-dev libtool libleveldb-dev yasm libminiupnpc-dev libreadline-dev scons libncurses5-dev libcurl4-openssl-dev wget qtbase5-dev qt5-default qtdeclarative5-dev libqt5webkit5-dev libqt5webengine5-dev libcryptopp-dev libjson-rpc-cpp-dev libmicrohttpd-dev libjsoncpp-dev libargtable2-dev clang-3.5 lldb-3.5
+sudo apt-get -y install build-essential g++-4.8 git cmake libboost-all-dev automake unzip libgmp-dev libtool libleveldb-dev yasm libminiupnpc-dev libreadline-dev scons libncurses5-dev libcurl4-openssl-dev wget qtbase5-dev qt5-default qtdeclarative5-dev libqt5webkit5-dev libqt5webengine5-dev libcryptopp-dev libjson-rpc-cpp-dev libmicrohttpd-dev libjsoncpp-dev libargtable2-dev clang-3.5 lldb-3.5 libglu1-mesa-dev freeglut3-dev mesa-common-dev ocl-icd-libopencl1 opencl-headers
 ```
 
 Optional: If you're only wanting to build in headless mode (i.e. no GUI), you won't need any of the Qt-specific dependencies, so instead of the last step, just do:
 ```
-sudo apt-get -y install build-essential g++-4.8 git cmake libboost-all-dev automake unzip libgmp-dev libtool libleveldb-dev yasm libminiupnpc-dev libreadline-dev scons libncurses5-dev libcurl4-openssl-dev wget libjsoncpp-dev libargtable2-dev libcryptopp-dev libjson-rpc-cpp-dev libmicrohttpd-dev clang-3.5 lldb-3.5
+sudo apt-get -y install build-essential g++-4.8 git cmake libboost-all-dev automake unzip libgmp-dev libtool libleveldb-dev yasm libminiupnpc-dev libreadline-dev scons libncurses5-dev libcurl4-openssl-dev wget libjsoncpp-dev libargtable2-dev libcryptopp-dev libjson-rpc-cpp-dev libmicrohttpd-dev clang-3.5 lldb-3.5 libglu1-mesa-dev freeglut3-dev mesa-common-dev ocl-icd-libopencl1 opencl-headers
 ```
 
 ## Choose your source
@@ -55,14 +55,14 @@ Create and configure the build environment and the build inside the cpp-ethereum
 ```
 mkdir build
 cd build
-cmake ..
+cmake .. -DETHASHCL=1
 ```
 
 Optional: You can configure the build in several ways by passing parameters to the cmake command above:
 ```
-cmake .. -DCMAKE_BUILD_TYPE=Release -DBUNDLE=minimal # Compile minimal amount, just enough for a node, enable compiler optimsations.
-cmake .. -DCMAKE_BUILD_TYPE=Debug -DBUNDLE=user -DFATDB=1 # Compile enough for normal usage and with support for the full chain explorer
-cmake .. -DGUI=0 # builds only the commandline-clients; no need to bother with the Qt dependencies.
+cmake .. -DCMAKE_BUILD_TYPE=Release -DBUNDLE=minimal -DETHASHCL=1 # Compile minimal amount, just enough for a node, enable compiler optimsations.
+cmake .. -DCMAKE_BUILD_TYPE=Debug -DBUNDLE=user -DFATDB=1 -DETHASHCL=1 # Compile enough for normal usage and with support for the full chain explorer
+cmake .. -DGUI=0 -DETHASHCL=1 # builds only the commandline-clients; no need to bother with the Qt dependencies.
 ```
 
 
@@ -87,7 +87,7 @@ Once done, you might then [[Configure a Server]] and start a [[Local Test Net]].
 
 Optional: To test that the JSON RPC interface is working, launch with `eth -j` instead, and check the coinbase with cURL:
 ```
-curl -X POST --data '{"jsonrpc": "2.0","method": "eth_coinbase","params": null,"id": 1}' http://localhost:8080
+curl -X POST --data '{"jsonrpc": "2.0","method": "eth_coinbase","params": null,"id": 1}' http://localhost:8545
 ```
 
 Start AlethZero to run the experimental Ethereum GUI client (also see [[Using AlethZero]]).
