@@ -10,7 +10,7 @@ Ensure you have installed:
 - [7-Zip](http://www.7-zip.org/download.html) - Ensure that 7z.exe has been added to the PATH.
 
 ### Get the source
-Execute the following step to download the latest source code
+Execute the following step to download the latest source code.
 ```
 C:\> git clone https://github.com/ethereum/cpp-ethereum.git
 ```
@@ -22,6 +22,7 @@ Execute the following commands within a command shell to download all dependenci
 ```shell
 cd extdep 
 C:\cpp-ethereum\extdep> getstuff.bat # you must run this script from extdep directory!
+# Note that the getstuff.bat will not work if you have a path with spaces!
 ```
 Note: The 'Debug'-configuration is also supported.
 
