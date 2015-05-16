@@ -71,7 +71,7 @@ Now, build the source tree:
 make -j2
 ```
 
-You can increase `2` to `4` or even `8` to make it build considerably faster on decent machines.
+You can increase `2` to `4` or even `8` to make it build considerably faster on decent machines (this is the number of threads to use--to use your full processor run `make -j $(nproc)` [Note that using more than the number of processors available may slow down the build]).
 
 
 ## Start your client
