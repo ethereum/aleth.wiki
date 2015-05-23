@@ -27,7 +27,10 @@ You'll need to install the following develop packages if you want to build the f
 ```
 sudo apt-get -y install build-essential g++-4.8 git cmake libboost-all-dev automake unzip libgmp-dev libtool libleveldb-dev yasm libminiupnpc-dev libreadline-dev scons libncurses5-dev libcurl4-openssl-dev wget qtbase5-dev qt5-default qtdeclarative5-dev libqt5webkit5-dev libqt5webengine5-dev libcryptopp-dev libjson-rpc-cpp-dev libmicrohttpd-dev libjsoncpp-dev libargtable2-dev clang-3.5 lldb-3.5 libglu1-mesa-dev freeglut3-dev mesa-common-dev ocl-icd-libopencl1 opencl-headers
 ```
-
+If you have Qt already installed elsewhere (e.g. /opt/Qt/5.4/gcc_64), set your path accordingly, e.g.
+```
+export CMAKE_PREFIX_PATH=/opt/Qt/5.4/gcc_64
+``` 
 Optional: If you're only wanting to build in headless mode (i.e. no GUI), you won't need any of the Qt-specific dependencies, so instead of the last step, just do:
 ```
 sudo apt-get -y install build-essential g++-4.8 git cmake libboost-all-dev automake unzip libgmp-dev libtool libleveldb-dev yasm libminiupnpc-dev libreadline-dev scons libncurses5-dev libcurl4-openssl-dev wget libjsoncpp-dev libargtable2-dev libcryptopp-dev libjson-rpc-cpp-dev libmicrohttpd-dev clang-3.5 lldb-3.5 libglu1-mesa-dev freeglut3-dev mesa-common-dev ocl-icd-libopencl1 opencl-headers
