@@ -91,7 +91,7 @@ For options and patches, see: https://github.com/ethereum/homebrew-ethereum
 
 ### Downloading .app package directly
 
-If you're just interested in the GUI client AlethZero without the command line interfaces, download the latest [stable](https://build.ethdev.com/builds/OSX%20C%2B%2B%20master%20branch/AlethZero-OSX-latest.tar.bz2) or [cutting edge](https://build.ethdev.com/builds/OSX%20C%2B%2B%20develop%20branch/AlethZero-OSX-latest.tar.bz2) version.
+If you're just interested in the GUI client AlethZero without the command line interfaces, download the latest [stable](https://build.ethdev.com/builds/OSX%20C%2B%2B%20master%20branch/AlethZero-OSX-latest.tar.bz2) or [cutting edge](https://build.ethdev.com/builds/OSX%20C%2B%2B%20develop%20branch/AlethZero-OSX-latest.dmg) version.
 
 # Installing cpp-ethereum on Windows
 ## Using the chocolatey package
