@@ -139,15 +139,15 @@ You can download it from their [website](http://qt-project.org/downloads), or us
 
 ```
 # For 32-bit:
-wget http://download.qt-project.org/official_releases/online_installers/qt-opensource-linux-x86-online.run
+wget http://download.qt.io/official_releases/online_installers/qt-unified-linux-x86-online.run
 # For 64-bit:
-wget http://download.qt-project.org/official_releases/online_installers/qt-opensource-linux-x64-online.run
+wget http://download.qt.io/official_releases/online_installers/qt-unified-linux-x64-online.run
 ```
 
 Run with:
 ```
-chmod +x qt-opensource-linux-???-online.run
-./qt-opensource-linux-???-online.run
+chmod +x qt-unified-linux-???-online.run
+./qt-unified-linux-???-online.run
 ```
 When the installer asks you for the desired version, make sure to install at minimum version 5.4 and not any older version. Note the installation directory
 
