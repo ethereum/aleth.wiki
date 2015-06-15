@@ -33,7 +33,7 @@ For options and patches, see: https://github.com/ethereum/homebrew-ethereum
 Using homebrew:
 
     brew install boost --c++11 # this takes a while
-    brew install boost-python --c++11
+    brew install boost-python --c++11 # optional, for serpent support
     brew install cmake qt5 cryptopp miniupnpc leveldb gmp libmicrohttpd libjson-rpc-cpp
 
 Or, using MacPorts:
