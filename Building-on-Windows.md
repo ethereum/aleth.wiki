@@ -45,7 +45,7 @@ C:\cpp-ethereum\build> cmake -G "Visual Studio 12 2013 Win64" .. # for cmake 3.x
 Note: In-source build (running cmake in root directory) is not currently supported.
 #### 3. Compile with Visual Studio
 
-double click on ethereum.sln, open open project and then click `Build`, or:
+double click on `ethereum.sln`, open open project and then click `Build`, or:
 
 compile from command line
 ```
