@@ -34,8 +34,8 @@ Execute the following commands within a command shell to build the project:
 First generate the ethereum solution and visual studio project files
 ```shell
 cd C:\cpp-ethereum
-mkdir build
-cd build
+C:\cpp-ethereum> mkdir build
+C:\cpp-ethereum> cd build
 C:\cpp-ethereum\build> cmake -G "Visual Studio 12 Win64" .. # for cmake 2.8.12, or ...
 C:\cpp-ethereum\build> cmake .. # for cmake 3.x, or ...
 C:\cpp-ethereum\build> cmake -G "Visual Studio 12 2013 Win64" .. # for cmake 3.x x64 build
