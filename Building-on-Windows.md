@@ -21,7 +21,7 @@ Execute the following commands within a command shell to download all dependenci
 
 #### 1. Getting dependencies
 ```shell
-cd extdep 
+cd C:\cpp-ethereum\extdep
 C:\cpp-ethereum\extdep> getstuff.bat # you must run this script from extdep directory!
 # Note that the getstuff.bat will not work if you have a path with spaces!
 ```
@@ -33,7 +33,7 @@ Execute the following commands within a command shell to build the project:
 #### 2. Generate solution with CMake
 First generate the ethereum solution and visual studio project files
 ```shell
-cd ..
+cd C:\cpp-ethereum
 mkdir build
 cd build
 C:\cpp-ethereum\build> cmake -G "Visual Studio 12 Win64" .. # for cmake 2.8.12, or ...
