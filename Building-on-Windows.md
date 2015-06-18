@@ -23,8 +23,9 @@ Execute the following commands within a command shell to download all dependenci
 #### 1. Getting dependencies
 ```shell
 cd C:\cpp-ethereum\extdep
-C:\cpp-ethereum\extdep> getstuff.bat # you must run this script from extdep directory!
-# Note that the getstuff.bat will not work if you have a path with spaces!
+C:\cpp-ethereum\extdep> getstuff.bat 
+rem : you must run/click this script from .\extdep directory!
+rem : Note that the getstuff.bat will not work if you have a path with spaces!
 ```
 Note: The 'Debug'-configuration is also supported.
 
