@@ -19,6 +19,7 @@ chmod +x /home/username/serv.sh
 ```
 
 **Note:** Anywhere where it says `username` you can change it to your own home directory
+
 Only ubuntu users - improve perfomance on the you nodes. 
 Сreate a file optimize.sh in home directory:
 `nano optimize.sh
