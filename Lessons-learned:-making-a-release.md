@@ -1,0 +1,2 @@
+- We need a bundle (cmake -DBUNDLE=) that includes all components and built options for the software release.
+- Better marketing name?
