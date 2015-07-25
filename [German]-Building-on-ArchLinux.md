@@ -22,4 +22,4 @@ Anmerkung vom Übersetzer:
 Das Paket „libjson-rpc-cpp“ lässt sich unter den meisten Systemen nicht kompilieren wegen Konflikt Proglemen. In dem Fall ladet einfach unter github die [libjson-rpc-cpp-git](https://aur.archlinux.org/packages/libjson-rpc-cpp-git/) und compliliert sie selbst.
 
 ## Erstellen des Klienten
-Die Anleitung um Klienten von hier aus zu installieren, sind gleich mit der von Ubuntu, also sollte der Leser [hier](https://github.com/ethereum/cpp-ethereum/wiki/Building-on-Ubuntu#choose-your-source) weitermachen.
+Die Anleitung um den Klienten von hier aus zu installieren, ist gleich mit der von Ubuntu, also sollte der Leser [hier](https://github.com/ethereum/cpp-ethereum/wiki/Building-on-Ubuntu#choose-your-source) weitermachen.
