@@ -8,7 +8,7 @@ Ensure you have installed:
 - [CMake 3.0+](http://www.cmake.org/download/) - The cross-platform, open-source make system.
 - [Windows 7 SDK](http://www.microsoft.com/en-us/download/details.aspx?id=8279) ( [if error to install SKD-Win-7](http://stackoverflow.com/questions/19366006/error-when-installing-windows-sdk-7-1) ), or [Windows 8 SDK](http://msdn.microsoft.com/en-us/windows/bg162891.aspx) - for files like winsock2.h and gdi32.lib
 - [MS Visual C++ 2010 SP1 x86](https://www.microsoft.com/en-us/download/details.aspx?id=5555), and for Win64: [MS Visual C++ 2010 SP1 Win64](https://www.microsoft.com/en-us/download/details.aspx?id=26999).
-- [Visual Studio Community 2013 for Windows Desktop](https://www.visualstudio.com/en-us/products/visual-studio-community-vs.aspx) - VS2013 for Windows Desktop is a minimum as cpp-ethereum uses languages features not supported in 2012. The Professional edition also works. (tested 10/2014)
+- [Visual Studio Community 2013 for Windows Desktop](https://www.visualstudio.com/downloads/download-visual-studio-vs#) - VS2013 for Windows Desktop is a minimum as cpp-ethereum uses languages features not supported in 2012. The Professional edition also works. (tested 10/2014). VS2015 is not supported yet.
 - Then restart...
 
 ### Get the source
