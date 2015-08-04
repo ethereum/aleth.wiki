@@ -36,6 +36,7 @@ Using homebrew:
     brew install boost-python --c++11 # optional, for serpent support
     brew install cmake qt5 cryptopp miniupnpc leveldb gmp libmicrohttpd libjson-rpc-cpp
     brew install homebrew/versions/v8-315
+    brew install llvm --HEAD --with-clang
 
 Or, using MacPorts:
 
@@ -50,7 +51,8 @@ Or, using MacPorts:
 
 ### Compile 
     cd build
-    cmake ..
+    LLVM_DIR=/usr/local/Cellar/llvm/HEAD/share/llvm/cmake cmake ..
+    # or, if using MacPorts, just cmake ..
     make -j6
     make install
 
