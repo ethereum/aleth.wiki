@@ -5,13 +5,13 @@ Although Mavericks is required for compiling the app, the app has been tested to
 For the stable branch:
 ```
 brew tap ethereum/ethereum
-brew install cpp-ethereum --build-from-source
+brew install cpp-ethereum
 brew linkapps cpp-ethereum
 ```
 
 For the development branch:
 ```
-brew reinstall cpp-ethereum --devel --build-from-source
+brew reinstall cpp-ethereum --devel
 brew linkapps cpp-ethereum
 ```
 
