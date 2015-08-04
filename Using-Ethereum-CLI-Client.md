@@ -45,10 +45,10 @@ Ethereum (++) can be executed by typing `eth`. It has several command-line switc
                      500000000000).
     
     Client mining:
-        -a,--address <addr>  Set the coinbase (mining payout) address to addr (default: 
+        -a,--address <addr>  Set the coinbase (mining payout) address to addr (default:
                              auto).
-        -m,--mining <on/off/number>  Enable mining, optionally for a specified number of 
-                                     blocks (default: off).
+        -m,--mining <on/off/number>  Enable mining, optionally for a specified number
+                                     of blocks (default: off).
         -f,--force-mining  Mine even when there are no transactions to mine (default: 
                            off).
         --mine-on-wrong-chain  Mine even when we know it's the wrong chain (default: 
@@ -95,7 +95,7 @@ Ethereum (++) can be executed by typing `eth`. It has several command-line switc
         -M,--benchmark  Benchmark for mining and exit; use with --cpu and --opencl.
         --benchmark-warmup <seconds>  Set the duration of warm-up for the benchmark 
                                       tests (default: 3).
-        --benchmark-trial <seconds>  Set the duration for each trial for the benchmark 
+        --benchmark-trial <seconds>  Set the duration for each trial for the benchmark
                                      tests (default: 3).
         --benchmark-trials <n>  Set the duration of warm-up for the benchmark tests 
                                 (default: 5).
@@ -114,25 +114,25 @@ Ethereum (++) can be executed by typing `eth`. It has several command-line switc
                              (default: 0).
         -t, --mining-threads <n> Limit number of CPU/GPU miners to n (default: use 
                                  everything available on platform).
-        --allow-opencl-cpu Allows CPU to be considered as an OpenCL device if the OpenCL
-                           platform supports it.
+        --allow-opencl-cpu Allows CPU to be considered as an OpenCL device if the
+                           OpenCL platform supports it.
         --list-devices List the detected OpenCL devices and exit.
-        --current-block Let the miner know the current block number at configuration time.
-                        Will help determine DAG size and required GPU memory.
-        --cl-extragpu-mem Set the memory (in MB) you believe your GPU requires for stuff
-                          other than mining, like windows rendering e.t.c.
+        --current-block Let the miner know the current block number at configuration
+                        time. Will help determine DAG size and required GPU memory.
+        --cl-extragpu-mem Set the memory (in MB) you believe your GPU requires for 
+                          stuff other than mining, like windows rendering e.t.c.
         --cl-local-work Set the OpenCL local work size. Default is 64.
-        --cl-global-work Set the OpenCL global work size as a multiple of the local work 
-                         size. Default is 4096 * 64.
-        --cl-ms-per-batch Set the OpenCL target milliseconds per batch (global workgroup 
-                          size). Default is 0. If 0 is given then no auto-adjustment of 
-                          global work size will happen.
+        --cl-global-work Set the OpenCL global work size as a multiple of the local
+                         work size. Default is 4096 * 64.
+        --cl-ms-per-batch Set the OpenCL target milliseconds per batch (global 
+                          workgroup size). Default is 0. If 0 is given then no 
+                          auto-adjustment of global work size will happen.
 
     Client structured logging:
         --structured-logging  Enable structured logging (default output to stdout).
         --structured-logging-format <format>  Set the structured logging time format.
-        --structured-logging-url <URL>  Set the structured logging destination (currently
-                                        only file:// supported).
+        --structured-logging-url <URL>  Set the structured logging destination 
+                                        (currently only file:// supported).
 
     Import/export modes:
         -I,--import <file>  Import file as a concatenated series of blocks and exit.
