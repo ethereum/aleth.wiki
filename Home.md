@@ -1,6 +1,6 @@
 Ethereum is a Decentralised Consensus-based Deterministic Transaction Resolution Platform.
 
-In addition to the original whitepaper, it currently exists as a [formal specification](http://gavwood.com/Paper.pdf) and a number of proof-of-concept codebases, of which this is one.
+In addition to the original whitepaper, there currently exists as a [formal specification](http://gavwood.com/Paper.pdf) and a number of proof-of-concept codebases, of which this is one.
 
 We have binaries for common platforms:
 * **[Mac OS X, stable](http://build.ethdev.com/builds/OSX%20C%2B%2B%20master%20branch/AlethZero-OSX-latest.tar.bz2)** and **[Mac OS X, cutting-edge](https://build.ethdev.com/builds/OSX%20C%2B%2B%20GUI%20develop%20branch/AlethZero-OSX-latest.dmg)**. You may also choose to [use Homebrew](Installing Clients#installing-cpp-ethereum-on-os-x) (a longer process but you can edit the source code).
