@@ -1,8 +1,22 @@
-**Note: cpp-ethereum is still under heavy development, Please file an [issue](https://github.com/ethereum/cpp-ethereum/issues ) if you have problems with installing. For the time being most tests are done on the Ubuntu client, so this should be the most stable. The Windows client has had the least amount of tests.**
+**Note: cpp-ethereum is still in beta, Please file an [issue](https://github.com/ethereum/cpp-ethereum/issues) if you have problems with installing. Tests are done on all clients, but developers tend to use Ubuntu and Mac OS more than Windows, so they're likely to work a bit better.**
 
-**Warning: The `ethereum-qt` PPA will upgrade your system-wide Qt5 installation, from 5.2 on Trusty and 5.3 on Utopic, to 5.4.**
+The full software suite of cpp-ethereum includes:
 
-# Installing cpp-ethereum on Ubuntu 14.04, 64 bit
+- `alethzero` ("AlethZero") The mainline analytical graphical user interface.
+- `eth` The mainline CLI Ethereum client.
+- `ethkey` A key/wallet management tool for Ethereum keys, allows CWD-friendly transaction inspection and signing, too.
+- `ethminer` A standalone miner than can work in concert with `eth`, `geth` and `pyethereum`.
+- `ethconsole` Connects to a running `eth` instance and gives the web3 Javascript console that can be used to administrate it, remotely.
+- `solc` The Solidity compiler.
+- `sc` The Serpent compiler.
+- `lllc` The LLL compiler.
+- `rlp` An RLP serialisation/deserialisation tool.
+- `abi` An ABI encoding/decoding tool.
+- `mix` ("Mix") The Integrated Development Environment.
+
+# Installing on Ubuntu 14.04 and later (64-bit)
+
+**Warning: The `ethereum-qt` PPA will upgrade your system-wide Qt5 installation, from 5.2 on Trusty and 5.3 on Utopic, to 5.5.**
 
 For the latest stable version:
 ```
@@ -18,26 +32,13 @@ sudo add-apt-repository ppa:ethereum/ethereum-qt
 sudo add-apt-repository ppa:ethereum/ethereum
 sudo add-apt-repository ppa:ethereum/ethereum-dev
 sudo apt-get update
-```
-
-You can install specific binaries with:
-```
-sudo apt-get install alethzero
-sudo apt-get install eth
-```
-Or install the whole stack with:
-```
 sudo apt-get install cpp-ethereum
 ```
 
-Other binaries include `mix`, `neth`, `solc`, `sc`, `lllc`, `rlp` and `testeth`.
-
-Run `alethzero` for the GUI, `eth` for the CLI or `neth` for the ncurses interface.
-
-
 ## Installing the Mix IDE
 
-Mix, the developer IDE is still in its infancy and still needs a lot of work. If you are adventurous, you can try to run MIX by installing the cutting edge developer version of cpp-ethereum (see above) and then add this:
+Mix, the developer IDE is still in its infancy and still needs a lot of work. If you are adventurous, you can try to run Mix by installing the cutting edge developer version of cpp-ethereum (see above) and then add this:
+
 ```
 sudo add-apt-repository ppa:ethereum/ethereum-qt
 sudo add-apt-repository ppa:ethereum/ethereum
@@ -47,7 +48,9 @@ sudo apt-get install mix
 mix
 ```
 
-## Installing an ethereum node server
+<!--
+## Installing an Ethereum node server
+
 To run a node server on Ubuntu, run:
 
 ```
@@ -59,12 +62,19 @@ wget http://opensecrecy.com/setupeth.sh && source ./setupeth.sh BRANCH NODE_IP N
 - `NODE_NAME` should be substituted for the name of the node, quoted if it contains spaces. Avoid using symbols. e.g. `"Gavs Server Node"` or `Release_Node_1`.
 
 Wait for it to reboot and you'll be running a node.
+-->
 
-# Installing cpp-ethereum on OS X
+# Installing on OS X
 
-### Using Homebrew
+## Downloading AlethZero
 
-First tap the ethereum brew:
+If you're just interested in the GUI client AlethZero without the command line interfaces, download the latest [stable](https://build.ethdev.com/builds/OSX%20C%2B%2B%20master%20branch/AlethZero-OSX-latest.tar.bz2) or [cutting edge](https://build.ethdev.com/builds/OSX%20C%2B%2B%20GUI%20develop%20branch/AlethZero-OSX-latest.dmg) version.
+
+## Using Homebrew
+
+If you want the full suite of CLI tools, include `eth` and `ethminer`, you'll need [Homebrew](brew.sh). 
+
+Once you've got Homebrew installed, tap the ethereum brew:
 ```
 brew tap ethereum/ethereum
 ```
@@ -81,30 +91,28 @@ brew reinstall cpp-ethereum --devel
 brew linkapps cpp-ethereum
 ```
 
-Add the `--with-gui` option to brew AlethZero and the Mix IDE.
+Add the `--with-gui` option to brew AlethZero and the Mix IDE; you can then find `AlethZero` and `Mix` in your Applications folder.
 
-Then open `AlethZero.app` or the `Mix.app` IDE from your Applications folder.
-
-You can also run `eth` (CLI) or `neth` (ncurses interface).
+All tools can be run from the CLI.
 
 For options and patches, see: https://github.com/ethereum/homebrew-ethereum
 
-### Downloading .app package directly
+# Installing on Windows (64-bit)
 
-If you're just interested in the GUI client AlethZero without the command line interfaces, download the latest [stable](https://build.ethdev.com/builds/OSX%20C%2B%2B%20master%20branch/AlethZero-OSX-latest.tar.bz2) or [cutting edge](https://build.ethdev.com/builds/OSX%20C%2B%2B%20GUI%20develop%20branch/AlethZero-OSX-latest.dmg) version.
+## Downloading
 
-# Installing cpp-ethereum on Windows
-## Using the chocolatey package
-Tested on Windows 7 and Windows 8.1, installing using the [Chocolatey package for AlethZero](https://github.com/chevdor/ethereum-chocolatey) is very similar to using homebrew, apt-get and Co.
+First, get the [Visual C++ Redistributable Package for Visual Studio 2013](http://www.microsoft.com/en-US/download/details.aspx?id=40784). Download the 32-bit version (`vcredist_x86.exe`) even when you have a 64-bit version of Windows.
 
-First install chocolatey. You can find a one-liner to do so at http://chocolatey.org
+Then, download the installer for the latest [stable](https://build.ethdev.com/builds/Windows%20C%2b%2b%20master%20branch/Ethereum%20%28%2B%2B%29-win64-latest.exe) (tends to work fine, but might not have the latest features) or [cutting edge](https://build.ethdev.com/builds/Windows%20C%2B%2B%20develop%20branch/Ethereum%20%28%2B%2B%29-win64-latest.exe) (all the latest features, less well tested).
 
-Finally install AlethZero in an **admin shell**:
+## Or, use Chocolatey
+
+Tested on Windows 7 and Windows 8.1, installing using the [Chocolatey package for AlethZero](https://github.com/chevdor/ethereum-chocolatey) is very similar to using Unix package managers such as Homebrew, apt-get and co.
+
+After installing [chocolatey](http://chocolatey.org), install AlethZero in an **admin shell**:
 ```
 cinst -pre alethzero-stable
 ```
-
-That´s it!
 
 If you wish to reinstall to get the latest version on top of the previous, use:
 ```
@@ -115,12 +123,3 @@ To uninstall:
 ```
 cuninst alethzero-stable
 ```
-
-## Manual install
-This will work on Windows 8.1. Other versions of Windows should work, but haven't been tested.
-
-Get the [Visual C++ Redistributable Package for Visual Studio 2013](http://www.microsoft.com/en-US/download/details.aspx?id=40784). Download the 32 bit version (vcredist_x86.exe) even when you have a 64 bit Version of Windows.
-
-Then, download the latest [stable](https://build.ethdev.com/builds/Windows%20C%2b%2b%20master%20branch/Ethereum%20%28%2B%2B%29-win64-latest.exe) (tends to work fine, but might not have the latest features) or [cutting edge](https://build.ethdev.com/builds/Windows%20C%2B%2B%20develop%20branch/Ethereum%20%28%2B%2B%29-win64-latest.exe) (all the latest features, less well tested) version.
-
-Mining on windows requires 64 bit version of the client.
