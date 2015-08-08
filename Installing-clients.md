@@ -79,21 +79,19 @@ Once you've got Homebrew installed, tap the ethereum brew:
 brew tap ethereum/ethereum
 ```
 
-For the stable version:
+Then, for the stable version:
 ```
 brew install cpp-ethereum
 brew linkapps cpp-ethereum
 ```
 
-For the latest cutting edge developer version:
+or, for the latest cutting edge developer version:
 ```
 brew reinstall cpp-ethereum --devel
 brew linkapps cpp-ethereum
 ```
 
-Add the `--with-gui` option to brew AlethZero and the Mix IDE; you can then find `AlethZero` and `Mix` in your Applications folder.
-
-All tools can be run from the CLI.
+Add the `--with-gui` option to include the AlethZero and the Mix IDE in the installation; you can then find `AlethZero` and `Mix` in your Applications folder.
 
 For options and patches, see: https://github.com/ethereum/homebrew-ethereum
 
