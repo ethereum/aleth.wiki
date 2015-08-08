@@ -3,9 +3,9 @@ Ethereum is a Decentralised Consensus-based Deterministic Transaction Resolution
 In addition to the original whitepaper, there currently exists as a [formal specification](http://gavwood.com/Paper.pdf) and a number of proof-of-concept codebases, of which this is one.
 
 We have binaries for common platforms:
-* **[Mac OS X, stable](http://build.ethdev.com/builds/OSX%20C%2B%2B%20master%20branch/AlethZero-OSX-latest.tar.bz2)** and **[Mac OS X, cutting-edge](https://build.ethdev.com/builds/OSX%20C%2B%2B%20GUI%20develop%20branch/AlethZero-OSX-latest.dmg)**. You may also choose to [use Homebrew](Installing Clients#installing-cpp-ethereum-on-os-x) (a longer process but you can edit the source code).
+* **[Mac OS X, stable](http://build.ethdev.com/builds/OSX%20C%2B%2B%20master%20branch/AlethZero-OSX-latest.tar.bz2)** and **[Mac OS X, cutting-edge](https://build.ethdev.com/builds/OSX%20C%2B%2B%20GUI%20develop%20branch/AlethZero-OSX-latest.dmg)**.
 * **[Windows 64-bit, stable](https://build.ethdev.com/builds/Windows%20C%2b%2b%20master%20branch/Ethereum%20%28%2B%2B%29-win64-latest.exe)** and **[Windows 64-bit, cutting-edge](https://build.ethdev.com/builds/Windows%20C%2b%2b%20develop%20branch/Ethereum%20%28%2B%2B%29-win64-latest.exe)**; you'll also need to install the [MSVC Redistributable](http://www.microsoft.com/en-US/download/details.aspx?id=40784) prior. *TODO: Bundle this or static link*
-* For **Ubuntu**, it's best [use the PPA](Installing Clients).
+* For advanced users, **Ubuntu** and **Homebrew** and **Chocolatey** see the more detailed [install guide](Installing Clients).
 
 Once installed, we have several pages on usage;
 
