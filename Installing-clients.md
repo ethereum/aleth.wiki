@@ -121,6 +121,6 @@ This will work on Windows 8.1. Other versions of Windows should work, but haven'
 
 Get the [Visual C++ Redistributable Package for Visual Studio 2013](http://www.microsoft.com/en-US/download/details.aspx?id=40784). Download the 32 bit version (vcredist_x86.exe) even when you have a 64 bit Version of Windows.
 
-Then, download the latest [stable](https://build.ethdev.com/builds/Windows%20C%2b%2b%20master%20branch/Ethereum%20%28%2B%2B%29-win64-latest.exe) (tends to work fine, but might not have the latest features) or [cutting edge]https://build.ethdev.com/builds/Windows%20C%2B%2B%20develop%20branch/Ethereum%20%28%2B%2B%29-win64-latest.exe) (all the latest features, less well tested) version.
+Then, download the latest (https://build.ethdev.com/builds/Windows%20C%2b%2b%20master%20branch/Ethereum%20%28%2B%2B%29-win64-latest.exe)[stable] (tends to work fine, but might not have the latest features) or [cutting edge](https://build.ethdev.com/builds/Windows%20C%2B%2B%20develop%20branch/Ethereum%20%28%2B%2B%29-win64-latest.exe) (all the latest features, less well tested) version.
 
 Mining on windows requires 64 bit version of the client.
