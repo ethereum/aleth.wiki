@@ -28,6 +28,7 @@ rem #you must run/click this script from .\extdep directory!
 rem #Note that the getstuff.bat will not work if you have a path with spaces!
 ```
 Note: The 'Debug'-configuration is also supported.
+Note: The final command `cmake -E copy_directory %eth_name%-%eth_version% ..\install\windows` in getstuff.bat may take a long time to complete. Be patient.
 
 ### Build Ethereum project
 Execute the following commands within a command shell to build the project:
