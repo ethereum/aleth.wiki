@@ -16,6 +16,8 @@ These are packages that you can get from the [AUR(Arch User Repositories)](https
 yaourt -S argtable libjson-rpc-cpp
 ```
 
+For OpenCL and what you need to install please refer to the [ArchLinux GPGPU wiki](https://wiki.archlinux.org/index.php/GPGPU) since it should be more up to date than this wiki.
+
 ## Building the client
 
 The instructions for building the client from here and on are identical with Ubuntu so the reader should refer to the [relevant page](https://github.com/ethereum/cpp-ethereum/wiki/Building-on-Ubuntu#choose-your-source)
