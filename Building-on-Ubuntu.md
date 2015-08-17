@@ -1,7 +1,7 @@
 Below are the build instructions for the latest versions of Ubuntu. The best supported platform as of December 2014 is Ubuntu 14.04, 64 bit, with at least 2 GB RAM. All our tests are done with this version. Community contributions for other versions are welcome!
 
 
-# Building for Ubuntu 14.04, 64 bit
+# Building for Ubuntu 14.04 & above, 64 bit
 
 ## Install dependencies
 
@@ -37,24 +37,25 @@ export CMAKE_PREFIX_PATH=/opt/Qt/5.4/gcc_64
 First grab/unpack the sources. If you want to build the latest version, clone the repository:
 
 ```
+git clone https://github.com/ethereum/cpp-ethereum-cmake
 git clone https://github.com/ethereum/cpp-ethereum
-cd cpp-ethereum
-git checkout develop 
-```
-
-If you have a prepackaged source distribution, then simply unpack:
-```
-tar xjf cpp-ethereum-<version>.tar.bz2
-cd cpp-ethereum-<version>
+git clone https://github.com/ethereum/solidity
+git clone https://github.com/ethereum/alethzero
+git clone https://github.com/ethereum/mix
 ```
 
 ## Build
 
 Create and configure the build environment and the build inside the cpp-ethereum directory:
 ```
-mkdir build
-cd build
-cmake .. -DETHASHCL=1
+cd cpp-ethereum
+mkdir build && cd build && cmake .. && make -j2
+cd ../solidity
+mkdir build && cd build && cmake .. && make -j2
+cd ../alethzero
+mkdir build && cd build && cmake .. && make -j2
+cd ../mix
+mkdir build && cd build && cmake .. && make -j2
 ```
 
 Optional: You can configure the build in several ways by passing parameters to the cmake command above:
@@ -62,12 +63,6 @@ Optional: You can configure the build in several ways by passing parameters to t
 cmake .. -DCMAKE_BUILD_TYPE=Release -DBUNDLE=minimal -DETHASHCL=1 # Compile minimal amount, just enough for a node, enable compiler optimsations.
 cmake .. -DCMAKE_BUILD_TYPE=Debug -DBUNDLE=user -DFATDB=1 -DETHASHCL=1 # Compile enough for normal usage and with support for the full chain explorer
 cmake .. -DGUI=0 -DETHASHCL=1 # builds only the commandline-clients; no need to bother with the Qt dependencies.
-```
-
-
-Now, build the source tree: 
-```
-make -j2
 ```
 
 You can increase `2` to `4` or even `8` to make it build considerably faster on decent machines (this is the number of threads to use--to use your full processor run `make -j $(nproc)` [Note that using more than the number of processors available may slow down the build]).
