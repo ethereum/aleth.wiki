@@ -40,6 +40,7 @@ First grab/unpack the sources. If you want to build the latest version, clone th
 git clone https://github.com/ethereum/cpp-ethereum-cmake
 git clone https://github.com/ethereum/cpp-ethereum
 git clone https://github.com/ethereum/solidity
+git clone https://github.com/ethereum/webthree
 git clone https://github.com/ethereum/alethzero
 git clone https://github.com/ethereum/mix
 ```
