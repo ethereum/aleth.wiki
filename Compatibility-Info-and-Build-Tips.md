@@ -237,6 +237,10 @@ Pull the ethereum source from git and edit the file cpp-ethereum/CMakeLists.txt.
 
 The rest works like on Ubuntu. Don't forget to add `-DHEADLESS=1` to the cmake-call! 
 
+### Jessie
+
+See issue https://github.com/ethereum/cpp-ethereum/issues/2858 for instructions on how to compile solc on Debian Jessie.
+
 ## Other Distributions
 
 The current ethereum client depends on an older version of libminiupnpc. The client has been successfully tested with libminiupnpc 1.6.2 which is the version Ubuntu currently uses.
