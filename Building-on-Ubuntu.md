@@ -32,9 +32,9 @@ If you have Qt already installed elsewhere (e.g. /opt/Qt/5.4/gcc_64), set your p
 export CMAKE_PREFIX_PATH=/opt/Qt/5.4/gcc_64
 ``` 
 
-## Choose your source
+## Grab the source
 
-First grab/unpack the sources. If you want to build the latest version, clone the repository:
+First grab/unpack the sources. To build the latest version, clone the repositories:
 
 ```
 git clone https://github.com/ethereum/cpp-ethereum-cmake
@@ -47,23 +47,24 @@ git clone https://github.com/ethereum/mix
 
 ## Build
 
-Create and configure the build environment and the build inside the cpp-ethereum directory:
+Create and configure the build environment and the build inside the `cpp-ethereum` and `alethzero` directories:
+
 ```
 cd cpp-ethereum
 mkdir build && cd build && cmake .. && make -j2
-cd ../solidity
-mkdir build && cd build && cmake .. && make -j2
+#cd ../solidity
+#mkdir build && cd build && cmake .. && make -j2
 cd ../alethzero
 mkdir build && cd build && cmake .. && make -j2
-cd ../mix
-mkdir build && cd build && cmake .. && make -j2
+#cd ../mix
+#mkdir build && cd build && cmake .. && make -j2
 ```
 
 Optional: You can configure the build in several ways by passing parameters to the cmake command above:
 ```
-cmake .. -DCMAKE_BUILD_TYPE=Release -DBUNDLE=minimal -DETHASHCL=1 # Compile minimal amount, just enough for a node, enable compiler optimsations.
-cmake .. -DCMAKE_BUILD_TYPE=Debug -DBUNDLE=user -DFATDB=1 -DETHASHCL=1 # Compile enough for normal usage and with support for the full chain explorer
-cmake .. -DGUI=0 -DETHASHCL=1 # builds only the commandline-clients; no need to bother with the Qt dependencies.
+cmake .. -DCMAKE_BUILD_TYPE=Release -DBUNDLE=minimal # Compile minimal amount, just enough for a node, enable compiler optimsations.
+cmake .. -DCMAKE_BUILD_TYPE=Debug -DBUNDLE=user -DFATDB=1 # Compile enough for normal usage and with support for the full chain explorer
+cmake .. -DBUNDLE=cli # builds only the commandline-clients; no need to bother with the Qt dependencies.
 ```
 
 You can increase `2` to `4` or even `8` to make it build considerably faster on decent machines (this is the number of threads to use--to use your full processor run `make -j $(nproc)` [Note that using more than the number of processors available may slow down the build]).
@@ -88,7 +89,7 @@ curl -X POST --data '{"jsonrpc": "2.0","method": "eth_coinbase","params": null,"
 Start AlethZero to run the experimental Ethereum GUI client (also see [[Using AlethZero]]).
 
 ```
-cd ~/cpp-ethereum/build/alethzero
+cd cpp-ethereum/build/alethzero
 ./alethzero
 ```
 If you're updating from a previous version and you find you get errors when running, delete your old block chain before restarting:
@@ -106,6 +107,7 @@ git checkout develop
 cd ..
 ```
 
+<!--
 # Building and installing a cpp-ethereum node server on Ubuntu 14.04, 64 bit
 
 Copy and paste the following into a terminal:
@@ -173,4 +175,6 @@ For this release we need some backports. See http://www.swiftsoftwaregroup.com/u
 sudo apt-add-repository ppa:ubuntu-sdk-team/ppa && sudo apt-add-repository ppa:apokluda/boost1.53
 wget http://launchpadlibrarian.net/148520969/libleveldb-dev_1.13.0-1_amd64.deb && wget http://launchpadlibrarian.net/148520968/libleveldb1_1.13.0-1_amd64.deb && sudo dpkg -i libleveldb*1.13.0-1*deb
 ```
+-->
+
 More info in the "[Compatibility Info and Build Tips](https://github.com/ethereum/cpp-ethereum/wiki/Compatibility-Info-and-Build-Tips)" of this wiki. 
