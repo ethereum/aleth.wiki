@@ -23,4 +23,4 @@ Uses the `"bzz"` protocol string of ÐΞVP2P.
 Rest coming soon, once I've finished prototyping. Gav.
 
 
-Base it off of IPFS. (ipfs.io) Don't reinvent the wheel. -Siraj
+Base it off of IPFS. (http://ipfs.io): Don't reinvent the wheel. -Siraj
