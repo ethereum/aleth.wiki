@@ -4,4 +4,4 @@ Linux is the best supported environment for the Proof-of-Concept series. Several
 * [[Building on Fedora 20]]
 * [[Building on Fedora 21]]
 * [[Building on ArchLinux]]
-* [[Building on Debian]]
+* [[Building on Debian Jessie]]
