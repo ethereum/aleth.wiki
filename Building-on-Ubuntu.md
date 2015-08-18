@@ -1,5 +1,7 @@
 Below are the build instructions for the latest versions of Ubuntu. The best supported platform as of December 2014 is Ubuntu 14.04, 64 bit, with at least 2 GB RAM. All our tests are done with this version. Community contributions for other versions are welcome!
 
+**NOTE: As of 18/08/2015, we're splitting up the repositories; we'll try to keep these instructions up to date, but forgive us if it doesn't work quite right...**
+
 
 # Building for Ubuntu 14.04 & above, 64 bit
 
