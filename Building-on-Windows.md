@@ -35,7 +35,7 @@ Note: The final command `cmake -E copy_directory %eth_name%-%eth_version% ..\ins
 Execute the following commands within a command shell to build the project:
 
 #### 2. Generate solution with CMake
-First generate the ethereum solution and visual studio project files
+First generate the ethereum solution and visual studio project files. Make sure to choose the command that relates to your copy of cmake and bit architecture.
 ```shell
 cd C:\cpp-ethereum
 C:\cpp-ethereum> mkdir build
