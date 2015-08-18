@@ -13,8 +13,8 @@ Reverse hash-lookup (given hash it finds the data) with:
 
 ### Existing solutions
 
-* [BitTorrent](http://www.bittorrent.org/beps/bep_0005.html):
-* BitSwap (IPFS) (http://ipfs.io):
+* [BitTorrent](http://www.bittorrent.org/beps/bep_0005.html)
+* BitSwap (IPFS) (http://ipfs.io)
 
 ### Basic Design
 
@@ -23,4 +23,4 @@ Uses the `"bzz"` protocol string of ÐΞVP2P.
 Rest coming soon, once I've finished prototyping. Gav.
 
 
-Base it off of IPFS. (http://ipfs.io): Don't reinvent the wheel. -Siraj
+Base it off of IPFS. (http://ipfs.io) Don't reinvent the wheel. -Siraj
