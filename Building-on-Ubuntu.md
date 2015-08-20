@@ -9,7 +9,14 @@ Below are the build instructions for the latest versions of Ubuntu. The best sup
 
 Before you can build the source, you need several tools and dependencies for the application to get started.
 
-First, update your repositories. Not all packages are provided in the main Ubuntu repository, those you'll get from the Ethereum PPA and the LLVM archive:
+First, update your repositories. Not all packages are provided in the main Ubuntu repository, those you'll get from the Ethereum PPA and the LLVM archive.
+
+**NOTE: 14.04 users, you'll need the latest version of cmake. For this, use:**
+```
+sudo apt-add-repository ppa:george-edison55/cmake-3.x
+```
+
+Now add all the rest:
 
 ```
 sudo apt-get -y update
@@ -49,7 +56,7 @@ git clone https://github.com/ethereum/mix
 
 ## Build
 
-Create and configure the build environment and the build inside the `cpp-ethereum` and `alethzero` directories:
+Create and configure the build environment and the build inside the various source directories:
 
 ```
 cd cpp-ethereum
@@ -64,9 +71,7 @@ mkdir build && cd build && cmake .. && make -j2
 
 Optional: You can configure the build in several ways by passing parameters to the cmake command above:
 ```
-cmake .. -DCMAKE_BUILD_TYPE=Release -DBUNDLE=minimal # Compile minimal amount, just enough for a node, enable compiler optimsations.
-cmake .. -DCMAKE_BUILD_TYPE=Debug -DBUNDLE=user -DFATDB=1 # Compile enough for normal usage and with support for the full chain explorer
-cmake .. -DBUNDLE=cli # builds only the commandline-clients; no need to bother with the Qt dependencies.
+cmake .. -DCMAKE_BUILD_TYPE=Debug -DFATDB=0 # Compile enough for normal usage and with support for the full chain explorer
 ```
 
 You can increase `2` to `4` or even `8` to make it build considerably faster on decent machines (this is the number of threads to use--to use your full processor run `make -j $(nproc)` [Note that using more than the number of processors available may slow down the build]).
