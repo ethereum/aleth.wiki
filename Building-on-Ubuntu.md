@@ -61,13 +61,13 @@ Create and configure the build environment and the build inside the various sour
 ```
 cd cpp-ethereum
 mkdir build && cd build && cmake .. && make -j2
-cd ../solidity
+cd ../../solidity
 mkdir build && cd build && cmake .. && make -j2
-cd ../webthree
+cd ../../webthree
 mkdir build && cd build && cmake .. && make -j2
-cd ../alethzero
+cd ../../alethzero
 mkdir build && cd build && cmake .. && make -j2
-cd ../mix
+cd ../../mix
 mkdir build && cd build && cmake .. && make -j2
 ```
 
