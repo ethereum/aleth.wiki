@@ -76,6 +76,8 @@ Optional: You can configure the build in several ways by passing parameters to t
 cmake .. -DCMAKE_BUILD_TYPE=Debug -DFATDB=0 # Compile enough for normal usage and with support for the full chain explorer
 ```
 
+Note: CMake caches settings from previous builds which can sometimes cause trouble. If CMake starts complaining about unknown commands, try deleting CMakeCache.txt and the CMakeFiles directory.
+
 You can increase `2` to `4` or even `8` to make it build considerably faster on decent machines (this is the number of threads to use--to use your full processor run `make -j $(nproc)` [Note that using more than the number of processors available may slow down the build]).
 
 
