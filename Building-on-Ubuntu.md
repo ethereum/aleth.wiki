@@ -2,6 +2,7 @@ Below are the build instructions for the latest versions of Ubuntu. The best sup
 
 **NOTE: As of 18/08/2015, we're splitting up the repositories; we'll try to keep these instructions up to date, but forgive us if it doesn't work quite right...**
 
+Note: https://github.com/ethereum/webthree-umbrella/wiki/building may be an alternative or better way to build.
 
 # Building for Ubuntu 14.04 & above, 64 bit
 
