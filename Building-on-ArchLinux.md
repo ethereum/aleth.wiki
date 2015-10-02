@@ -13,7 +13,7 @@ sudo pacman -S base-devel cmake scons clang llvm boost leveldb crypto++ qt5-base
 These are packages that you can get from the [AUR(Arch User Repositories)](https://aur.archlinux.org/). I would suggest using [yaourt](https://wiki.archlinux.org/index.php/yaourt) or any other of the [AUR helpers](https://wiki.archlinux.org/index.php/AUR_helpers).
 
 ```
-yaourt -S argtable libjson-rpc-cpp
+yaourt -S argtable libjson-rpc-cpp libtinfo
 ```
 
 For OpenCL and what you need to install please refer to the [ArchLinux GPGPU wiki](https://wiki.archlinux.org/index.php/GPGPU) since it should be more up to date than this wiki.
