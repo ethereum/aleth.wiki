@@ -1,0 +1,1 @@
+cpp-ethereum is a dead repository. All relevant wiki pages are moved to [https://github.com/ethereum/webthree-umbrella/wiki](webthree-umbrella wiki)
