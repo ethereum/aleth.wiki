@@ -58,6 +58,7 @@ git clone https://github.com/ethereum/cpp-ethereum-cmake
 git clone https://github.com/ethereum/cpp-ethereum
 git clone https://github.com/ethereum/solidity
 git clone https://github.com/ethereum/webthree
+git clone https://github.com/ethereum/webthree-helpers
 git clone https://github.com/ethereum/alethzero
 git clone https://github.com/ethereum/mix
 ```
@@ -68,15 +69,15 @@ Create and configure the build environment and the build inside the various sour
 
 ```
 cd cpp-ethereum
-mkdir build && cd build && cmake .. && make -j2
+mkdir build && cd build && cmake .. && cd .. && make -j2
 cd ../../solidity
-mkdir build && cd build && cmake .. && make -j2
+mkdir build && cd build && cmake .. && cd .. && make -j2
 cd ../../webthree
-mkdir build && cd build && cmake .. && make -j2
+mkdir build && cd build && cmake .. && cd .. && make -j2
 cd ../../alethzero
-mkdir build && cd build && cmake .. && make -j2
+mkdir build && cd build && cmake .. && cd .. && make -j2
 cd ../../mix
-mkdir build && cd build && cmake .. && make -j2
+mkdir build && cd build && cmake .. && cd .. && make -j2
 ```
 
 Optional: You can configure the build in several ways by passing parameters to the cmake command above:
